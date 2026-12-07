@@ -1,0 +1,51 @@
+{
+  "data_file": "data/raw/gold_xau_lkr_raw.csv",
+  "data_rows": 1673,
+  "data_start": "2020-01-01",
+  "data_end": "2026-12-04",
+  "data_sha256": "5745d5656d40bab9a6300c556405c16320d7d93d0bdc737b3dad46bcfe9e87e0",
+  "original_publisher": "not recorded; requires manual documentation",
+  "method": "latest price times exponential of full-history mean daily log return",
+  "backtest_start": "2023-01-01",
+  "origin_step_days": 14,
+  "windows_overlap": true,
+  "prediction_band_quantile": 0.8,
+  "band_is_calibrated_interval": false,
+  "horizons": [
+    {
+      "horizon": "1 month",
+      "days": 30,
+      "origins": 101,
+      "trend_mean_absolute_percentage_error": 4.589183447281631,
+      "unchanged_mean_absolute_percentage_error": 4.645665748952258
+    },
+    {
+      "horizon": "3 months",
+      "days": 90,
+      "origins": 96,
+      "trend_mean_absolute_percentage_error": 7.71759425160206,
+      "unchanged_mean_absolute_percentage_error": 7.664187954219383
+    },
+    {
+      "horizon": "6 months",
+      "days": 180,
+      "origins": 90,
+      "trend_mean_absolute_percentage_error": 11.451056834154674,
+      "unchanged_mean_absolute_percentage_error": 13.142005095203391
+    },
+    {
+      "horizon": "1 year",
+      "days": 365,
+      "origins": 77,
+      "trend_mean_absolute_percentage_error": 15.615295188115457,
+      "unchanged_mean_absolute_percentage_error": 23.583026534301137
+    },
+    {
+      "horizon": "2 years",
+      "days": 730,
+      "origins": 51,
+      "trend_mean_absolute_percentage_error": 20.905716242750714,
+      "unchanged_mean_absolute_percentage_error": 42.91667125156073
+    }
+  ]
+}

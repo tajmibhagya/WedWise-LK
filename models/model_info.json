@@ -1,0 +1,315 @@
+{
+  "trained_on": "2026-12-07",
+  "seed": 42,
+  "dataset_file": "data/cleaned/hotel_per_person_clean.csv",
+  "dataset_version": "v0.2 (data card)",
+  "dataset_sha256": "44035c76167abadd991f0eaf7c62bea86af7cde00f1521ee91b76188e62c5161",
+  "rows": 40,
+  "venues": 8,
+  "unverified_rows": 40,
+  "chosen_model": "CatBoost",
+  "results": {
+    "Median": {
+      "MAE": 3566.75,
+      "RMSE": 4375.50497085765,
+      "R2": -0.39030312805325207,
+      "MAPE_pct": 43.67883764771541,
+      "within_10_pct": 12.5,
+      "within_20_pct": 35.0,
+      "mape_n": 40,
+      "zero_target_count": 0,
+      "mean_venue_MAE": 3240.833333333333,
+      "std_venue_MAE": 1895.8258241609528
+    },
+    "Linear Regression": {
+      "MAE": 4508.9009519837855,
+      "RMSE": 5472.988531299159,
+      "R2": -1.175215117598961,
+      "MAPE_pct": 52.265129694603075,
+      "within_10_pct": 7.5,
+      "within_20_pct": 27.500000000000004,
+      "mape_n": 40,
+      "zero_target_count": 0,
+      "mean_venue_MAE": 4407.5110848812865,
+      "std_venue_MAE": 1846.6851437971761
+    },
+    "Random Forest": {
+      "MAE": 4979.800896660334,
+      "RMSE": 5762.007436446302,
+      "R2": -1.4110197372785138,
+      "MAPE_pct": 66.6597839473402,
+      "within_10_pct": 2.5,
+      "within_20_pct": 20.0,
+      "mape_n": 40,
+      "zero_target_count": 0,
+      "mean_venue_MAE": 4168.583241204439,
+      "std_venue_MAE": 2426.1682649218637
+    },
+    "Decision Tree": {
+      "MAE": 5681.829270970576,
+      "RMSE": 6395.792275156436,
+      "R2": -1.970583996380408,
+      "MAPE_pct": 73.67986903603635,
+      "within_10_pct": 10.0,
+      "within_20_pct": 12.5,
+      "mape_n": 40,
+      "zero_target_count": 0,
+      "mean_venue_MAE": 4668.762397525984,
+      "std_venue_MAE": 2643.530923479178
+    },
+    "Gradient Boosting": {
+      "MAE": 4915.620754215641,
+      "RMSE": 5560.622281246142,
+      "R2": -1.2454321052204747,
+      "MAPE_pct": 62.83773546193998,
+      "within_10_pct": 2.5,
+      "within_20_pct": 12.5,
+      "mape_n": 40,
+      "zero_target_count": 0,
+      "mean_venue_MAE": 4256.189072769477,
+      "std_venue_MAE": 2157.843996074902
+    },
+    "Extra Trees": {
+      "MAE": 4980.501703928935,
+      "RMSE": 5782.652545981454,
+      "R2": -1.4283279201293038,
+      "MAPE_pct": 65.9925253937052,
+      "within_10_pct": 10.0,
+      "within_20_pct": 20.0,
+      "mape_n": 40,
+      "zero_target_count": 0,
+      "mean_venue_MAE": 4361.935447718558,
+      "std_venue_MAE": 2273.659030111057
+    },
+    "CatBoost": {
+      "MAE": 4203.450687123324,
+      "RMSE": 4961.530068752411,
+      "R2": -0.7876578162922354,
+      "MAPE_pct": 51.216717513692366,
+      "within_10_pct": 15.0,
+      "within_20_pct": 22.5,
+      "mape_n": 40,
+      "zero_target_count": 0,
+      "mean_venue_MAE": 4006.0492430389713,
+      "std_venue_MAE": 2015.7312155309958
+    },
+    "LightGBM": {
+      "MAE": 4787.103832903272,
+      "RMSE": 5568.668899170457,
+      "R2": -1.2519354087185608,
+      "MAPE_pct": 62.186871014480104,
+      "within_10_pct": 5.0,
+      "within_20_pct": 15.0,
+      "mape_n": 40,
+      "zero_target_count": 0,
+      "mean_venue_MAE": 4197.7017439060555,
+      "std_venue_MAE": 2307.5419450872478
+    },
+    "Voting ensemble": {
+      "MAE": 4576.326439739549,
+      "RMSE": 5341.376220142088,
+      "R2": -1.071855554269137,
+      "MAPE_pct": 59.32251464346723,
+      "within_10_pct": 10.0,
+      "within_20_pct": 17.5,
+      "mape_n": 40,
+      "zero_target_count": 0,
+      "mean_venue_MAE": 4032.764000731784,
+      "std_venue_MAE": 2189.261262046215
+    }
+  },
+  "nested_selection": {
+    "MAE": 3988.9690710780706,
+    "RMSE": 4708.486183464959,
+    "R2": -0.6099624152346241,
+    "MAPE_pct": 49.38467362460656,
+    "within_10_pct": 15.0,
+    "within_20_pct": 22.5,
+    "mape_n": 40,
+    "zero_target_count": 0,
+    "mean_venue_MAE": 3827.31456300126,
+    "std_venue_MAE": 1849.5149712914015
+  },
+  "selected_by_venue": {
+    "Earl's Regency Kandy": "CatBoost",
+    "Galle Face Hotel": "LightGBM",
+    "Grandeeza": "CatBoost",
+    "Mount Lavinia Hotel": "LightGBM",
+    "Radisson Blu Hotel Galadari Colombo": "CatBoost",
+    "Sentido Heritance Negombo": "CatBoost",
+    "The Barnhouse": "CatBoost",
+    "The Grand Hotel Nuwara Eliya": "CatBoost"
+  },
+  "final_selection_cv_mean_venue_mae": 3696.25114692868,
+  "final_selection_rule": {
+    "rule": "lowest mean MAE among models not taught in the lectures",
+    "scores": {
+      "Median": 3240.833333333333,
+      "Linear Regression": 4407.5110848812865,
+      "Random Forest": 4059.8026087974517,
+      "Decision Tree": 4313.988846801347,
+      "Gradient Boosting": 4017.142241908449,
+      "Extra Trees": 3842.068749999993,
+      "CatBoost": 3696.25114692868,
+      "LightGBM": 3769.874024739541,
+      "Voting ensemble": 3796.097795325247
+    },
+    "eligible": [
+      "CatBoost",
+      "LightGBM",
+      "Voting ensemble",
+      "Extra Trees"
+    ],
+    "taught_in_lectures": [
+      "Median",
+      "Hotel median",
+      "Linear Regression",
+      "Decision Tree",
+      "Random Forest",
+      "Gradient Boosting"
+    ]
+  },
+  "random_kfold_chosen": {
+    "MAE": 1725.6529008921862,
+    "RMSE": 2141.255040097328,
+    "R2": 0.6670416327486399,
+    "MAPE_pct": 19.811801018170275,
+    "within_10_pct": 30.0,
+    "within_20_pct": 60.0,
+    "mape_n": 40,
+    "zero_target_count": 0
+  },
+  "final_params": {
+    "Random Forest": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "Decision Tree": {
+      "max_depth": 5,
+      "min_samples_leaf": 1
+    },
+    "Gradient Boosting": {
+      "learning_rate": 0.03,
+      "max_depth": 2,
+      "n_estimators": 100
+    },
+    "Extra Trees": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "CatBoost": {
+      "depth": 4,
+      "iterations": 200,
+      "l2_leaf_reg": 1,
+      "learning_rate": 0.1
+    },
+    "LightGBM": {
+      "learning_rate": 0.1,
+      "min_child_samples": 5,
+      "n_estimators": 100,
+      "num_leaves": 7
+    }
+  },
+  "error_p80": 5835.491019553043,
+  "error_p80_definition": "80th percentile of row-level absolute nested-OOF errors; descriptive only, not a calibrated prediction interval",
+  "beats_median_baseline": false,
+  "mean_abs_shap": {
+    "district": 1189.9841237126802,
+    "menu_year": 643.7443203703946,
+    "desserts": 445.72586731927106,
+    "min_guests": 323.6637258346242,
+    "rice_pasta_noodles": 252.98775271551204,
+    "price_basis": 224.92537394640198,
+    "salads": 204.18102184051583,
+    "fish_seafood": 139.94878598323578,
+    "incl_couple_room": 137.24448348294578,
+    "vegetables": 101.2770379680958,
+    "meat_dishes": 83.18397788493738,
+    "appetizers": 52.56617295565066,
+    "soups": 47.412068071062215
+  },
+  "mae_by_venue": {
+    "Earl's Regency Kandy": 3065.388249484442,
+    "Galle Face Hotel": 7007.973863377989,
+    "Grandeeza": 6075.118138518455,
+    "Mount Lavinia Hotel": 3025.318377770131,
+    "Radisson Blu Hotel Galadari Colombo": 1958.852024243585,
+    "Sentido Heritance Negombo": 1970.7863431424892,
+    "The Barnhouse": 3207.8084658361577,
+    "The Grand Hotel Nuwara Eliya": 4307.271041636832
+  },
+  "districts": [
+    "Colombo",
+    "Gampaha",
+    "Kalutara",
+    "Kandy",
+    "Nuwara Eliya",
+    "unknown"
+  ],
+  "numeric_ranges": {
+    "menu_year": [
+      2021.0,
+      2026.0
+    ],
+    "min_guests": [
+      50.0,
+      300.0
+    ],
+    "appetizers": [
+      1.0,
+      5.0
+    ],
+    "salads": [
+      3.0,
+      6.0
+    ],
+    "soups": [
+      1.0,
+      2.0
+    ],
+    "rice_pasta_noodles": [
+      2.0,
+      4.0
+    ],
+    "meat_dishes": [
+      2.0,
+      3.0
+    ],
+    "fish_seafood": [
+      1.0,
+      2.0
+    ],
+    "vegetables": [
+      2.0,
+      6.0
+    ],
+    "desserts": [
+      4.0,
+      10.0
+    ]
+  },
+  "numeric_medians": {
+    "menu_year": 2025.5,
+    "min_guests": 100.0,
+    "appetizers": 2.0,
+    "salads": 4.0,
+    "soups": 1.0,
+    "rice_pasta_noodles": 3.0,
+    "meat_dishes": 2.0,
+    "fish_seafood": 1.0,
+    "vegetables": 4.0,
+    "desserts": 5.0
+  },
+  "target_range": [
+    3200.0,
+    19900.0
+  ],
+  "versions": {
+    "python": "3.12.1",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.9.1"
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "Bridal outfit": {
+    "rows": 6600,
+    "seed": 42,
+    "folds": 5,
+    "features": [
+      "Bridal Style",
+      "Outfit Type",
+      "Outfit Colour",
+      "Fabric",
+      "Age Group",
+      "District",
+      "Season",
+      "Outfit Status",
+      "Price Range"
+    ],
+    "grouped": true,
+    "group_columns": [
+      "Outfit Type",
+      "Outfit Status",
+      "Price Range",
+      "District",
+      "Fabric"
+    ],
+    "split": "5-fold GroupKFold by price-template group",
+    "best_ensemble": "LightGBM",
+    "inner_selection_scores": {
+      "Median": 54639.47927736451,
+      "Linear Regression": 6612.972943797565,
+      "Random Forest": 1096.6242067879364,
+      "Extra Trees": 990.7337943393738,
+      "CatBoost": 1217.6470265910677,
+      "LightGBM": 437.9312434724132,
+      "Voting ensemble": 767.7655936979932
+    },
+    "nested_selection": {
+      "MAE": 436.7122049918618,
+      "RMSE": 822.208213845745,
+      "R2": 0.9998807468377723,
+      "MAPE_pct": 0.5095548203606673,
+      "within_10_pct": 100.0,
+      "within_20_pct": 100.0,
+      "mape_n": 6600,
+      "zero_target_count": 0
+    },
+    "outer_selected_models": [
+      "LightGBM",
+      "LightGBM",
+      "LightGBM",
+      "LightGBM",
+      "LightGBM"
+    ],
+    "results": {
+      "Median": {
+        "MAE": 53949.09090909091,
+        "RMSE": 78836.43789133258,
+        "R2": -0.09637788820186088,
+        "MAPE_pct": 87.04844355291715,
+        "within_10_pct": 10.666666666666668,
+        "within_20_pct": 19.636363636363637,
+        "mape_n": 6600,
+        "zero_target_count": 0
+      },
+      "Linear Regression": {
+        "MAE": 6721.09671327498,
+        "RMSE": 11083.520923137152,
+        "R2": 0.9783298572188438,
+        "MAPE_pct": 7.606889774606011,
+        "within_10_pct": 72.60606060606061,
+        "within_20_pct": 100.0,
+        "mape_n": 6600,
+        "zero_target_count": 0
+      },
+      "Random Forest": {
+        "MAE": 1073.3395272252862,
+        "RMSE": 4014.7730188272153,
+        "R2": 0.9971566633990525,
+        "MAPE_pct": 1.0982508766211982,
+        "within_10_pct": 93.89393939393939,
+        "within_20_pct": 100.0,
+        "mape_n": 6600,
+        "zero_target_count": 0
+      },
+      "Extra Trees": {
+        "MAE": 973.85712824294,
+        "RMSE": 4124.172847458759,
+        "R2": 0.9969995941803318,
+        "MAPE_pct": 1.0372081088186187,
+        "within_10_pct": 92.15151515151516,
+        "within_20_pct": 100.0,
+        "mape_n": 6600,
+        "zero_target_count": 0
+      },
+      "CatBoost": {
+        "MAE": 1200.3274660264242,
+        "RMSE": 2151.733839171791,
+        "R2": 0.9991832608353608,
+        "MAPE_pct": 1.3687029933517763,
+        "within_10_pct": 99.95454545454545,
+        "within_20_pct": 100.0,
+        "mape_n": 6600,
+        "zero_target_count": 0
+      },
+      "LightGBM": {
+        "MAE": 436.7122049918618,
+        "RMSE": 822.208213845745,
+        "R2": 0.9998807468377723,
+        "MAPE_pct": 0.5095548203606673,
+        "within_10_pct": 100.0,
+        "within_20_pct": 100.0,
+        "mape_n": 6600,
+        "zero_target_count": 0
+      },
+      "Voting ensemble": {
+        "MAE": 755.696263222475,
+        "RMSE": 1806.4256844018228,
+        "R2": 0.9994243659426126,
+        "MAPE_pct": 0.8320395546136844,
+        "within_10_pct": 100.0,
+        "within_20_pct": 100.0,
+        "mape_n": 6600,
+        "zero_target_count": 0
+      }
+    },
+    "synthetic_only": true,
+    "dataset_file": "data/reference/bridal_costume_prices.csv",
+    "dataset_sha256": "12834801aac1da4e8b120dd818da6d2f2dce2f695e181ffe5c451b4b8f5a7d1d",
+    "record_origin": {
+      "Synthetic_Estimate": 6600
+    },
+    "versions": {
+      "python": "3.12.1",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scikit_learn": "1.9.1",
+      "catboost": "1.2.10",
+      "lightgbm": "4.7.0"
+    }
+  },
+  "Make-up": {
+    "rows": 900,
+    "seed": 42,
+    "folds": 5,
+    "features": [
+      "Bridal Package",
+      "Makeup Artist Level",
+      "Trial Makeup",
+      "Home Service",
+      "District"
+    ],
+    "grouped": true,
+    "group_columns": [
+      "Bridal Package",
+      "Makeup Artist Level"
+    ],
+    "split": "5-fold GroupKFold by price-template group",
+    "best_ensemble": "LightGBM",
+    "inner_selection_scores": {
+      "Median": 36567.77777777778,
+      "Linear Regression": 5709.813852105642,
+      "Random Forest": 32452.33209895064,
+      "Extra Trees": 31033.78348753791,
+      "CatBoost": 30952.84891378945,
+      "LightGBM": 29678.01649702991,
+      "Voting ensemble": 30992.468586129493
+    },
+    "nested_selection": {
+      "MAE": 5709.813852105642,
+      "RMSE": 8719.559772386094,
+      "R2": 0.9532499985350121,
+      "MAPE_pct": 7.392467572756891,
+      "within_10_pct": 80.22222222222221,
+      "within_20_pct": 91.66666666666666,
+      "mape_n": 900,
+      "zero_target_count": 0
+    },
+    "outer_selected_models": [
+      "Linear Regression",
+      "Linear Regression",
+      "Linear Regression",
+      "Linear Regression",
+      "Linear Regression"
+    ],
+    "results": {
+      "Median": {
+        "MAE": 36567.77777777778,
+        "RMSE": 47673.57176092898,
+        "R2": -0.39748737339396056,
+        "MAPE_pct": 57.36511199411032,
+        "within_10_pct": 10.777777777777779,
+        "within_20_pct": 24.333333333333336,
+        "mape_n": 900,
+        "zero_target_count": 0
+      },
+      "Linear Regression": {
+        "MAE": 5709.813852105642,
+        "RMSE": 8719.559772386094,
+        "R2": 0.9532499985350121,
+        "MAPE_pct": 7.392467572756891,
+        "within_10_pct": 80.22222222222221,
+        "within_20_pct": 91.66666666666666,
+        "mape_n": 900,
+        "zero_target_count": 0
+      },
+      "Random Forest": {
+        "MAE": 32452.33209895064,
+        "RMSE": 38447.24932903976,
+        "R2": 0.0910854436119678,
+        "MAPE_pct": 44.68943941959183,
+        "within_10_pct": 0.0,
+        "within_20_pct": 0.0,
+        "mape_n": 900,
+        "zero_target_count": 0
+      },
+      "Extra Trees": {
+        "MAE": 31033.783487537916,
+        "RMSE": 37130.86403160043,
+        "R2": 0.15226010585383698,
+        "MAPE_pct": 42.112275978600636,
+        "within_10_pct": 0.0,
+        "within_20_pct": 0.0,
+        "mape_n": 900,
+        "zero_target_count": 0
+      },
+      "CatBoost": {
+        "MAE": 30952.84891378945,
+        "RMSE": 42279.12589146175,
+        "R2": -0.09911848081549834,
+        "MAPE_pct": 43.65420035215176,
+        "within_10_pct": 6.555555555555556,
+        "within_20_pct": 32.666666666666664,
+        "mape_n": 900,
+        "zero_target_count": 0
+      },
+      "LightGBM": {
+        "MAE": 29678.016497029912,
+        "RMSE": 34972.95784977284,
+        "R2": 0.24793177588120818,
+        "MAPE_pct": 40.554350745947445,
+        "within_10_pct": 0.0,
+        "within_20_pct": 0.0,
+        "mape_n": 900,
+        "zero_target_count": 0
+      },
+      "Voting ensemble": {
+        "MAE": 30992.46858612949,
+        "RMSE": 37471.18537518375,
+        "R2": 0.13664904358650598,
+        "MAPE_pct": 42.90049397826933,
+        "within_10_pct": 0.0,
+        "within_20_pct": 0.0,
+        "mape_n": 900,
+        "zero_target_count": 0
+      }
+    },
+    "synthetic_only": true,
+    "dataset_file": "data/reference/bridal_makeup_prices.csv",
+    "dataset_sha256": "ff9b6f9e1e7c8d0b314d9f45ccc572640eb9335af824595db804818f96d23e53",
+    "record_origin": {
+      "Synthetic_Estimate": 900
+    },
+    "versions": {
+      "python": "3.12.1",
+      "numpy": "2.5.3",
+      "pandas": "3.0.5",
+      "scikit_learn": "1.9.1",
+      "catboost": "1.2.10",
+      "lightgbm": "4.7.0"
+    }
+  }
+}
