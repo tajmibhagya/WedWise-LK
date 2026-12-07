@@ -1,0 +1,470 @@
+WEDWISE LK - MODEL ACCURACY AND TRAINING METHODS
+CM3720 Machine Learning
+
+All money values are Sri Lankan rupees (LKR) per guest unless stated.
+
+
+1. SUMMARY
+----------
+Machine learning task : regression, hotel wedding package price per guest
+
+Both deployed models are the best performers among models NOT taught in the module
+lectures (Median, Hotel median, Linear Regression, Decision Tree, Random Forest, Gradient Boosting are compared as baselines only).
+The full comparison on every dataset is in notebooks/model_comparison.ipynb:
+
+                                       Final model  Final MAE                 Best baseline  Baseline MAE Beats baseline
+Task                                                                                                                    
+A. Unseen hotel, price per guest          CatBoost     4006.0                        Median        3240.8             no
+B. Hotel in the data, price per guest  Extra Trees     1569.0             Gradient Boosting        1499.4             no
+C. Bridal outfit price                    LightGBM      436.7                 Random Forest        1073.3            yes
+C. Make-up price                          LightGBM    29678.0             Linear Regression        5709.8             no
+D. Photography price                      CatBoost      808.2             Gradient Boosting        5869.2            yes
+E. Gold price forecast (error in %)       CatBoost       10.0  Average growth (used in app)           7.9             no
+
+Errors are LKR, except the gold row, which is a percentage. Only tasks A and B use
+these models in the app; the other prices are looked up or calculated.
+
+A. Hotel already in the data: Extra Trees
+  Nested-selection MAPE 17.0%,
+  72% of prices within 20%, MAE 1,569, R2 0.68.  See section 2A.
+B. Hotel the model has never seen: CatBoost
+  Weak generalisation: pooled R2 -0.61 on nested outer predictions.
+
+Deployed model (B)    : CatBoost
+Training data         : 40 prices from 8 venues (40 not yet manually verified)
+Trained on            : 2026-12-07
+Nested selection (unseen venue): mean hotel MAE 3,827, pooled MAE 3,989, pooled RMSE 4,708, pooled R2 -0.61
+Median baseline        : MAE 3,567
+
+It does NOT beat the median baseline, and the app says so to the user.
+Selection: lowest mean MAE among models not taught in the lectures, tuned with grouped cross-validation by hotel.
+Eligible models in order of selection score: CatBoost, LightGBM, Voting ensemble, Extra Trees.
+MAPE is descriptive, not a classification-style accuracy percentage.
+
+
+2. UNSEEN-HOTEL CANDIDATE MODELS (leave-one-hotel-out)
+------------------------------------------------------
+                                      Type   MAE  Mean hotel MAE  SD hotel MAE  RMSE    R2  MAPE % Within 10% Within 20%
+Model                                                                                                                   
+Median                    lecture/baseline  3567            3241          1896  4376 -0.39    43.7        12%        35%
+Nested selection   training-only selection  3989            3827          1850  4708 -0.61    49.4        15%        22%
+CatBoost                   not in lectures  4203            4006          2016  4962 -0.79    51.2        15%        22%
+Voting ensemble            not in lectures  4576            4033          2189  5341 -1.07    59.3        10%        18%
+Random Forest             lecture/baseline  4980            4169          2426  5762 -1.41    66.7         2%        20%
+LightGBM                   not in lectures  4787            4198          2308  5569 -1.25    62.2         5%        15%
+Gradient Boosting         lecture/baseline  4916            4256          2158  5561 -1.25    62.8         2%        12%
+Extra Trees                not in lectures  4981            4362          2274  5783 -1.43    66.0        10%        20%
+Linear Regression         lecture/baseline  4509            4408          1847  5473 -1.18    52.3         8%        28%
+Decision Tree             lecture/baseline  5682            4669          2644  6396 -1.97    73.7        10%        12%
+
+MAE, RMSE : average size of the error in rupees (lower is better).
+Mean hotel MAE gives each held-out hotel equal weight; pooled MAE weights each row equally.
+R2        : 1 is perfect, 0 equals guessing the average, negative is worse than that.
+MAPE      : mean absolute percentage error; zero targets are excluded and counted.
+Within x% : share of test prices predicted within x% of the real price.
+
+Random-row 5-fold check for nested selection: MAE 1,726, RMSE 2,141, R2 0.67.
+This is optimistic and not the headline result because menus from the same hotel can
+appear in both training and testing.
+
+Nested-selection error by held-out venue (MAE):
+  Radisson Blu Hotel Galadari Colombo: 1,959
+  Sentido Heritance Negombo: 1,971
+  Mount Lavinia Hotel: 3,025
+  Earl's Regency Kandy: 3,065
+  The Barnhouse: 3,208
+  The Grand Hotel Nuwara Eliya: 4,307
+  Grandeeza: 6,075
+  Galle Face Hotel: 7,008
+
+The app's indicative band uses the row-level 80th percentile of nested out-of-fold
+absolute errors (5,835), not venue-level MAEs. This is not a
+calibrated prediction interval and does not guarantee 80% coverage; there are only
+8 held-out venues and 40 correlated rows.
+
+
+2A. HOTELS ALREADY IN THE DATA (src/train_known.py)
+---------------------------------------------------
+Features: the same as in section 3, plus the hotel name.
+Test    : each of the 40 prices is left out in turn. Other prices from the same
+          hotel stay in training.
+Tuning  : shuffled 5-fold row-level CV within the outer training prices, including
+          hyperparameters, log-price choice, and model-family selection. The outer
+          test price never influences preprocessing, tuning, or fitting.
+Seed    : 42.
+
+                                      Type  Mean hotel MAE  SD hotel MAE  MAPE % Within 10% Within 20%   MAE  RMSE    R2
+Model                                                                                                                   
+Gradient Boosting         lecture/baseline            1720          1180    16.9        48%        70%  1499  2079  0.69
+LightGBM                   not in lectures            1569           924    16.6        45%        70%  1508  2001  0.71
+Extra Trees                not in lectures            1711          1161    16.0        45%        70%  1517  2072  0.69
+Voting ensemble            not in lectures            1736          1001    17.3        40%        70%  1564  2038  0.70
+Nested selection   training-only selection            1884          1304    17.0        48%        72%  1569  2096  0.68
+Random Forest             lecture/baseline            1720           947    16.8        48%        65%  1581  2078  0.69
+Stacking ensemble          not in lectures            1908          1136    18.0        45%        62%  1649  2157  0.66
+Linear Regression         lecture/baseline            1993          1038    17.7        45%        62%  1669  2123  0.67
+Decision Tree             lecture/baseline            2138          1002    19.4        35%        50%  1849  2321  0.61
+CatBoost                   not in lectures            2271          1400    21.3        32%        65%  1947  2526  0.54
+Hotel median              lecture/baseline            2056           909    21.9        22%        60%  2034  2397  0.58
+
+Candidates: Random Forest, Extra Trees (bagging), Gradient Boosting, CatBoost and
+LightGBM (boosting), Voting (equal-weight average of Random Forest, CatBoost and
+LightGBM), Stacking (non-negative linear weights learned from their OOF predictions),
+Hotel median, Linear Regression and Decision Tree. Stacking is reported as an outer
+candidate but excluded from selection because its meta-fold validation would reuse the
+base OOF folds.
+
+The deployed model (Extra Trees) is the eligible model with the lowest inner
+five-fold MAE. Eligible, best first: Extra Trees, LightGBM, Voting ensemble, CatBoost.
+The nested-selection row above reports the outer leave-one-price-out
+procedure; each test price is excluded from all selection and fitting for its fold.
+
+Tuned hyperparameters for tree candidates
+  Random Forest: {'log': False, 'max_features': 0.5, 'min_samples_leaf': 1}
+  CatBoost: {'depth': 2, 'learning_rate': 0.05, 'log': True}
+  LightGBM: {'learning_rate': 0.1, 'log': True, 'num_leaves': 7}
+  Extra Trees: {'log': True, 'max_features': 0.5, 'min_samples_leaf': 1}
+  Gradient Boosting: {'learning_rate': 0.1, 'log': False, 'max_depth': 3}
+  Decision Tree: {'log': True, 'max_depth': 5, 'min_samples_leaf': 3}
+Library versions: python 3.12.1, numpy 2.5.3, pandas 3.0.5, scikit-learn 1.9.1, catboost 1.2.10, lightgbm 4.7.0
+
+Error of Extra Trees at each hotel offered in the app (MAE, at least 3 prices):
+  Earl's Regency Kandy: 1,492 (6 prices)
+  Galle Face Hotel: 3,028 (6 prices)
+  Grandeeza: 1,919 (8 prices)
+  Mount Lavinia Hotel: 612 (6 prices)
+  Radisson Blu Hotel Galadari Colombo: 2,231 (3 prices)
+  Sentido Heritance Negombo: 444 (8 prices)
+On the offered hotels only: MAPE 16.8%, MAE 1,524.
+The known-hotel indicative band is the 80th percentile of row-level nested OOF absolute
+errors (2,667); it is descriptive, not a calibrated prediction interval.
+
+Read these figures with care
+- They do NOT apply to hotels outside the data.
+- The data is very small, and many menus from one hotel are nearly identical.
+- Using the hotel median alone has MAPE 21.9%, so most of the gain over
+  section 2 comes from knowing the hotel.
+- MAPE is an average percentage error; only 72% of nested-selected prices were within 20%.
+- Older prices (Grandeeza 2021) are not adjusted for inflation.
+
+
+2B. BRIDAL OUTFIT AND MAKE-UP TABLES, SYNTHETIC DATA (src/train_dressing.py)
+---------------------------------------------------------------------------
+Bridal outfit: 6600 rows, 5-fold (5-fold GroupKFold by price-template group)
+Features: Bridal Style, Outfit Type, Outfit Colour, Fabric, Age Group, District, Season, Outfit Status, Price Range
+
+                   MAPE %      MAE     RMSE      R2  Within 10%  Within 20%
+LightGBM             0.51    437.0    822.0  0.9999       100.0       100.0
+Voting ensemble      0.83    756.0   1806.0  0.9994       100.0       100.0
+Extra Trees          1.04    974.0   4124.0  0.9970        92.2       100.0
+Random Forest        1.10   1073.0   4015.0  0.9972        93.9       100.0
+CatBoost             1.37   1200.0   2152.0  0.9992       100.0       100.0
+Linear Regression    7.61   6721.0  11084.0  0.9783        72.6       100.0
+Median              87.05  53949.0  78836.0 -0.0964        10.7        19.6
+
+Inner-CV selected ensemble: LightGBM
+Outer nested-selection MAE: 437
+Outer-fold family choices: LightGBM: 5/5 folds
+
+Make-up: 900 rows, 5-fold (5-fold GroupKFold by price-template group)
+Features: Bridal Package, Makeup Artist Level, Trial Makeup, Home Service, District
+
+                   MAPE %      MAE     RMSE      R2  Within 10%  Within 20%
+Linear Regression    7.39   5710.0   8720.0  0.9532        80.2        91.7
+LightGBM            40.55  29678.0  34973.0  0.2479         0.0         0.0
+CatBoost            43.65  30953.0  42279.0 -0.0991         6.6        32.7
+Voting ensemble     42.90  30992.0  37471.0  0.1366         0.0         0.0
+Extra Trees         42.11  31034.0  37131.0  0.1523         0.0         0.0
+Random Forest       44.69  32452.0  38447.0  0.0911         0.0         0.0
+Median              57.37  36568.0  47674.0 -0.3975        10.8        24.3
+
+Inner-CV selected ensemble: LightGBM
+Outer nested-selection MAE: 5,710
+Outer-fold family choices: Linear Regression: 5/5 folds
+
+Both tasks use seed 42 and grouped five-fold evaluation. Tree and linear regressors learn the logarithm of price; the median baseline stays on
+the original scale. Hyperparameters are fixed in advance. Category encoders are fitted
+on training folds only. Outfit rows with the same price-determining outfit/status/range/
+district/fabric template stay together; make-up rows with the same package and artist
+level stay together.
+
+Read these figures with care
+- Every row of both tables is marked Synthetic_Estimate.
+- Outfit Price Range is an explicit user input in the app, not derived from the target
+  there. The table follows a deterministic pricing key, but its generator and assumptions
+  are not documented in this repository.
+- These grouped results measure recovery of the supplied synthetic table patterns only;
+  they do not estimate real vendor-price performance.
+- Do not compare them with sections 2 and 2A, which use real published prices.
+- The app reads its bridal estimates from the tables, not from these models.
+
+
+2C. UNSEEN HOTELS: SECOND EVALUATION PROTOCOL (src/evaluate_unseen.py)
+------------------------------------------------------------
+Target  : price per guest (LKR)
+Primary : Leave-One-Hotel-Out. GroupKFold with 5 hotel groups is the secondary check.
+Tuning  : grouped 4-fold CV on training hotels only. Hyperparameters, the feature set
+          (current, extended or compact) and whether to learn the logarithm of the
+          price are all chosen there, never on the test fold.
+Selection: lowest inner grouped mean hotel MAE among models not taught in the lectures.
+Models  : Median, Linear Regression, Random Forest, Gradient Boosting, CatBoost,
+          LightGBM and a voting average of Random Forest, CatBoost and LightGBM.
+          XGBoost is not installed and was not tested.
+Rules   : hotel name only splits the data; package tier is not a feature because it was
+          assigned from the price; nothing was removed from the test folds; missing
+          values were not filled with assumed facts. Linear Regression, Random Forest
+          and Gradient Boosting fill missing numbers with the training-fold median and a
+          missing flag.
+Mean and SD are across outer folds. Pooled metrics are computed across all OOF rows;
+fold averages weight folds equally, while pooled metrics weight each price equally.
+With one or two hotels in a GroupKFold test fold, fold R2 is unstable, so read pooled
+R2 alongside it. LOHO mean MAE is the equal-weight mean across held-out hotels.
+Features asked for but not recorded in the data: hotel category, meal type, serving
+style, accommodation (other than the couple's room), air conditioning.
+
+A. Collected prices (main result)
+---------------------------------
+Seed 42; Python 3.12.1, scikit-learn 1.9.1; cleaned-data SHA-256 44035c76167abadd991f0eaf7c62bea86af7cde00f1521ee91b76188e62c5161; reference-data SHA-256 e22f042fb364fc5d0d048536d7ba3902b93a388a0da9c379cda3dd87cfb8dd91.
+40 prices, 8 hotels, 5 districts (8 rows with no district recorded).
+Rows with missing target: 0; source eligibility is the cleaned exact per-person dataset (plus two explicitly eligible reference rows in B).
+Rows by district: {'Colombo': 15, 'Gampaha': 8, 'unknown': 8, 'Kandy': 6, 'Kalutara': 2, 'Nuwara Eliya': 1}
+Prices per hotel:
+    Sentido Heritance Negombo: 8
+    Grandeeza: 8
+    Galle Face Hotel: 6
+    Earl's Regency Kandy: 6
+    Mount Lavinia Hotel: 6
+    Radisson Blu Hotel Galadari Colombo: 3
+    The Barnhouse: 2
+    The Grand Hotel Nuwara Eliya: 1
+Venue types: {'hotel': 38, 'private_venue': 2}. Hotel star category: not recorded.
+Charges: {'net': 26, 'plus_charges': 11, 'ambiguous': 2, 'unknown': 1} (net means all charges included).
+Price minimum, median, maximum: 3,200, 9,650, 19,900
+Duplicate packages: 0. Price outliers (kept): 1.
+Share of rows missing: menu_year 25%, min_guests 40%, appetizers 57%, salads 57%, soups 42%, rice_pasta_noodles 42%, meat_dishes 42%, fish_seafood 42%, vegetables 42%, desserts 57%, district 0%, price_basis 0%, incl_couple_room 0%, menu_items 42%, dessert_included 57%, seafood_included 42%, venue_type 0%
+Share of price variation that lies between hotels: 76%
+Rows that look identical to the model but have different prices: 23 (widest gap 6,000)
+
+Primary: Leave-One-Hotel-Out
+                   Mean MAE  SD MAE  Mean RMSE  SD RMSE  Mean MAPE %  Pooled MAPE %  Mean R2  Pooled MAE  Pooled RMSE  Pooled R2
+Median               3241.0  1896.0     3531.0   2019.0         35.4           43.7    -5.78      3567.0       4376.0      -0.39
+Random Forest        3493.0  2496.0     3776.0   2507.0         44.4           58.8   -11.68      4184.0       5199.0      -0.96
+Linear Regression    3672.0  1973.0     3934.0   1993.0         39.4           42.7   -23.81      3584.0       4393.0      -0.40
+Gradient Boosting    3778.0  2066.0     4002.0   2114.0         43.8           55.6   -13.95      4344.0       5034.0      -0.84
+Voting ensemble      3865.0  2173.0     4076.0   2218.0         45.5           57.0   -16.54      4345.0       5135.0      -0.91
+LightGBM             3961.0  2575.0     4208.0   2582.0         46.8           58.6   -20.56      4461.0       5452.0      -1.16
+CatBoost             4407.0  1586.0     4618.0   1654.0         47.9           55.0   -21.75      4551.0       5112.0      -0.90
+Lowest mean MAE: Median. No model beat the median baseline.
+Nested family selection (chosen inside each training split): mean hotel MAE 4,210; pooled MAE 4,777, pooled RMSE 5,593, pooled R2 -1.27.
+
+Secondary: GroupKFold, 5 folds
+                   Mean MAE  SD MAE  Mean RMSE  SD RMSE  Mean MAPE %  Pooled MAPE %  Mean R2  Pooled MAE  Pooled RMSE  Pooled R2
+Median               3510.0  1850.0     3941.0   2051.0         43.0           42.7    -3.09      3463.0       4308.0      -0.35
+Linear Regression    3586.0  2188.0     4032.0   2307.0         43.1           44.4    -3.91      3694.0       4635.0      -0.56
+CatBoost             3901.0  1916.0     4277.0   2110.0         48.5           48.4    -3.79      3864.0       4647.0      -0.57
+Voting ensemble      4154.0  2520.0     4457.0   2587.0         54.7           54.6    -5.15      4117.0       4998.0      -0.81
+LightGBM             4260.0  3028.0     4562.0   3053.0         56.0           55.7    -5.61      4211.0       5287.0      -1.03
+Gradient Boosting    4261.0  1834.0     4623.0   1908.0         54.9           55.2    -5.01      4261.0       4926.0      -0.76
+Random Forest        4339.0  2820.0     4655.0   2793.0         60.0           60.1    -6.60      4317.0       5269.0      -1.02
+Lowest mean MAE: Median. No model beat the median baseline.
+Hotels tested in each fold:
+  fold 1: Sentido Heritance Negombo
+  fold 2: Grandeeza
+  fold 3: Mount Lavinia Hotel, Radisson Blu Hotel Galadari Colombo
+  fold 4: Galle Face Hotel, The Barnhouse
+  fold 5: Earl's Regency Kandy, The Grand Hotel Nuwara Eliya
+
+
+B. Plus reference rows marked ML eligible, for new hotels
+---------------------------------------------------------
+Seed 42; Python 3.12.1, scikit-learn 1.9.1; cleaned-data SHA-256 44035c76167abadd991f0eaf7c62bea86af7cde00f1521ee91b76188e62c5161; reference-data SHA-256 e22f042fb364fc5d0d048536d7ba3902b93a388a0da9c379cda3dd87cfb8dd91.
+42 prices, 10 hotels, 5 districts (8 rows with no district recorded).
+Rows with missing target: 0; source eligibility is the cleaned exact per-person dataset (plus two explicitly eligible reference rows in B).
+Rows by district: {'Colombo': 15, 'Gampaha': 8, 'unknown': 8, 'Kandy': 7, 'Kalutara': 3, 'Nuwara Eliya': 1}
+Prices per hotel:
+    Sentido Heritance Negombo: 8
+    Grandeeza: 8
+    Galle Face Hotel: 6
+    Earl's Regency Kandy: 6
+    Mount Lavinia Hotel: 6
+    Radisson Blu Hotel Galadari Colombo: 3
+    The Barnhouse: 2
+    The Grand Hotel Nuwara Eliya: 1
+    Queen's Hotel: 1
+    Hibiscus Beach Hotel and Villas: 1
+Venue types: {'hotel': 40, 'private_venue': 2}. Hotel star category: not recorded.
+Charges: {'net': 27, 'plus_charges': 11, 'ambiguous': 2, 'unknown': 2} (net means all charges included).
+Price minimum, median, maximum: 3,200, 9,650, 19,900
+Duplicate packages: 0. Price outliers (kept): 1.
+Share of rows missing: menu_year 29%, min_guests 43%, appetizers 60%, salads 60%, soups 45%, rice_pasta_noodles 45%, meat_dishes 45%, fish_seafood 45%, vegetables 45%, desserts 60%, district 0%, price_basis 0%, incl_couple_room 0%, menu_items 45%, dessert_included 60%, seafood_included 45%, venue_type 0%
+Share of price variation that lies between hotels: 78%
+Rows that look identical to the model but have different prices: 23 (widest gap 6,000)
+
+Primary: Leave-One-Hotel-Out
+                   Mean MAE  SD MAE  Mean RMSE  SD RMSE  Mean MAPE %  Pooled MAPE %  Mean R2  Pooled MAE  Pooled RMSE  Pooled R2
+Median               3408.0  1709.0     3640.0   1796.0         38.6           44.1    -5.78      3591.0       4362.0      -0.37
+Random Forest        3456.0  2572.0     3673.0   2594.0         45.3           56.0    -8.10      4029.0       4966.0      -0.78
+Voting ensemble      3583.0  2214.0     3799.0   2227.0         43.9           54.0    -8.86      4052.0       4924.0      -0.75
+LightGBM             3610.0  2449.0     3838.0   2442.0         45.5           53.7    -8.12      4005.0       4997.0      -0.80
+CatBoost             3817.0  2113.0     4013.0   2172.0         42.4           53.2   -12.09      4216.0       5026.0      -0.82
+Gradient Boosting    3983.0  2123.0     4170.0   2157.0         48.3           57.9   -12.67      4473.0       5254.0      -0.99
+Linear Regression    4436.0  1782.0     4630.0   1748.0         50.3           47.3   -21.75      4029.0       4519.0      -0.47
+Lowest mean MAE: Median. No model beat the median baseline.
+Nested family selection (chosen inside each training split): mean hotel MAE 3,984; pooled MAE 4,125, pooled RMSE 4,896, pooled R2 -0.73.
+
+Secondary: GroupKFold, 5 folds
+                   Mean MAE  SD MAE  Mean RMSE  SD RMSE  Mean MAPE %  Pooled MAPE %  Mean R2  Pooled MAE  Pooled RMSE  Pooled R2
+Linear Regression    3439.0  1382.0     4019.0   1186.0         42.3           41.7    -2.67      3398.0       4118.0      -0.22
+Median               3600.0  1781.0     4036.0   1955.0         44.5           43.4    -3.25      3514.0       4316.0      -0.34
+LightGBM             4153.0  2468.0     4612.0   2367.0         55.0           53.5    -5.26      4055.0       4987.0      -0.79
+Voting ensemble      4300.0  2320.0     4739.0   2242.0         56.6           55.2    -5.69      4213.0       5065.0      -0.85
+Random Forest        4376.0  2380.0     4859.0   2197.0         59.8           58.6    -6.50      4313.0       5173.0      -0.93
+Gradient Boosting    4487.0  2284.0     4847.0   2297.0         58.9           57.7    -5.44      4404.0       5182.0      -0.93
+CatBoost             4620.0  2159.0     5077.0   2258.0         57.4           56.1    -6.15      4536.0       5388.0      -1.09
+Lowest mean MAE: Linear Regression. Better than the median baseline: Linear Regression.
+Hotels tested in each fold:
+  fold 1: Hibiscus Beach Hotel and Villas, Sentido Heritance Negombo
+  fold 2: Grandeeza
+  fold 3: Mount Lavinia Hotel, Radisson Blu Hotel Galadari Colombo
+  fold 4: Galle Face Hotel, The Barnhouse
+  fold 5: Earl's Regency Kandy, Queen's Hotel, The Grand Hotel Nuwara Eliya
+
+Why errors remain large
+- Very few hotels: the model has only a handful of examples of how hotels differ.
+- Much of the price difference is between hotels, driven by things not recorded
+  (star category, location within a district, brand).
+- Some packages of one hotel look identical in the data but cost different amounts.
+- Charges are not on one basis, and prices come from different years.
+What would help: prices from 25 or more hotels, with star category, meal type,
+serving style, full menu counts and the same tax basis. Then rerun this script.
+Section 2 uses 40 collected rows, a fixed feature set and the grids in section 4.
+Section 2C evaluates a wider feature/model search on those 40 rows and a 42-row
+variant with two eligible reference prices. The algorithms, tuning grids, feature
+search and row versions differ, so their same-named model MAEs are not interchangeable.
+Both protocols keep held-out hotels out of fitting; section 4's selected family is
+the deployed estimator.
+
+
+3. DATASET AND PREPARATION
+--------------------------
+Source   : public web pages and brochures of Sri Lankan vendors, collected 5 December 2026
+File     : data/cleaned/hotel_per_person_clean.csv (40 rows, 8 venues)
+Version  : v0.2 (data card); SHA-256 44035c76167abadd991f0eaf7c62bea86af7cde00f1521ee91b76188e62c5161
+Target   : price_lkr, range 3,200 to 19,900, median 9,650
+Verification: 40 of 40 training rows are not manually verified;
+               16 were expired at collection.
+Price bases: {'net': 26, 'plus_charges': 11, 'ambiguous': 2, 'unknown': 1}. Districts: {'Colombo': 15, 'Gampaha': 8, 'unknown': 8, 'Kandy': 6, 'Kalutara': 2, 'Nuwara Eliya': 1}.
+The wider evaluator also tests 42 rows from 10 venues when it adds two eligible
+reference rows; this is a separate dataset variant, not the deployed training set.
+Numeric features     : menu_year, min_guests, appetizers, salads, soups, rice_pasta_noodles, meat_dishes, fish_seafood, vegetables, desserts
+Categorical features : district, price_basis, incl_couple_room
+In section 2 the venue name only splits the data. In section 2A it is also a feature.
+
+Preparation steps
+  1. data/scripts/build_raw.py writes the raw records with a source address per row.
+  2. data/scripts/clean.py separates per-person, range and whole-event prices.
+  3. src/features.py turns a year span such as 2026-2027 into its first year and
+     fills missing categories with "unknown".
+  4. Missing numbers: CatBoost and LightGBM receive them as missing. Linear
+     Regression, the scikit-learn tree models and Median use median imputation with a missing flag
+     and one-hot encoding, fitted on training folds only.
+
+
+4. TRAINING AND TESTING METHOD
+------------------------------
+Nested cross-validation grouped by venue (src/train.py), random seed 42.
+  Outer loop : leave one venue out. The tested hotel is never seen in training.
+  Inner loop : leave one remaining venue out to tune each candidate.
+  Final model: tuning and selection are repeated on all rows before the final fit.
+Selection rule: lowest inner grouped-CV mean venue MAE among the models not taught in the
+module lectures. Taught (baselines only): Median, Hotel median, Linear Regression, Decision Tree, Random Forest, Gradient Boosting.
+The selected model is CatBoost; the outer results estimate this procedure separately.
+
+Model notes
+  CatBoost        : gradient boosted trees, MAE loss
+  LightGBM        : gradient boosted trees, MAE objective
+  Voting ensemble : equal-weight average of CatBoost, LightGBM and Random Forest
+  Extra Trees     : many trees with random split points, averaged
+  Baselines       : Median, Linear Regression, Decision Tree, Random Forest,
+                    Gradient Boosting
+
+Hyperparameter search grids
+  Median (lecture/baseline): no tuning
+  Linear Regression (lecture/baseline): no tuning
+  Random Forest (lecture/baseline): {'n_estimators': [200], 'max_depth': [3, 5, None], 'min_samples_leaf': [1, 3]}
+  Decision Tree (lecture/baseline): {'max_depth': [2, 3, 5], 'min_samples_leaf': [1, 3]}
+  Gradient Boosting (lecture/baseline): {'n_estimators': [100], 'learning_rate': [0.03, 0.1], 'max_depth': [2, 3]}
+  Extra Trees (not in lectures): {'n_estimators': [200], 'max_depth': [3, None], 'min_samples_leaf': [1, 3]}
+  CatBoost (not in lectures): {'depth': [2, 4], 'learning_rate': [0.03, 0.1], 'iterations': [200, 500], 'l2_leaf_reg': [1, 5]}
+  LightGBM (not in lectures): {'num_leaves': [3, 7], 'learning_rate': [0.03, 0.1], 'n_estimators': [100, 300], 'min_child_samples': [2, 5]}
+
+Final hyperparameters
+  Random Forest: {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200}
+  Decision Tree: {'max_depth': 5, 'min_samples_leaf': 1}
+  Gradient Boosting: {'learning_rate': 0.03, 'max_depth': 2, 'n_estimators': 100}
+  Extra Trees: {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200}
+  CatBoost: {'depth': 4, 'iterations': 200, 'l2_leaf_reg': 1, 'learning_rate': 0.1}
+  LightGBM: {'learning_rate': 0.1, 'min_child_samples': 5, 'n_estimators': 100, 'num_leaves': 7}
+
+Most influential features (mean absolute SHAP value, LKR)
+  district: 1,190
+  menu_year: 644
+  desserts: 446
+  min_guests: 324
+  rice_pasta_noodles: 253
+  price_basis: 225
+SHAP shows how the model behaves, not what causes prices.
+
+Library versions used for training: python 3.12.1, catboost 1.2.10, lightgbm 4.7.0, scikit-learn 1.9.1
+Rebuild: python src/train.py, python src/train_known.py, python src/train_dressing.py
+and python src/evaluate_unseen.py, then run notebooks/model_comparison.ipynb
+
+
+5. OTHER ESTIMATION METHODS IN THE APP (NOT MACHINE LEARNING)
+-------------------------------------------------------------
+5.1 Typical recent price
+    Median of each venue's median price (2025 onwards or undated): 11,800
+    On 32 recent prices from 7 venues, leaving one venue out:
+      Typical price average error : 2,936
+      Selected model (CatBoost) MAE: 3,736
+    Both figures are estimates from only 7 venues.
+
+5.2 Gold price forecast
+    Data: data/raw/gold_xau_lkr_raw.csv, 1673 daily values, 01 Jan 2020 to 04 Dec 2026.
+    Original publisher of this file: TO BE RECORDED.
+    Method: latest price grown at the average daily rate of the whole history.
+    Each past test used only prices known at its start date.
+
+          Tests  Trend MAPE %  Unchanged-price MAPE %
+Ahead                                                
+1 month     101           4.6                     4.6
+3 months     96           7.7                     7.7
+6 months     90          11.5                    13.1
+1 year       77          15.6                    23.6
+2 years      51          20.9                    42.9
+
+    The windows overlap, so test errors are not independent. Most tests cover a rising
+    market; future errors may differ. The app's band is an empirical error quantile,
+    not a calibrated prediction interval or demonstrated 80% coverage guarantee.
+    Machine learning models on lagged returns were less accurate than this method at
+    1, 3 and 6 months (notebooks/model_comparison.ipynb, model E).
+
+5.3 Photography rate table
+    Exact lookup in data/reference/photography_price_grid.csv.gz (518,400 rows, 11
+    columns). It forms a complete option grid and appears generated, but no generator
+    or provenance is present in the project. It is not vendor-quote evidence. The
+    notebook compares models on a sample of it (model D) only to show they recover the
+    grid; the app uses the exact lookup. Source requires manual documentation.
+
+5.4 Data deliberately not used for training
+    The 1,000 synthetic hotel scenarios and the combined file (almost all synthetic). The wider evaluation
+    separately includes only reference hotel rows marked ML_Eligible = Yes; it does
+    not change the deployed model's collected-data training set.
+
+
+6. LIMITATIONS AND HOW TO IMPROVE
+---------------------------------
+- Too few venues: collect quotations from 25 or more venues and 100 or more packages.
+- Prices are not verified with vendors, and tax bases differ between hotels.
+- Add hotel class, capacity, meal type and day of week, then test again with the
+  same leave-one-venue-out method.
