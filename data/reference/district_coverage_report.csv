@@ -1,0 +1,26 @@
+District,Province,Verified_Venues_Listed,Venues_With_Official_Source,Real_Price_Observations,ML_Eligible_Observations,Synthetic_Scenarios,Beach_Eligible,Data_Availability_Status
+Colombo,Western,5,2,7,6,40,Yes,ML-eligible per-person prices
+Gampaha,Western,2,1,0,0,40,Yes,"Venues only, no price"
+Kalutara,Western,5,1,19,1,40,Yes,ML-eligible per-person prices
+Kandy,Central,4,2,9,7,40,No,ML-eligible per-person prices
+Matale,Central,1,1,4,0,40,No,"Limited prices, none ML-eligible"
+Nuwara Eliya,Central,1,1,1,0,40,No,"Limited prices, none ML-eligible"
+Galle,Southern,2,1,0,0,40,Yes,"Venues only, no price"
+Matara,Southern,6,4,0,0,40,Yes,"Venues only, no price"
+Hambantota,Southern,2,0,0,0,40,Yes,"Venues only, no price"
+Jaffna,Northern,5,1,0,0,40,Yes,"Venues only, no price"
+Kilinochchi,Northern,0,0,0,0,40,Yes,No venue verified
+Mannar,Northern,0,0,0,0,40,Yes,No venue verified
+Mullaitivu,Northern,0,0,0,0,40,Yes,No venue verified
+Vavuniya,Northern,0,0,0,0,40,No,No venue verified
+Batticaloa,Eastern,3,0,0,0,40,Yes,"Venues only, no price"
+Ampara,Eastern,1,0,0,0,40,Yes,"Venues only, no price"
+Trincomalee,Eastern,3,1,0,0,40,Yes,"Venues only, no price"
+Kurunegala,North Western,4,3,1,0,40,No,"Limited prices, none ML-eligible"
+Puttalam,North Western,0,0,0,0,40,Yes,No venue verified
+Anuradhapura,North Central,2,1,0,0,40,No,"Venues only, no price"
+Polonnaruwa,North Central,1,1,0,0,40,No,"Venues only, no price"
+Badulla,Uva,2,1,0,0,40,No,"Venues only, no price"
+Monaragala,Uva,3,0,0,0,40,No,"Venues only, no price"
+Ratnapura,Sabaragamuwa,3,0,0,0,40,No,"Venues only, no price"
+Kegalle,Sabaragamuwa,0,0,0,0,40,No,No venue verified

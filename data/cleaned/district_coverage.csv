@@ -1,0 +1,26 @@
+district,province,hotel_rows,hotel_venues,photography_rows,status
+Colombo,Western,15,3,0,has rows
+Gampaha,Western,8,1,0,has rows
+Kalutara,Western,6,2,0,has rows
+Kandy,Central,6,1,5,has rows
+Matale,Central,0,0,0,no usable price found
+Nuwara Eliya,Central,1,1,0,has rows
+Galle,Southern,0,0,0,no usable price found
+Matara,Southern,0,0,0,no usable price found
+Hambantota,Southern,0,0,0,no usable price found
+Jaffna,Northern,0,0,5,has rows
+Kilinochchi,Northern,0,0,0,no usable price found
+Mannar,Northern,0,0,0,not searched specifically
+Vavuniya,Northern,0,0,0,no usable price found
+Mullaitivu,Northern,0,0,0,not searched specifically
+Batticaloa,Eastern,0,0,0,no usable price found
+Ampara,Eastern,0,0,0,no usable price found
+Trincomalee,Eastern,0,0,0,no usable price found
+Kurunegala,North Western,28,1,0,has rows
+Puttalam,North Western,0,0,0,no usable price found
+Anuradhapura,North Central,0,0,0,no usable price found
+Polonnaruwa,North Central,0,0,0,no usable price found
+Badulla,Uva,0,0,0,no usable price found
+Monaragala,Uva,0,0,0,no usable price found
+Ratnapura,Sabaragamuwa,0,0,0,no usable price found
+Kegalle,Sabaragamuwa,0,0,0,no usable price found

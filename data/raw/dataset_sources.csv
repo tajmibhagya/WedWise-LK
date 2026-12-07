@@ -1,0 +1,19 @@
+source_id,provider_name,district,source_type,source_url,accessed_at
+S01,Galle Face Hotel,Colombo,official web page,https://gallefacehotel.com/weddings/wedding-packages,2026-12-05
+S02,Radisson Blu Hotel Galadari Colombo,Colombo,official web page,https://www.radissonhotels.com/en-us/hotels/radisson-blu-galadari-colombo/weddings,2026-12-05
+S03,Sentido Heritance Negombo,Gampaha,official PDF brochure 2025,https://www.heritancehotels.com/sentido-heritance/wp-content/uploads/sites/9/2025/05/Sentido-Heritance-Negombo-Wedding-Menu-2025.pdf,2026-12-05
+S04,Sentido Heritance Negombo,Gampaha,PDF brochure 2026 (non-primary host domain: confirm with hotel),https://heritancehotels.eme-devops.com/sites/9/2025/05/Sentido-Heritance-Negombo-Wedding-Menu-2026-.pdf,2026-12-05
+S05,Earl's Regency Kandy,Kandy,PDF brochure 2026-2027 (CDN host),https://d3a2q5al71qg9.cloudfront.net/sites/2/2026/08/Earls-Wedding-Package-Menu-2026-2027.pdf,2026-12-05
+S06,The Barnhouse,Kalutara,official PDF brochure 2026,https://barnhouse.lk/wp-content/uploads/2026/01/2026-The-Barnhouse-Mini-Barn-Wedding-Homecoming-Engagement-Packages-Menus-by-The-Barn.pdf,2026-12-05
+S07,Soba Lanka Holiday Resort,Kurunegala,official web page,https://sobalanka.com/packages/wedding,2026-12-05
+S08,AJ Creation,,official web page,https://ajcreationlk.com/pricing,2026-12-05
+S09,Sai Photography,Jaffna,official web page,https://saiphotography.lk/services,2026-12-05
+S10,Galadari Hotel,Colombo,official web page,https://galadarihotel.lk/weddings-events/weddings/wedding-packages-and-menu,2026-12-05
+S11,Grandeeza,,official web page (historical 2021 menus),https://www.grandeeza.com/wedding-menus-2021/,2026-12-05
+S12,Mount Lavinia Hotel,Colombo,official PDF (undated),https://www.mountlaviniahotel.com/wp-content/uploads/2024/08/MLH-Wedding-Menu-1.pdf,2026-12-05
+S13,The Grand Hotel Nuwara Eliya,Nuwara Eliya,official voucher page,https://vouchers.thegrandhotelnuwaraeliya.com/product/wedding-packages/,2026-12-05
+S14,Hibiscus Beach Hotel,Kalutara,official web page + PDF,https://www.hibiscusbeachhotel.com/wedding.php,2026-12-05
+S15,Studio N&K,,official web page,https://studio-nk.lk/packages/wedding-package/,2026-12-05
+S16,Studio N&K,,official web page (video),https://studio-nk.lk/videography/wedding-video/,2026-12-05
+S17,Y Creations Photography,Kandy,official web page,https://www.ycreationsphotography.com/weddings,2026-12-05
+S18,Udarata.LK,Kandy,official web page (older page),https://udarata.lk/wedding-photography/,2026-12-05

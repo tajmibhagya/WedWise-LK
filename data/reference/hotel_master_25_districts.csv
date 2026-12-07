@@ -1,0 +1,56 @@
+Hotel_ID,Hotel_Name,District,Province,City_or_Area,Hotel_Type,Stars,Reported_Stars_Unofficial,Venue_Capacity,Capacity_Note,Verification_Status,Source_URL,Collection_Date
+H001,Galle Face Hotel,Colombo,Western,Colombo,Hotel,Unknown,,1000,Chequerboard up to 1000; Jubilee 150-200; Grand 250-280,Official_Page_Read,https://gallefacehotel.com/weddings/wedding-packages/,2026-12-06
+H002,The Kingsbury,Colombo,Western,Colombo,Hotel,Unknown,,,,Official_Search_Excerpt,https://www.thekingsburyhotel.com/weddings/wedding-packages-and-menus,2026-12-06
+H003,Cinnamon Lakeside Colombo,Colombo,Western,Colombo,Hotel,Unknown,5 (WedMeGood),600,400-600 pax,Directory_Listing,https://www.wedmegood.com/vendors/colombo/wedding-venues/,2026-12-06
+H004,Taj Samudra,Colombo,Western,Colombo,Hotel,Unknown,5 (WedMeGood),500,300-500 pax,Directory_Listing,https://www.wedmegood.com/vendors/colombo/wedding-venues/,2026-12-06
+H005,Movenpick Hotel Colombo,Colombo,Western,Colombo,Hotel,Unknown,,150,70-150 pax,Directory_Listing,https://www.wedmegood.com/vendors/colombo/wedding-venues/,2026-12-06
+H006,Jetwing Blue,Gampaha,Western,Negombo,Beach resort,Unknown,,,Wedding hall mentioned in guest review,Directory_Listing,https://www.tripadvisor.com/HotelsList-Negombo-Wedding-Resorts-zfp32057017.html,2026-12-06
+H007,Wasala Nature Resort,Gampaha,Western,Radawana,Resort,Unknown,,,,Official_Search_Excerpt,https://wasalanatureresort.com/,2026-12-06
+H008,Hibiscus Beach Hotel and Villas,Kalutara,Western,Kalutara,Beach hotel,Unknown,,,,Official_Page_Read,https://www.hibiscusbeachhotel.com/wedding.php,2026-12-06
+H009,Laya Beach,Kalutara,Western,Wadduwa,Beach hotel,Unknown,,,,Secondary_Source,https://peaklanka.com/topics/how-much-does-a-wedding-cost-in-sri-lanka/,2026-12-06
+H010,Anantara Kalutara Resort,Kalutara,Western,Kalutara,Resort,Unknown,,400,Up to 400,Directory_Listing,https://www.myeventz.co.in/venues/Anantara-Kalutara-Resort,2026-12-06
+H011,Avani Kalutara Resort,Kalutara,Western,Kalutara,Resort,Unknown,,600,200 outdoor; 600 ballroom,Directory_Listing,https://traveltriangle.com/blog/wedding-venues-in-sri-lanka/,2026-12-06
+H012,The Villas Wadduwa by Amaya,Kalutara,Western,Wadduwa,Resort,Unknown,,800,100-800 pax,Directory_Listing,https://www.wedmegood.com/vendors/sri-lanka/wedding-venues/,2026-12-06
+H013,Earl's Regency,Kandy,Central,Kandy,Hotel,Unknown,,550,Congress 150; Regent 550; Far Pavilion 230/450,Official_Page_Read,https://d3a2q5al71qg9.cloudfront.net/sites/2/2026/08/Earls-Wedding-Package-Menu-2026-2027.pdf,2026-12-06
+H014,Queen's Hotel,Kandy,Central,Kandy,Heritage hotel,Unknown,,,,Official_Page_Read,https://queenshotel.lk/weddings-and-events/wedding-packages/,2026-12-06
+H015,Hotel Thilanka,Kandy,Central,Kandy,Hotel,Unknown,,,,Secondary_Source,https://peaklanka.com/topics/how-much-does-a-wedding-cost-in-sri-lanka/,2026-12-06
+H016,Mahaweli Reach Hotel,Kandy,Central,Kandy,Hotel,Unknown,"5 (Wikipedia, accredited 2000)",,,Secondary_Source,https://en.wikipedia.org/wiki/Mahaweli_Reach_Hotel,2026-12-06
+H017,Jetwing Lake,Matale,Central,Dambulla,Hotel,Unknown,,,,Official_Search_Excerpt,https://www.jetwinghotels.com/wp-content/uploads/2025/02/Jetwing-Lake-Wedding-Packages-2025.pdf,2026-12-06
+H018,The Grand Hotel,Nuwara Eliya,Central,Nuwara Eliya,Heritage hotel,Unknown,,,,Official_Search_Excerpt,https://vouchers.thegrandhotelnuwaraeliya.com/product/wedding-packages/,2026-12-06
+H019,Jetwing Lighthouse,Galle,Southern,Galle,Hotel,Unknown,,,,Official_Search_Excerpt,https://www.jetwinghotels.com/jetwinglighthouse/wedding-hotels-galle/,2026-12-06
+H020,Tamarind Hill,Galle,Southern,Galle,Manor hotel,Unknown,,,Intimate,Directory_Listing,https://traveltriangle.com/blog/wedding-venues-in-sri-lanka/,2026-12-06
+H021,Weligama Bay Marriott Resort & Spa,Matara,Southern,Weligama,Resort,Unknown,,300,150-300 pax,Directory_Listing,https://www.wedmegood.com/vendors/sri-lanka/wedding-venues/all/wedding-hotels/,2026-12-06
+H022,Jade Banquet Hall,Matara,Southern,Matara,Banquet hall,Unknown,,300,Up to 300,Venue_Social_Page,https://www.facebook.com/jadebanquethall/,2026-12-06
+H023,Dumindu Hotel & Banquet Hall,Matara,Southern,Parawahera,Hotel and banquet hall,Unknown,,,,Official_Search_Excerpt,https://www.duminduhotel.com/,2026-12-06
+H024,Halcyon Banquet,Matara,Southern,Matara,Banquet hall,Unknown,,,250+ seating,Official_Search_Excerpt,https://www.halcyonbanquet.com/,2026-12-06
+H025,Wickramasinghe Reception Hall,Matara,Southern,Kirinda Puhulwella,Reception hall,Unknown,,400,400,Official_Search_Excerpt,https://www.wickramasinghereceptionhall.lk/index.html,2026-12-06
+H026,Savoury Garden Reception Hall,Matara,Southern,Devinuwara,Reception hall,Unknown,,,,Official_Search_Excerpt,https://savourygarden.lk/,2026-12-06
+H027,Shangri-La Hambantota,Hambantota,Southern,Hambantota,Resort,Unknown,5 (WedMeGood),500,300-500 pax,Directory_Listing,https://www.wedmegood.com/vendors/sri-lanka/wedding-venues/all/wedding-hotels/,2026-12-06
+H028,Anantara Peace Haven Tangalle,Hambantota,Southern,Tangalle,Resort,Unknown,,,,Secondary_Source,https://catchceylon.com/en/blog/sri-lanka-destination-wedding-guide-2026-beaches-villas-costs/,2026-12-06
+H029,Tilko Jaffna City Hotel,Jaffna,Northern,Jaffna,Hotel,Unknown,,600,Up to 600,Secondary_Source,https://velvetknot.in/sri-lankan-tamil-wedding/,2026-12-06
+H030,The Thinnai,Jaffna,Northern,Thirunelveli,Hotel,Unknown,,200,About 200,Secondary_Source,https://velvetknot.in/sri-lankan-tamil-wedding/,2026-12-06
+H031,Jetwing Jaffna,Jaffna,Northern,Jaffna,Hotel,Unknown,,100,Restaurant up to 100,Secondary_Source,https://velvetknot.in/sri-lankan-tamil-wedding/,2026-12-06
+H032,Loyolas Wedding Hall,Jaffna,Northern,Jaffna,Wedding hall,Unknown,,,,Secondary_Source,https://velvetknot.in/sri-lankan-tamil-wedding/,2026-12-06
+H033,Vijeay Palace,Jaffna,Northern,Jaffna,Wedding hall,Unknown,,,,Official_Search_Excerpt,https://vijeaypalace.com/,2026-12-06
+H034,Anjana Grand Place,Batticaloa,Eastern,Batticaloa,Banquet hall,Unknown,,,,Directory_Listing,https://www.lankaservices.lk/ad/banquet-halls-in-batticoloa-anjana-grand-place,2026-12-06
+H035,Anantaya Resort and Spa Passikudah,Batticaloa,Eastern,Passikudah,Resort,Unknown,,,Banquet hall listed,Directory_Listing,https://pk.trip.com/hotels/romantic/city/lk/batticaloa.html,2026-12-06
+H036,The Bay Pasikuda,Batticaloa,Eastern,Passikudah,Resort,Unknown,,,Wedding services listed,Directory_Listing,https://pk.trip.com/hotels/romantic/city/lk/batticaloa.html,2026-12-06
+H037,Monty Hotel,Ampara,Eastern,Ampara,Hotel,Unknown,,,Old guest review mentions a wedding,Weak_Evidence,https://www.tripadvisor.com/Hotel_Review-g1815618-d1815619-Reviews-Monty_Hotel-Ampara_Eastern_Province.html,2026-12-06
+H038,Amaranthe Bay Resort,Trincomalee,Eastern,Trincomalee,Resort,Unknown,,,Banquet hall listed,Directory_Listing,https://www.tripadvisor.com/HotelsList-Trincomalee-Hotels-With-Banquet-Hall-zfp18432795.html,2026-12-06
+H039,Trinco Blu by Cinnamon,Trincomalee,Eastern,Trincomalee,Resort,Unknown,,,Banquet hall listed,Directory_Listing,https://www.tripadvisor.com/HotelsList-Trincomalee-Hotels-With-Banquet-Hall-zfp18432795.html,2026-12-06
+H040,GR Plaza,Trincomalee,Eastern,Trincomalee,Banquet hall,Unknown,,,,Official_Search_Excerpt,https://www.grplaza.com/banquet-hall,2026-12-06
+H041,Hotel Asliya,Kurunegala,North Western,Kurunegala,Hotel,Unknown,,600,Up to 600,Official_Search_Excerpt,https://www.asliyahotels.com/,2026-12-06
+H042,Soba Lanka Holiday Resort,Kurunegala,North Western,Melsiripura,Resort,Unknown,,400,50-400 guests,Official_Page_Read,https://sobalanka.com/rates,2026-12-06
+H043,The Epitome Hotel,Kurunegala,North Western,Kurunegala,Hotel,Unknown,,,Ballroom,Official_Search_Excerpt,https://www.epitomehotel.com/,2026-12-06
+H044,Golden Paddy Banquet Hall,Kurunegala,North Western,Kurunegala,Banquet hall,Unknown,,,,Directory_Listing,https://www.lankaholidays.com/holiday-homes/accommodation_details-40165.html,2026-12-06
+H045,Rajarata Hotel,Anuradhapura,North Central,Anuradhapura,Hotel,Unknown,,,Margosa garden wedding venue,Official_Search_Excerpt,https://rajaratahotel.lk/offers,2026-12-06
+H046,Heritage Anuradhapura,Anuradhapura,North Central,Anuradhapura,Hotel,Unknown,,,,Directory_Listing,https://www.wedmegood.com/wedding-venues/Heritage-Anuradhapura-1333748,2026-12-06
+H047,Hotel Sudu Araliya,Polonnaruwa,North Central,Polonnaruwa,Hotel,Unknown,,,Page lists halls of 250 and 500; check mapping,Official_Search_Excerpt,https://www.araliyaresorts.com/hotel-sudu-araliya/weddings/,2026-12-06
+H048,Hotel Onix Badulla,Badulla,Uva,Badulla,Hotel,Unknown,,,,Official_Search_Excerpt,https://www.hotelonixbadulla.com/,2026-12-06
+H049,The Heritage Grand,Badulla,Uva,Badulla,Guest house,Unknown,,,Wedding mentioned in old review,Weak_Evidence,https://www.tripadvisor.com/ShowUserReviews-g1950222-d4185726-r374223434-The_Heritage_Grand-Badulla_Uva_Province.html,2026-12-06
+H050,The Grand Pearl Resort,Monaragala,Uva,Monaragala,Resort,Unknown,,,,Directory_Listing,https://dayouting.lk/Uva/province/Monaragala/district/Banquet-Hall,2026-12-06
+H051,Capital Resort Inn,Monaragala,Uva,Bibile,Resort,Unknown,,,,Directory_Listing,https://dayouting.lk/Uva/province/Monaragala/district/Banquet-Hall,2026-12-06
+H052,Eth Yahana Hotel,Monaragala,Uva,Kataragama,Hotel,Unknown,,,,Directory_Listing,https://dayouting.lk/Uva/province/Monaragala/district/Banquet-Hall,2026-12-06
+H053,Kethumathee Hotel & Banquet,Ratnapura,Sabaragamuwa,Ratnapura,Hotel and banquet hall,Unknown,,,,Venue_Social_Page,https://www.facebook.com/kethumathee/,2026-12-06
+H054,Wijaya Resort,Ratnapura,Sabaragamuwa,Ratnapura,Resort,Unknown,,,,Directory_Listing,https://dayouting.lk/Sabaragamuwa/province/Ratnapura/district/Banquet-Hall,2026-12-06
+H055,Grand Sasha Hotel,Ratnapura,Sabaragamuwa,Ratnapura,Hotel,Unknown,,,,Directory_Listing,https://dayouting.lk/Sabaragamuwa/province/Ratnapura/district/Banquet-Hall,2026-12-06

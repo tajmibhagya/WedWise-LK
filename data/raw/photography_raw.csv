@@ -1,0 +1,19 @@
+record_id,source_id,provider_name,district,package_name,price_lkr,coverage_hours,photographers,videographers,drone,video,print_album,notes,collection_date,source_url,manually_verified,price_type,extraction
+PHO0001,S08,AJ Creation,,Basic Wedding,45000,6,1,,,,,300+ edited photos,2026-12-05,https://ajcreationlk.com/pricing,no,listed,page_reader
+PHO0002,S08,AJ Creation,,Premium Wedding,85000,10,2,,yes,,,600+ edited photos,2026-12-05,https://ajcreationlk.com/pricing,no,listed,page_reader
+PHO0003,S08,AJ Creation,,Luxury Wedding,140000,,2,,yes,yes,yes,Full day; 1000+ photos; engagement shoot,2026-12-05,https://ajcreationlk.com/pricing,no,listed,page_reader
+PHO0004,S09,Sai Photography,Jaffna,Standard,200000,8-9,2,2,,yes,yes,Hall only,2026-12-05,https://saiphotography.lk/services,no,listed,page_reader
+PHO0005,S09,Sai Photography,Jaffna,Advanced,260000,10,2,3,,yes,yes,,2026-12-05,https://saiphotography.lk/services,no,listed,page_reader
+PHO0006,S09,Sai Photography,Jaffna,Advanced Plus,320000,10,2,3,,yes,yes,,2026-12-05,https://saiphotography.lk/services,no,listed,page_reader
+PHO0007,S09,Sai Photography,Jaffna,Premium,400000,12,3,3,yes,yes,yes,Includes 1 candid photographer,2026-12-05,https://saiphotography.lk/services,no,listed,page_reader
+PHO0008,S09,Sai Photography,Jaffna,Premium Elite,650000,,3,4,yes,yes,yes,Full day; includes candid crew,2026-12-05,https://saiphotography.lk/services,no,listed,page_reader
+PHO0009,S15,Studio N&K,,Essential (photo + video),180000,3-4,1,1,,yes,,100+ edited photos,2026-12-05,https://studio-nk.lk/packages/wedding-package/,no,listed,search_excerpt
+PHO0010,S15,Studio N&K,,Classic (photo + video),275000,5-6,1,1,,yes,,200+ edited photos,2026-12-05,https://studio-nk.lk/packages/wedding-package/,no,listed,search_excerpt
+PHO0011,S15,Studio N&K,,Premium (photo + video),420000,6-8,1,1,,yes,,300+ edited photos,2026-12-05,https://studio-nk.lk/packages/wedding-package/,no,listed,search_excerpt
+PHO0012,S16,Studio N&K,,Basic wedding film,49000,3,,,,yes,,"Offer price; normal 55,000; up to 3 hours",2026-12-05,https://studio-nk.lk/videography/wedding-video/,no,offer,search_excerpt
+PHO0013,S16,Studio N&K,,Classic wedding film,95000,6,,,,yes,,"Offer price; normal 109,000; up to 6 hours",2026-12-05,https://studio-nk.lk/videography/wedding-video/,no,offer,search_excerpt
+PHO0014,S17,Y Creations Photography,Kandy,Collection 1 (name not shown),125000,,,,,,yes,Pre-shoot 2h; full wedding day; 8x20 album,2026-12-05,https://www.ycreationsphotography.com/weddings,no,starting,search_excerpt
+PHO0015,S17,Y Creations Photography,Kandy,Collection 2 (name not shown),195000,,,,,,yes,Pre-shoot 4h; full wedding day; 10x24 album,2026-12-05,https://www.ycreationsphotography.com/weddings,no,starting,search_excerpt
+PHO0016,S17,Y Creations Photography,Kandy,Collection 3 (name not shown),355000,,,,,,yes,Up to three days of coverage,2026-12-05,https://www.ycreationsphotography.com/weddings,no,starting,search_excerpt
+PHO0017,S18,Udarata.LK,Kandy,Wedding day package,120000,,,,,,yes,Older page; current validity unknown,2026-12-05,https://udarata.lk/wedding-photography/,no,listed,search_excerpt
+PHO0018,S18,Udarata.LK,Kandy,Homecoming package,30000,,,,,,,Homecoming day only,2026-12-05,https://udarata.lk/wedding-photography/,no,listed,search_excerpt

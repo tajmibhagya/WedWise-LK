@@ -1,0 +1,11 @@
+source_id,provider_name,charge,price_lkr,unit,basis,collection_date,source_url
+S01,Galle Face Hotel,"Traditional group (ashtaka, dancers, drummers, poruwa essentials)",80000,per_event,nett,2026-12-05,https://gallefacehotel.com/weddings/wedding-packages
+S10,Galadari Hotel,Additional hour beyond 5 hours,50000,per_hour,not stated,2026-12-05,https://galadarihotel.lk/weddings-events/weddings/wedding-packages-and-menu
+S03,Sentido Heritance Negombo,"Venue charge, bookings below 100 guests",100000,per_event,not stated,2026-12-05,https://www.heritancehotels.com/sentido-heritance/wp-content/uploads/sites/9/2025/05/Sentido-Heritance-Negombo-Wedding-Menu-2025.pdf
+S04,Sentido Heritance Negombo,"Venue charge, bookings below 100 guests",100000,per_event,not stated,2026-12-05,https://heritancehotels.eme-devops.com/sites/9/2025/05/Sentido-Heritance-Negombo-Wedding-Menu-2026-.pdf
+S05,Earl's Regency Kandy,Congress Hall venue charge below 100 guests,75000,per_event,net,2026-12-05,https://d3a2q5al71qg9.cloudfront.net/sites/2/2026/08/Earls-Wedding-Package-Menu-2026-2027.pdf
+S05,Earl's Regency Kandy,Regent Ballroom venue charge below 200 guests,150000,per_event,net,2026-12-05,https://d3a2q5al71qg9.cloudfront.net/sites/2/2026/08/Earls-Wedding-Package-Menu-2026-2027.pdf
+S11,Grandeeza,Extra hour beyond 5 hours (2021),50000,per_hour,nett,2026-12-05,https://www.grandeeza.com/wedding-menus-2021/
+S14,Hibiscus Beach Hotel,Extra hour (Gold tier),6000,per_hour,not stated,2026-12-05,https://www.hibiscusbeachhotel.com/wedding.php
+S14,Hibiscus Beach Hotel,Multimedia (Platinum extras),17500,per_event,not stated,2026-12-05,https://www.hibiscusbeachhotel.com/wedding.php
+S14,Hibiscus Beach Hotel,Chair cover (Platinum extras),100,per_item,not stated,2026-12-05,https://www.hibiscusbeachhotel.com/wedding.php
