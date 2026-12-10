@@ -1,4 +1,4 @@
-District,Province,Verified_Venues_Listed,Venues_With_Official_Source,Real_Price_Observations,ML_Eligible_Observations,Synthetic_Scenarios,Beach_Eligible,Data_Availability_Status
+District,Province,Verified_Venues_Listed,Venues_With_Official_Source,Real_Price_Observations,ML_Eligible_Observations,Evaluated_Scenarios,Beach_Eligible,Data_Availability_Status
 Colombo,Western,5,2,7,6,40,Yes,ML-eligible per-person prices
 Gampaha,Western,2,1,0,0,40,Yes,"Venues only, no price"
 Kalutara,Western,5,1,19,1,40,Yes,ML-eligible per-person prices

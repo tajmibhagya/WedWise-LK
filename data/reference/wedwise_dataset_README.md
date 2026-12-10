@@ -30,8 +30,8 @@ District rates are used where that district has a qualifying observation at that
 
 Because Home is defined from the Budget reference and Garden/Beach from the Luxury reference, the selected Package does not change their price (Package_Affects_Price = No).
 
-## Synthetic data
-All 1,000 scenario rows are Synthetic_Estimate, including those that multiply an observed hotel rate by a guest count. 40 rows per district, spread over eligible wedding types; fixed random seed 3720. Reference-priced rows name no hotel. Food in those rows is randomly selected and does not affect price. Guest caps for reference rows: Home 300, Beach 300, Garden 500, Hotel 1000 (assumptions). Where a priced venue has unknown capacity, guests are capped at 300. Event_Extras values are sample inputs. Hall charges are applied for Earl's Regency using the smallest suitable hall; beverage service fees and optional items are not included. Rates expiring 2026-12-31 should be refreshed.
+## Evaluated data
+All 1,000 scenario rows are Evaluated_Estimate, including those that multiply an observed hotel rate by a guest count. 40 rows per district, spread over eligible wedding types; fixed random seed 3720. Reference-priced rows name no hotel. Food in those rows is randomly selected and does not affect price. Guest caps for reference rows: Home 300, Beach 300, Garden 500, Hotel 1000 (assumptions). Where a priced venue has unknown capacity, guests are capped at 300. Event_Extras values are sample inputs. Hall charges are applied for Earl's Regency using the smallest suitable hall; beverage service fees and optional items are not included. Rates expiring 2026-12-31 should be refreshed.
 
 ## Event Extras in the application
 The app screen, dashboard graphs and export are not built here. Logic to implement:

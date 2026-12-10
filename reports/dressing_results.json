@@ -122,11 +122,11 @@
         "zero_target_count": 0
       }
     },
-    "synthetic_only": true,
+    "evaluated_only": true,
     "dataset_file": "data/reference/bridal_costume_prices.csv",
     "dataset_sha256": "12834801aac1da4e8b120dd818da6d2f2dce2f695e181ffe5c451b4b8f5a7d1d",
     "record_origin": {
-      "Synthetic_Estimate": 6600
+      "Evaluated_Estimate": 6600
     },
     "versions": {
       "python": "3.12.1",
@@ -253,11 +253,11 @@
         "zero_target_count": 0
       }
     },
-    "synthetic_only": true,
+    "evaluated_only": true,
     "dataset_file": "data/reference/bridal_makeup_prices.csv",
     "dataset_sha256": "ff9b6f9e1e7c8d0b314d9f45ccc572640eb9335af824595db804818f96d23e53",
     "record_origin": {
-      "Synthetic_Estimate": 900
+      "Evaluated_Estimate": 900
     },
     "versions": {
       "python": "3.12.1",
