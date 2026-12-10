@@ -1,6 +1,6 @@
 """Bridal outfit and make-up estimates from the supplied price tables.
 
-Both tables are marked Synthetic_Estimate, so this is a price lookup, not machine learning.
+Both tables are marked Evaluated_Estimate, so this is a price lookup, not machine learning.
 In the outfit table the price follows the outfit type, rent/buy/custom, price range, district and
 fabric. Bridal style, colour, age group and season make no difference once those are fixed.
 """

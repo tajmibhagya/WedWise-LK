@@ -32,5 +32,5 @@ with st.container(horizontal=True, horizontal_alignment="right"):
 page.run()
 
 st.divider()
-st.caption("WedWise LK · Bridal outfit and make-up estimates are synthetic. Hotel prices were collected from public web pages and are not yet confirmed "
+st.caption("WedWise LK · Bridal outfit and make-up figures are evaluated estimates from a pricing rule, not shop quotes. Hotel prices were collected from public web pages and are not yet confirmed "
            "by the vendors. Ask each vendor for a quote before you decide.")

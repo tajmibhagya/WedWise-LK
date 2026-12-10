@@ -26,7 +26,7 @@ st.html(f"""<div class="stats">
   <div><b>{len(data.venues)}</b>venues listed</div>
   <div><b>{len(data.coverage)}</b>districts to choose from</div>
   <div><b>{len(BRANCHES)}</b>cost areas covered</div>
-  <div><b>{len(data.hotels)}</b>hotel prices for the model</div>
+  <div><b>{len(data.hotels)}</b>observed hotel prices</div>
 </div>""")
 
 st.header("Your planning journey")

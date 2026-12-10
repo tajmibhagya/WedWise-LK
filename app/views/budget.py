@@ -105,9 +105,11 @@ with price_tab:
         b.caption(f"Average test error {ui.money(typical['mae'])} per guest.")
         st.info("Is your hotel one of those in our data? Choose 'A hotel in our data' on the "
                 "planning page for a more accurate price.")
-        st.write(f"Both were tested on {typical['rows']} recent prices, each time without the hotel "
-             "being priced. The typical price had the smaller error in that check. These are "
-             "small-sample comparisons; a quotation from the hotel is preferable.")
+        closer = ("The selected model" if typical["model_mae"] < typical["mae"]
+                  else "The typical price")
+        st.write(f"Both were tested on {typical['rows']} recent observed prices, each time without "
+                 f"the hotel being priced. {closer} had the smaller error in that check. These "
+                 "are small-sample comparisons; a quotation from the hotel is preferable.")
         other = "typical" if plan["price_source"] == "ml" else "ml"
         text = {"typical": "Use the typical recent price",
                 "ml": "Use the machine learning estimate"}[other]

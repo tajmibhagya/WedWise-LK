@@ -356,8 +356,8 @@ def estimate(plan, data, model, info):
                             "photography, so you may be counting photography twice.")
     if any(plan["items"].get(k, {}).get("on") and plan["items"][k].get("source") == "table"
            for k in ("bridal_outfit", "makeup")):
-        warnings.append("Bridal outfit and make-up estimates come from a synthetic price table, "
-                        "not from shop quotes. Confirm them with your salon.")
+        warnings.append("Bridal outfit and make-up estimates are evaluated estimates from a price table "
+                        "built with a pricing rule, not shop quotes. Confirm them with your salon.")
     # Paid on top of any package, for both arrangements
     services.append(Line(EXTRAS, "Event extras", float(plan["event_extras"]), USER))
     return Estimate(lines + services, plan["guests"], float(plan["budget"]), per_guest,

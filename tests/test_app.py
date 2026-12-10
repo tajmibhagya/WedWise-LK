@@ -195,7 +195,8 @@ def test_dark_mode_stays_on_across_pages():
 
 
 @pytest.mark.parametrize("task", ["Unseen hotels", "Hotels in the data",
-                                  "Bridal outfit (synthetic)", "Make-up (synthetic)"])
+                                  "Bridal outfit (evaluated)", "Make-up (evaluated)",
+                                  "Gold price"])
 def test_dashboard_model_charts(task):
     app = start("dashboard")
     app.session_state["w_chart_task"] = task

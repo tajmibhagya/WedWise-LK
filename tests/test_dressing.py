@@ -43,14 +43,14 @@ def test_dressing_estimates_are_added_to_the_plan(data):
                                    "Satin")
     face = dressing.makeup_price(data.dressing, "Colombo", "Normal", "Professional", False, False)
     assert result.total == 1_000_000 + outfit + face
-    assert any("synthetic" in w for w in result.warnings)
+    assert any("evaluated" in w for w in result.warnings)
 
 
-def test_synthetic_scores_match_grouped_oof_predictions():
+def test_evaluated_scores_match_grouped_oof_predictions():
     found = json.loads((ROOT / "reports" / "dressing_results.json").read_text())
     predictions = pd.read_csv(ROOT / "reports" / "dressing_oof_predictions.csv")
     for task_name, info in found.items():
-        assert info["synthetic_only"]
+        assert info["evaluated_only"]
         assert info["grouped"]
         assert "price-template group" in info["split"]
         assert info["best_ensemble"] not in ("Median", "Linear Regression")

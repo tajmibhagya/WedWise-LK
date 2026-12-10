@@ -116,7 +116,7 @@ def model_sets():
     scores["Nested selection"] = dict(unseen["nested_selection"])
     known_scores = {name: dict(found) for name, found in known["results"].items()}
     known_scores["Nested selection"] = dict(known["nested_selection"])
-    synthetic = ("Synthetic table: these scores show how well a model recovers the table's "
+    evaluated = ("Evaluated table: these scores show how well a model recovers the table's "
                  "own pattern, not real shop prices.")
     sets = {
         "Unseen hotels": (scores, "Unverified published prices. Hotels are held out as groups; "
@@ -125,19 +125,58 @@ def model_sets():
         "Hotels in the data": (known_scores, "Unverified published prices. These scores apply "
                        "only to hotels already represented in the data.",
                                pd.read_csv(ROOT / "reports" / "known_venue_predictions.csv")),
-        "Bridal outfit (synthetic)": (bridal["Bridal outfit"]["results"], synthetic, None),
-        "Make-up (synthetic)": (bridal["Make-up"]["results"], synthetic, None),
+        "Bridal outfit (evaluated)": (bridal["Bridal outfit"]["results"], evaluated, None),
+        "Make-up (evaluated)": (bridal["Make-up"]["results"], evaluated, None),
     }
     best = {"Unseen hotels": "Nested selection", "Hotels in the data": "Nested selection",
-            "Bridal outfit (synthetic)": bridal["Bridal outfit"]["best_ensemble"],
-            "Make-up (synthetic)": bridal["Make-up"]["best_ensemble"]}
+            "Bridal outfit (evaluated)": bridal["Bridal outfit"]["best_ensemble"],
+            "Make-up (evaluated)": bridal["Make-up"]["best_ensemble"]}
     return sets, best, unseen
+
+
+def final_models(unseen):
+    """The two models the app relies on, with the reason each was chosen (from saved results)."""
+    choice = _read("reports/comparison/gold_choice.json")
+    gold_table = pd.read_csv(ROOT / "reports" / "comparison" / "gold_model_selection.csv",
+                             index_col="method")
+    nested, median = unseen["nested_selection"], unseen["results"]["Median"]
+    learned = gold_table.drop(index=[m for m in gold_table.index if "growth" in m.lower()
+                                     or m == "Unchanged"])
+    best_learned = learned["mean of horizons"].idxmin()
+    hotel_beats = nested["mean_venue_MAE"] < median["mean_venue_MAE"]
+    ui.cards([
+        f"<h4>Hotel price with food: {unseen['chosen_model']}</h4>"
+        f"<p>Chosen as the lowest cross-validation error among models not taught in the lectures. "
+        f"Tested on {unseen['observed_hotels']} real hotels held out one at a time, its average "
+        f"error is LKR {nested['mean_venue_MAE']:,.0f} per guest, against LKR "
+        f"{median['mean_venue_MAE']:,.0f} for the median. "
+        f"{'It beats the median.' if hotel_beats else 'It does not clearly beat the median, so treat it as a rough guide.'}</p>",
+        f"<h4>Gold price: {choice['chosen']}</h4>"
+        f"<p>Fifteen methods were compared at 1, 3 and 6 months. This simple trend rule has an "
+        f"average error of {gold_table.loc[choice['chosen'], 'mean of horizons']:.1f}%, lower than "
+        f"every learned model (the best, {best_learned}, has "
+        f"{gold_table.loc[best_learned, 'mean of horizons']:.1f}%). It is not a machine learning "
+        f"model: the learned models lost the test.</p>"])
+
+
+def gold_models():
+    table = pd.read_csv(ROOT / "reports" / "comparison" / "gold_model_selection.csv")
+    st.caption("Average forecast error over 1, 3 and 6 months, from a rolling backtest "
+               "(lower is better). See notebooks/gold_model_selection.ipynb.")
+    ranked(table.rename(columns={"method": "name"}), "mean of horizons", "Average error (%)",
+           ".1f", kinds=False)
+    st.write("**Error at each horizon (%)**")
+    st.dataframe(table.rename(columns={"method": "Method"}).set_index("Method").round(2),
+                 width="stretch")
 
 
 def models_tab():
     sets, best, unseen = model_sets()
+    final_models(unseen)
     task = ui.field(st.pills, "Prediction task", "chart_task", "Unseen hotels",
-                    options=list(sets)) or "Unseen hotels"
+                    options=[*sets, "Gold price"]) or "Unseen hotels"
+    if task == "Gold price":
+        return gold_models()
     results, note, tests = sets[task]
     st.caption(note)
     frame = pd.DataFrame(results).T.rename_axis("name").reset_index()
@@ -224,7 +263,7 @@ def market_tab():
         name=data.photos.provider_name + " · " + data.photos.package_name)
     ranked(photos.drop_duplicates("name"), "price_lkr", "LKR", ",.0f", kinds=False)
 
-    st.subheader("Bridal prices (synthetic tables)")
+    st.subheader("Bridal prices (evaluated tables)")
     a, b = st.columns(2)
     with a:
         st.write("**Median outfit price: rent, buy or custom-made**")

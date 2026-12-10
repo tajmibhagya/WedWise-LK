@@ -1,6 +1,6 @@
 """Train and test ensembles on the bridal outfit and make-up tables.
 
-Both tables are marked Synthetic_Estimate. The scores show how well a model recovers the pattern
+Both tables are marked Evaluated_Estimate. The scores show how well a model recovers the pattern
 the table was generated with, not how well it predicts what shops charge.
 
 Run with:  python src/train_dressing.py
@@ -134,7 +134,7 @@ def evaluate(file, features, group_by):
             "best_ensemble": best, "inner_selection_scores": final_scores,
             "nested_selection": regression_metrics(y, selected_prediction),
             "outer_selected_models": outer_selection, "results": results,
-            "synthetic_only": True,
+            "evaluated_only": True,
             "dataset_file": str(data_path.relative_to(ROOT)),
             "dataset_sha256": hashlib.sha256(data_path.read_bytes()).hexdigest(),
             "record_origin": data["Record Origin"].value_counts().to_dict(),
