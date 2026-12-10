@@ -2,8 +2,10 @@
 
 Data: data/raw/gold_xau_lkr_raw.csv, LKR per XAU (one troy ounce of pure gold).
 Method: carry the latest price forward at the average daily growth of the whole history.
-It is a trend calculation, not a machine learning model. A CatBoost model on lagged
-returns was tried during development and was less accurate up to one year ahead.
+It is a trend calculation, not a machine learning model. Fifteen methods, including Ridge,
+Extra Trees, Gradient Boosting, CatBoost, LightGBM and a voting ensemble, were compared in
+notebooks/gold_model_selection.ipynb (code in gold_models.py). None of the learned models was
+more accurate than this rule at 1, 3 or 6 months ahead, so it is the one used.
 """
 from datetime import date
 

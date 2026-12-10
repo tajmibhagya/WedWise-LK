@@ -1,0 +1,5 @@
+{
+  "chosen":"Average growth (all history)",
+  "lowest_mean_error":"Half of average growth",
+  "tied_within_one_se":"Half of average growth, Average growth (all history), Average growth (last 180 days), Extra Trees + average growth"
+}
