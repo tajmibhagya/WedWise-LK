@@ -82,6 +82,30 @@ class LightGBMModel:
         return self.model.predict(self._encode(X), pred_contrib=True)
 
 
+class LogTarget:
+    """Learn the logarithm of the price, then convert back. Prices change by percentages
+    (a bigger menu or a later year multiplies the price), so this suits them better."""
+
+    def __init__(self, inner):
+        self.inner = inner
+
+    def fit(self, X, y):
+        self.inner.fit(X, np.log(y))
+        return self
+
+    def predict(self, X):
+        return np.exp(self.inner.predict(X))
+
+    def contributions(self, X):
+        """SHAP values in log-price units (not LKR); only for wrapped models that have them."""
+        return self.inner.contributions(X)
+
+    def __getattr__(self, name):
+        if name == "contributions" or name == "inner":
+            raise AttributeError(name)
+        return getattr(self.inner, name)
+
+
 class VotingModel:
     """Equal-weight average of already configured members."""
 
@@ -98,8 +122,13 @@ class VotingModel:
 
     def contributions(self, X):
         """Average SHAP values of the boosted members only."""
-        parts = [m.contributions(X) for m in self.members if hasattr(m, "contributions")]
+        parts = [m.contributions(X) for m in self.members if _has_contributions(m)]
         return np.mean(parts, axis=0)
+
+
+def _has_contributions(model):
+    inner = getattr(model, "inner", model)
+    return hasattr(inner, "contributions")
 
 
 # name -> (factory, hyperparameter grid, role)

@@ -49,8 +49,13 @@ def predict_price(model, info, row):
 
 def explain(model, row):
     """SHAP contribution (LKR) of each feature to this prediction, and the base value."""
-    if not hasattr(model, "contributions"):
-        return None
+    if not hasattr(model, "contributions") or _learns_log_price(model):
+        return None  # log-price contributions do not add up to a price in rupees
     values = model.contributions(row)[0]
     contributions = pd.Series(values[:-1], index=FEATURES)
     return contributions.sort_values(key=abs, ascending=False), float(values[-1])
+
+
+def _learns_log_price(model):
+    members = getattr(model, "members", [model])
+    return any(hasattr(m, "inner") for m in members)

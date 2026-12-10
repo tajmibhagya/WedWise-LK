@@ -13,8 +13,8 @@ def test_training_data_is_usable():
     assert (y > 0).all()
     assert raw.record_id.is_unique
     assert GROUP not in FEATURES and "price_lkr" not in FEATURES
-    assert len(y) == 40 and len(set(groups)) == 8
-    assert (y.min(), pd.Series(y).median(), y.max()) == (3200, 9650, 19900)
+    assert len(y) == 47 and len(set(groups)) == 11
+    assert (y.min(), pd.Series(y).median(), y.max()) == (3200, 9800, 19900)
 
 
 def test_final_model_is_never_one_taught_in_the_lectures():

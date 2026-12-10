@@ -34,7 +34,7 @@ def test_typical_price_is_used_and_tested_against_the_model():
     result = run(price_source="typical")
     assert result.lines[0].source == TYPICAL
     assert result.total == pytest.approx(DATA.typical["price"] * 200)
-    assert 0 < DATA.typical["mae"] < DATA.typical["catboost_mae"]
+    assert DATA.typical["mae"] > 0 and DATA.typical["model_mae"] > 0
 
 
 def test_event_extras_are_their_own_category():

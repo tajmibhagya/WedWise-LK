@@ -4,7 +4,7 @@
     "primary_metric": "mean MAE across held-out hotels",
     "primary_split": "LeaveOneGroupOut by provider_name",
     "secondary_split": "GroupKFold(5) by provider_name",
-    "data_sha256": "44035c76167abadd991f0eaf7c62bea86af7cde00f1521ee91b76188e62c5161",
+    "data_sha256": "17f2c66d936d3c82207ceb2afd80f9b0c7d34497e30510a1d0d58363799a7f06",
     "reference_sha256": "e22f042fb364fc5d0d048536d7ba3902b93a388a0da9c379cda3dd87cfb8dd91",
     "python": "3.12.1",
     "numpy": "2.5.3",
@@ -15,16 +15,17 @@
   },
   "collected": {
     "diagnosis": {
-      "rows": 40,
-      "hotels": 8,
-      "districts": 5,
+      "rows": 47,
+      "hotels": 11,
+      "districts": 6,
       "rows_per_district": {
-        "Colombo": 15,
+        "Colombo": 21,
         "Gampaha": 8,
         "unknown": 8,
         "Kandy": 6,
         "Kalutara": 2,
-        "Nuwara Eliya": 1
+        "Nuwara Eliya": 1,
+        "Hambantota": 1
       },
       "rows_without_district": 8,
       "rows_per_hotel": {
@@ -33,265 +34,272 @@
         "Galle Face Hotel": 6,
         "Earl's Regency Kandy": 6,
         "Mount Lavinia Hotel": 6,
+        "Hilton Colombo": 4,
         "Radisson Blu Hotel Galadari Colombo": 3,
         "The Barnhouse": 2,
-        "The Grand Hotel Nuwara Eliya": 1
+        "Hilton Colombo Residences": 2,
+        "The Grand Hotel Nuwara Eliya": 1,
+        "DoubleTree by Hilton Weerawila Rajawarna Resort": 1
       },
       "venue_types": {
-        "hotel": 38,
+        "hotel": 45,
         "private_venue": 2
       },
       "price_basis": {
-        "net": 26,
-        "plus_charges": 11,
+        "net": 31,
+        "plus_charges": 13,
         "ambiguous": 2,
         "unknown": 1
       },
       "price_min_median_max": [
         3200.0,
-        9650.0,
+        9800.0,
         19900.0
       ],
       "duplicate_rows": 0,
       "missing_share": {
-        "menu_year": 0.25,
-        "min_guests": 0.4,
-        "appetizers": 0.575,
-        "salads": 0.575,
-        "soups": 0.425,
-        "rice_pasta_noodles": 0.425,
-        "meat_dishes": 0.425,
-        "fish_seafood": 0.425,
-        "vegetables": 0.425,
-        "desserts": 0.575,
+        "menu_year": 0.2128,
+        "min_guests": 0.4255,
+        "appetizers": 0.6383,
+        "salads": 0.6383,
+        "soups": 0.5106,
+        "rice_pasta_noodles": 0.5106,
+        "meat_dishes": 0.5106,
+        "fish_seafood": 0.5106,
+        "vegetables": 0.5106,
+        "desserts": 0.6383,
         "district": 0.0,
         "price_basis": 0.0,
         "incl_couple_room": 0.0,
-        "menu_items": 0.425,
-        "dessert_included": 0.575,
-        "seafood_included": 0.425,
+        "menu_items": 0.5106,
+        "dessert_included": 0.6383,
+        "seafood_included": 0.5106,
         "venue_type": 0.0
       },
       "missing_target_rows": 0,
-      "between_hotel_share_of_variance": 0.7630014846387074,
-      "rows_with_identical_features_but_different_prices": 23,
+      "between_hotel_share_of_variance": 0.7674573857319945,
+      "rows_with_identical_features_but_different_prices": 27,
       "widest_such_gap": 6000.0,
       "price_outliers_kept": 1
     },
     "group_5_fold": {
       "results": {
         "Median": {
-          "mean_MAE": 3510.40873015873,
-          "std_MAE": 1849.9295331882322,
-          "pooled_MAE": 3463.0,
-          "mean_RMSE": 3940.749593001959,
-          "std_RMSE": 2050.9328919307763,
-          "pooled_RMSE": 4308.359606625241,
-          "mean_R2": -3.0900275535406423,
-          "std_R2": 4.294765386625171,
-          "pooled_R2": -0.347960070687076,
-          "mean_MAPE_pct": 42.9542001277002,
-          "std_MAPE_pct": 45.63730808120582,
-          "pooled_MAPE_pct": 42.73602052063629,
-          "mean_within_10_pct": 14.8015873015873,
-          "std_within_10_pct": 9.79443540887294,
-          "pooled_within_10_pct": 15.0,
-          "mean_within_20_pct": 34.32539682539682,
-          "std_within_20_pct": 25.2132502248017,
-          "pooled_within_20_pct": 35.0,
-          "pooled_mape_n": 40,
+          "mean_MAE": 3159.8,
+          "std_MAE": 1844.3276810430755,
+          "pooled_MAE": 3087.127659574468,
+          "mean_RMSE": 3625.5452586797705,
+          "std_RMSE": 2019.1418417576197,
+          "pooled_RMSE": 3978.7815546438924,
+          "mean_R2": -1.285667882516255,
+          "std_R2": 1.5164352176182252,
+          "pooled_R2": -0.2776893474857429,
+          "mean_MAPE_pct": 38.093229028622545,
+          "std_MAPE_pct": 38.423332763438715,
+          "pooled_MAPE_pct": 37.11808700478756,
+          "mean_within_10_pct": 20.666666666666668,
+          "std_within_10_pct": 18.585803688983486,
+          "pooled_within_10_pct": 21.27659574468085,
+          "mean_within_20_pct": 43.333333333333336,
+          "std_within_20_pct": 33.66501646120693,
+          "pooled_within_20_pct": 44.680851063829785,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         },
         "Linear Regression": {
-          "mean_MAE": 3586.3812350949543,
-          "std_MAE": 2188.211397716308,
-          "pooled_MAE": 3694.354177944314,
-          "mean_RMSE": 4031.5059749396423,
-          "std_RMSE": 2306.7825991374225,
-          "pooled_RMSE": 4634.730643163494,
-          "mean_R2": -3.914596362863434,
-          "std_R2": 5.625254242509956,
-          "pooled_R2": -0.5599193142875574,
-          "mean_MAPE_pct": 43.090650661243856,
-          "std_MAPE_pct": 36.39979609740612,
-          "pooled_MAPE_pct": 44.39916270783092,
-          "mean_within_10_pct": 25.793650793650794,
-          "std_within_10_pct": 32.62908739789161,
-          "pooled_within_10_pct": 25.0,
-          "mean_within_20_pct": 44.007936507936506,
-          "std_within_20_pct": 39.75944927943901,
-          "pooled_within_20_pct": 42.5,
-          "pooled_mape_n": 40,
+          "mean_MAE": 3249.14265736727,
+          "std_MAE": 1672.4433950290984,
+          "pooled_MAE": 3205.604842710674,
+          "mean_RMSE": 3750.4539207260177,
+          "std_RMSE": 2022.9390586604072,
+          "pooled_RMSE": 4106.907418722662,
+          "mean_R2": -1.7254288851682227,
+          "std_R2": 1.9332901402012475,
+          "pooled_R2": -0.3613033322622714,
+          "mean_MAPE_pct": 32.98002005357448,
+          "std_MAPE_pct": 12.00196397894835,
+          "pooled_MAPE_pct": 32.59556168359591,
+          "mean_within_10_pct": 16.88888888888889,
+          "std_within_10_pct": 5.351819812796576,
+          "pooled_within_10_pct": 17.02127659574468,
+          "mean_within_20_pct": 35.99999999999999,
+          "std_within_20_pct": 17.613827340480174,
+          "pooled_within_20_pct": 36.17021276595745,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         },
         "Random Forest": {
-          "mean_MAE": 4338.565071866082,
-          "std_MAE": 2820.409188482475,
-          "pooled_MAE": 4317.384187969235,
-          "mean_RMSE": 4655.35425696466,
-          "std_RMSE": 2793.272673384333,
-          "pooled_RMSE": 5269.069509196527,
-          "mean_R2": -6.603095669345215,
-          "std_R2": 11.422878700915659,
-          "pooled_R2": -1.0161414218443667,
-          "mean_MAPE_pct": 60.00622967601639,
-          "std_MAPE_pct": 74.497004246746,
-          "pooled_MAPE_pct": 60.06210237629994,
-          "mean_within_10_pct": 12.579365079365079,
-          "std_within_10_pct": 8.91047548923134,
-          "pooled_within_10_pct": 12.5,
-          "mean_within_20_pct": 24.8015873015873,
-          "std_within_20_pct": 19.548434270777324,
-          "pooled_within_20_pct": 25.0,
-          "pooled_mape_n": 40,
+          "mean_MAE": 2927.602235997469,
+          "std_MAE": 1703.0483695092628,
+          "pooled_MAE": 2874.253281199515,
+          "mean_RMSE": 3472.8414619043897,
+          "std_RMSE": 1671.7407992769645,
+          "pooled_RMSE": 3726.7557928511496,
+          "mean_R2": -1.234146229525186,
+          "std_R2": 1.5137553295454682,
+          "pooled_R2": -0.12095183571160972,
+          "mean_MAPE_pct": 38.85450843695762,
+          "std_MAPE_pct": 44.943889113666124,
+          "pooled_MAPE_pct": 37.99969821511191,
+          "mean_within_10_pct": 31.333333333333332,
+          "std_within_10_pct": 18.79716290649558,
+          "pooled_within_10_pct": 31.914893617021278,
+          "mean_within_20_pct": 44.0,
+          "std_within_20_pct": 29.076315082304223,
+          "pooled_within_20_pct": 44.680851063829785,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         },
         "Gradient Boosting": {
-          "mean_MAE": 4261.0018842513155,
-          "std_MAE": 1833.501571571333,
-          "pooled_MAE": 4261.104616497867,
-          "mean_RMSE": 4623.282162814659,
-          "std_RMSE": 1907.962601996789,
-          "pooled_RMSE": 4926.363310649324,
-          "mean_R2": -5.006494749301716,
-          "std_R2": 6.597177995812477,
-          "pooled_R2": -0.7624061962652764,
-          "mean_MAPE_pct": 54.92774230335209,
-          "std_MAPE_pct": 55.97012434738109,
-          "pooled_MAPE_pct": 55.17724259682487,
-          "mean_within_10_pct": 10.079365079365079,
-          "std_within_10_pct": 10.542419323391773,
-          "pooled_within_10_pct": 10.0,
-          "mean_within_20_pct": 17.658730158730158,
-          "std_within_20_pct": 11.535271312498914,
-          "pooled_within_20_pct": 17.5,
-          "pooled_mape_n": 40,
+          "mean_MAE": 3598.1135965450558,
+          "std_MAE": 1145.4254428838988,
+          "pooled_MAE": 3564.746824849032,
+          "mean_RMSE": 4102.714676128305,
+          "std_RMSE": 1262.4284104977362,
+          "pooled_RMSE": 4214.007466711434,
+          "mean_R2": -2.2149419834003994,
+          "std_R2": 1.1625753429789294,
+          "pooled_R2": -0.4332293187664644,
+          "mean_MAPE_pct": 41.95441077030895,
+          "std_MAPE_pct": 29.05847302045488,
+          "pooled_MAPE_pct": 41.49934991474413,
+          "mean_within_10_pct": 14.88888888888889,
+          "std_within_10_pct": 12.511722898008218,
+          "pooled_within_10_pct": 14.893617021276595,
+          "mean_within_20_pct": 29.555555555555554,
+          "std_within_20_pct": 13.462338871876408,
+          "pooled_within_20_pct": 29.78723404255319,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         },
         "CatBoost": {
-          "mean_MAE": 3901.3583813296195,
-          "std_MAE": 1915.6335547323752,
-          "pooled_MAE": 3864.1878377006856,
-          "mean_RMSE": 4277.03367379816,
-          "std_RMSE": 2109.9077338707903,
-          "pooled_RMSE": 4647.28689836679,
-          "mean_R2": -3.78509884171254,
-          "std_R2": 5.129492640579851,
-          "pooled_R2": -0.5683829245336451,
-          "mean_MAPE_pct": 48.48848140950628,
-          "std_MAPE_pct": 49.3661055758071,
-          "pooled_MAPE_pct": 48.38587124388306,
-          "mean_within_10_pct": 12.579365079365079,
-          "std_within_10_pct": 8.91047548923134,
-          "pooled_within_10_pct": 12.5,
-          "mean_within_20_pct": 24.523809523809526,
-          "std_within_20_pct": 18.928197061287417,
-          "pooled_within_20_pct": 25.0,
-          "pooled_mape_n": 40,
+          "mean_MAE": 3178.9382012909145,
+          "std_MAE": 1090.5773908407932,
+          "pooled_MAE": 3154.109072589148,
+          "mean_RMSE": 3621.720775643378,
+          "std_RMSE": 1150.2920254712894,
+          "pooled_RMSE": 3734.2914661910286,
+          "mean_R2": -1.660688405783283,
+          "std_R2": 1.5474363727280982,
+          "pooled_R2": -0.1254896522872737,
+          "mean_MAPE_pct": 36.00896003087796,
+          "std_MAPE_pct": 20.87158029200257,
+          "pooled_MAPE_pct": 35.69912389934526,
+          "mean_within_10_pct": 14.666666666666668,
+          "std_within_10_pct": 16.89473582999841,
+          "pooled_within_10_pct": 14.893617021276595,
+          "mean_within_20_pct": 34.0,
+          "std_within_20_pct": 14.089659985908764,
+          "pooled_within_20_pct": 34.04255319148936,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         },
         "LightGBM": {
-          "mean_MAE": 4260.460466144955,
-          "std_MAE": 3028.449309235558,
-          "pooled_MAE": 4210.634961388018,
-          "mean_RMSE": 4562.084988645396,
-          "std_RMSE": 3052.759882970449,
-          "pooled_RMSE": 5287.384480663297,
-          "mean_R2": -5.609054319574218,
-          "std_R2": 9.67438926970421,
-          "pooled_R2": -1.0301817559465931,
-          "mean_MAPE_pct": 55.95822254814918,
-          "std_MAPE_pct": 69.20985950154876,
-          "pooled_MAPE_pct": 55.69919718422342,
-          "mean_within_10_pct": 14.444444444444446,
-          "std_within_10_pct": 22.08289657150199,
-          "pooled_within_10_pct": 15.0,
-          "mean_within_20_pct": 31.82539682539682,
-          "std_within_20_pct": 33.404591257148965,
-          "pooled_within_20_pct": 32.5,
-          "pooled_mape_n": 40,
+          "mean_MAE": 3520.5090300722163,
+          "std_MAE": 696.8386242837821,
+          "pooled_MAE": 3525.6174806549634,
+          "mean_RMSE": 4042.537906671336,
+          "std_RMSE": 746.1091919168642,
+          "pooled_RMSE": 4092.7871131800507,
+          "mean_R2": -2.698541408167034,
+          "std_R2": 2.594685016135686,
+          "pooled_R2": -0.3519586002743498,
+          "mean_MAPE_pct": 38.80975726699712,
+          "std_MAPE_pct": 16.25478460343847,
+          "pooled_MAPE_pct": 38.84175299344833,
+          "mean_within_10_pct": 15.111111111111109,
+          "std_within_10_pct": 6.507355761931698,
+          "pooled_within_10_pct": 14.893617021276595,
+          "mean_within_20_pct": 29.777777777777782,
+          "std_within_20_pct": 9.074451995153519,
+          "pooled_within_20_pct": 29.78723404255319,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         },
         "Voting ensemble": {
-          "mean_MAE": 4154.204916736867,
-          "std_MAE": 2520.390106030159,
-          "pooled_MAE": 4116.802291034565,
-          "mean_RMSE": 4457.328602330535,
-          "std_RMSE": 2587.4594350693105,
-          "pooled_RMSE": 4997.957052363428,
-          "mean_R2": -5.15151590536094,
-          "std_R2": 8.56286321050286,
-          "pooled_R2": -0.8140037334233523,
-          "mean_MAPE_pct": 54.71146337868436,
-          "std_MAPE_pct": 64.23592730690355,
-          "pooled_MAPE_pct": 54.59815558581003,
-          "mean_within_10_pct": 10.079365079365079,
-          "std_within_10_pct": 10.542419323391773,
-          "pooled_within_10_pct": 10.0,
-          "mean_within_20_pct": 22.023809523809526,
-          "std_within_20_pct": 19.660886386802076,
-          "pooled_within_20_pct": 22.5,
-          "pooled_mape_n": 40,
+          "mean_MAE": 3100.3920955980693,
+          "std_MAE": 875.8308517527425,
+          "pooled_MAE": 3071.193388834661,
+          "mean_RMSE": 3569.512467240983,
+          "std_RMSE": 984.8468790783916,
+          "pooled_RMSE": 3640.769991749489,
+          "mean_R2": -1.3985212001525595,
+          "std_R2": 0.6707793461572478,
+          "pooled_R2": -0.06982210700504754,
+          "mean_MAPE_pct": 36.88769279546885,
+          "std_MAPE_pct": 27.053443010462775,
+          "pooled_MAPE_pct": 36.46940027349612,
+          "mean_within_10_pct": 19.111111111111107,
+          "std_within_10_pct": 12.02877209131054,
+          "pooled_within_10_pct": 19.148936170212767,
+          "mean_within_20_pct": 31.77777777777778,
+          "std_within_20_pct": 12.852438880818891,
+          "pooled_within_20_pct": 31.914893617021278,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         }
       },
       "folds": [
         [
+          "Hilton Colombo Residences",
           "Sentido Heritance Negombo"
         ],
         [
-          "Grandeeza"
+          "Grandeeza",
+          "The Grand Hotel Nuwara Eliya"
         ],
         [
-          "Mount Lavinia Hotel",
-          "Radisson Blu Hotel Galadari Colombo"
+          "Hilton Colombo",
+          "Mount Lavinia Hotel"
         ],
         [
           "Galle Face Hotel",
-          "The Barnhouse"
+          "Radisson Blu Hotel Galadari Colombo"
         ],
         [
+          "DoubleTree by Hilton Weerawila Rajawarna Resort",
           "Earl's Regency Kandy",
-          "The Grand Hotel Nuwara Eliya"
+          "The Barnhouse"
         ]
       ],
       "nested_selection": {
-        "mean_MAE": 4260.916519967781,
-        "std_MAE": 2757.933455327058,
-        "pooled_MAE": 4215.478463626865,
-        "mean_RMSE": 4633.580278630474,
-        "std_RMSE": 2847.828596270249,
-        "pooled_RMSE": 5260.308095233825,
-        "mean_R2": -5.696753365784429,
-        "std_R2": 9.582911080144761,
-        "pooled_R2": -1.0094421124093644,
-        "mean_MAPE_pct": 56.01284735220188,
-        "std_MAPE_pct": 68.55720499719177,
-        "pooled_MAPE_pct": 55.80567315082116,
-        "mean_within_10_pct": 14.8015873015873,
-        "std_within_10_pct": 9.79443540887294,
-        "pooled_within_10_pct": 15.0,
-        "mean_within_20_pct": 28.968253968253965,
-        "std_within_20_pct": 23.55686044389814,
-        "pooled_within_20_pct": 30.0,
-        "pooled_mape_n": 40,
+        "mean_MAE": 3108.2844458865848,
+        "std_MAE": 938.7067795208402,
+        "pooled_MAE": 3102.134799998914,
+        "mean_RMSE": 3607.9320690306763,
+        "std_RMSE": 974.5292211718843,
+        "pooled_RMSE": 3701.9115422654954,
+        "mean_R2": -2.021775452291842,
+        "std_R2": 2.7510056877537052,
+        "pooled_R2": -0.10605610221376494,
+        "mean_MAPE_pct": 35.06609679314863,
+        "std_MAPE_pct": 18.521985281781618,
+        "pooled_MAPE_pct": 34.969294867859674,
+        "mean_within_10_pct": 23.333333333333336,
+        "std_within_10_pct": 10.715167512214395,
+        "pooled_within_10_pct": 23.404255319148938,
+        "mean_within_20_pct": 36.22222222222222,
+        "std_within_20_pct": 12.56096245427785,
+        "pooled_within_20_pct": 36.17021276595745,
+        "pooled_mape_n": 47,
         "pooled_zero_target_count": 0,
         "selected_by_outer_fold": [
           {
             "model": "CatBoost",
             "hotels": [
+              "Hilton Colombo Residences",
               "Sentido Heritance Negombo"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 4150.000000000001,
-                "Linear Regression": 3385.3852707301994,
-                "Random Forest": 3880.5166952735817,
-                "Gradient Boosting": 3884.5129793366764,
-                "CatBoost": 3403.2371285936492,
-                "LightGBM": 3991.1977116021526,
-                "Voting ensemble": 3733.9009830991095
+                "Median": 3314.814814814815,
+                "Linear Regression": 2309.4576664778924,
+                "Random Forest": 2980.3034659479913,
+                "Gradient Boosting": 3480.0626095098505,
+                "CatBoost": 2742.930005376143,
+                "LightGBM": 3249.9469157640924,
+                "Voting ensemble": 2865.122129481163
               },
               "eligible": [
                 "CatBoost",
@@ -311,18 +319,19 @@
           {
             "model": "LightGBM",
             "hotels": [
-              "Grandeeza"
+              "Grandeeza",
+              "The Grand Hotel Nuwara Eliya"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3065.0,
-                "Linear Regression": 2346.9933950531945,
-                "Random Forest": 2772.581808502861,
-                "Gradient Boosting": 2912.7993949747097,
-                "CatBoost": 3118.5248519127713,
-                "LightGBM": 2640.9465932561175,
-                "Voting ensemble": 2822.709165852103
+                "Median": 2804.2592592592596,
+                "Linear Regression": 1845.7742768015924,
+                "Random Forest": 2024.5681812234782,
+                "Gradient Boosting": 2306.150766480359,
+                "CatBoost": 2147.3355967236125,
+                "LightGBM": 2009.6708203831415,
+                "Voting ensemble": 2015.3781470936
               },
               "eligible": [
                 "LightGBM",
@@ -342,24 +351,56 @@
           {
             "model": "LightGBM",
             "hotels": [
-              "Mount Lavinia Hotel",
+              "Hilton Colombo",
+              "Mount Lavinia Hotel"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 3343.8888888888887,
+                "Linear Regression": 2140.261689667193,
+                "Random Forest": 2294.970700222131,
+                "Gradient Boosting": 2093.2708493319005,
+                "CatBoost": 2540.966032625394,
+                "LightGBM": 2126.0630537100856,
+                "Voting ensemble": 2196.1696178621587
+              },
+              "eligible": [
+                "LightGBM",
+                "Voting ensemble",
+                "CatBoost"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "Voting ensemble",
+            "hotels": [
+              "Galle Face Hotel",
               "Radisson Blu Hotel Galadari Colombo"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3902.2222222222226,
-                "Linear Regression": 3079.0452524911675,
-                "Random Forest": 4797.724087024087,
-                "Gradient Boosting": 4637.783572194493,
-                "CatBoost": 4593.132901776519,
-                "LightGBM": 4588.273774132871,
-                "Voting ensemble": 4656.341705712876
+                "Median": 2462.222222222222,
+                "Linear Regression": 1940.0168041354902,
+                "Random Forest": 2189.0081066030325,
+                "Gradient Boosting": 2336.8035739321617,
+                "CatBoost": 2231.5019200538127,
+                "LightGBM": 2207.778918608285,
+                "Voting ensemble": 2188.574598762247
               },
               "eligible": [
+                "Voting ensemble",
                 "LightGBM",
-                "CatBoost",
-                "Voting ensemble"
+                "CatBoost"
               ],
               "taught_in_lectures": [
                 "Median",
@@ -374,19 +415,20 @@
           {
             "model": "CatBoost",
             "hotels": [
-              "Galle Face Hotel",
+              "DoubleTree by Hilton Weerawila Rajawarna Resort",
+              "Earl's Regency Kandy",
               "The Barnhouse"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 2554.5138888888887,
-                "Linear Regression": 2240.2478060000803,
-                "Random Forest": 2731.9502129328343,
-                "Gradient Boosting": 2802.7032141994036,
-                "CatBoost": 2530.8942879274464,
-                "LightGBM": 3353.1900002000875,
-                "Voting ensemble": 2853.4828866365
+                "Median": 2945.0,
+                "Linear Regression": 2616.6837028739283,
+                "Random Forest": 2913.817142187619,
+                "Gradient Boosting": 2549.706776163572,
+                "CatBoost": 2035.8157546067555,
+                "LightGBM": 2459.2194555662645,
+                "Voting ensemble": 2396.405315519342
               },
               "eligible": [
                 "CatBoost",
@@ -402,201 +444,172 @@
                 "Gradient Boosting"
               ]
             }
-          },
-          {
-            "model": "CatBoost",
-            "hotels": [
-              "Earl's Regency Kandy",
-              "The Grand Hotel Nuwara Eliya"
-            ],
-            "selection": {
-              "rule": "lowest mean MAE among models not taught in the lectures",
-              "scores": {
-                "Median": 2737.638888888889,
-                "Linear Regression": 2062.0960186674015,
-                "Random Forest": 2862.4615491156496,
-                "Gradient Boosting": 2208.9621556367256,
-                "CatBoost": 2339.304117154127,
-                "LightGBM": 2522.258405780666,
-                "Voting ensemble": 2522.584224384555
-              },
-              "eligible": [
-                "CatBoost",
-                "LightGBM",
-                "Voting ensemble"
-              ],
-              "taught_in_lectures": [
-                "Median",
-                "Hotel median",
-                "Linear Regression",
-                "Decision Tree",
-                "Random Forest",
-                "Gradient Boosting"
-              ]
-            }
           }
         ],
-        "mean_held_out_hotel_MAE": 3638.744378011625
+        "mean_held_out_hotel_MAE": 2960.167345739802
       }
     },
     "leave_one_hotel_out": {
       "results": {
         "Median": {
-          "mean_MAE": 3240.833333333333,
-          "std_MAE": 1895.8258241609528,
-          "pooled_MAE": 3566.75,
-          "mean_RMSE": 3530.787545752215,
-          "std_RMSE": 2018.9234915840107,
-          "pooled_RMSE": 4375.50497085765,
-          "mean_R2": -5.784793307684871,
-          "std_R2": 4.437301995447293,
-          "pooled_R2": -0.39030312805325207,
-          "mean_MAPE_pct": 35.40991311469177,
-          "std_MAPE_pct": 36.54380230242548,
-          "pooled_MAPE_pct": 43.67883764771541,
-          "mean_within_10_pct": 15.625,
-          "std_within_10_pct": 19.12651072983289,
-          "pooled_within_10_pct": 12.5,
-          "mean_within_20_pct": 39.0625,
-          "std_within_20_pct": 37.330137777778646,
-          "pooled_within_20_pct": 35.0,
-          "pooled_mape_n": 40,
+          "mean_MAE": 2897.878787878788,
+          "std_MAE": 1638.2723099705256,
+          "pooled_MAE": 3295.851063829787,
+          "mean_RMSE": 3133.559228076418,
+          "std_RMSE": 1774.0886544601328,
+          "pooled_RMSE": 4076.0351119737124,
+          "mean_R2": -12.13719719781441,
+          "std_R2": 20.714584108749893,
+          "pooled_R2": -0.34091396897425885,
+          "mean_MAPE_pct": 31.860384269973864,
+          "std_MAPE_pct": 30.58864364291456,
+          "pooled_MAPE_pct": 39.70155466196156,
+          "mean_within_10_pct": 16.287878787878785,
+          "std_within_10_pct": 18.10986393425339,
+          "pooled_within_10_pct": 17.02127659574468,
+          "mean_within_20_pct": 27.272727272727273,
+          "std_within_20_pct": 29.366200594794986,
+          "pooled_within_20_pct": 31.914893617021278,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         },
         "Linear Regression": {
-          "mean_MAE": 3672.474873618063,
-          "std_MAE": 1973.4328735548108,
-          "pooled_MAE": 3583.788683893069,
-          "mean_RMSE": 3934.250908452799,
-          "std_RMSE": 1993.1542878876141,
-          "pooled_RMSE": 4393.32024430369,
-          "mean_R2": -23.80728900467391,
-          "std_R2": 40.703923091372125,
-          "pooled_R2": -0.401647672031592,
-          "mean_MAPE_pct": 39.42847104092672,
-          "std_MAPE_pct": 28.638907042097358,
-          "pooled_MAPE_pct": 42.7366799654367,
-          "mean_within_10_pct": 15.625,
-          "std_within_10_pct": 29.69337347913552,
-          "pooled_within_10_pct": 22.5,
-          "mean_within_20_pct": 34.89583333333333,
-          "std_within_20_pct": 39.587249179742805,
-          "pooled_within_20_pct": 40.0,
-          "pooled_mape_n": 40,
+          "mean_MAE": 2303.45124552894,
+          "std_MAE": 1402.107535868326,
+          "pooled_MAE": 2433.874767932192,
+          "mean_RMSE": 2549.3386185948925,
+          "std_RMSE": 1530.617792032771,
+          "pooled_RMSE": 3059.7356854723935,
+          "mean_R2": -39.53015169269903,
+          "std_R2": 88.5990042796048,
+          "pooled_R2": 0.24439833631866248,
+          "mean_MAPE_pct": 22.677974893258895,
+          "std_MAPE_pct": 14.128925479686647,
+          "pooled_MAPE_pct": 23.98188659785098,
+          "mean_within_10_pct": 23.484848484848484,
+          "std_within_10_pct": 32.663728995924394,
+          "pooled_within_10_pct": 19.148936170212767,
+          "mean_within_20_pct": 54.54545454545455,
+          "std_within_20_pct": 41.098397570079094,
+          "pooled_within_20_pct": 48.93617021276596,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         },
         "Random Forest": {
-          "mean_MAE": 3492.984877436577,
-          "std_MAE": 2495.624164144751,
-          "pooled_MAE": 4184.267145809121,
-          "mean_RMSE": 3775.571050449791,
-          "std_RMSE": 2507.0893907210348,
-          "pooled_RMSE": 5199.063711118188,
-          "mean_R2": -11.676127622787819,
-          "std_R2": 13.034699558980975,
-          "pooled_R2": -0.9629236865857256,
-          "mean_MAPE_pct": 44.36956611499592,
-          "std_MAPE_pct": 60.30204043581056,
-          "pooled_MAPE_pct": 58.77073760473227,
-          "mean_within_10_pct": 14.0625,
-          "std_within_10_pct": 18.758265373996334,
-          "pooled_within_10_pct": 10.0,
-          "mean_within_20_pct": 41.66666666666666,
-          "std_within_20_pct": 32.12080372198105,
-          "pooled_within_20_pct": 30.0,
-          "pooled_mape_n": 40,
+          "mean_MAE": 2855.772377876015,
+          "std_MAE": 1532.720420925634,
+          "pooled_MAE": 3256.933258236287,
+          "mean_RMSE": 3100.173540047022,
+          "std_RMSE": 1577.6734916156543,
+          "pooled_RMSE": 3951.6276836947154,
+          "mean_R2": -13.871045823247265,
+          "std_R2": 17.780250612486196,
+          "pooled_R2": -0.2603092410848802,
+          "mean_MAPE_pct": 33.850832001410275,
+          "std_MAPE_pct": 34.825577217584076,
+          "pooled_MAPE_pct": 42.21447214026929,
+          "mean_within_10_pct": 12.5,
+          "std_within_10_pct": 18.911342863183695,
+          "pooled_within_10_pct": 14.893617021276595,
+          "mean_within_20_pct": 43.93939393939394,
+          "std_within_20_pct": 36.721721752728975,
+          "pooled_within_20_pct": 36.17021276595745,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         },
         "Gradient Boosting": {
-          "mean_MAE": 3777.9497230686907,
-          "std_MAE": 2066.374383987869,
-          "pooled_MAE": 4344.14945470951,
-          "mean_RMSE": 4001.507789542369,
-          "std_RMSE": 2114.023787921242,
-          "pooled_RMSE": 5033.720985598774,
-          "mean_R2": -13.94854624930389,
-          "std_R2": 15.511165370749644,
-          "pooled_R2": -0.8400575887625636,
-          "mean_MAPE_pct": 43.82032675050738,
-          "std_MAPE_pct": 45.742927990546754,
-          "pooled_MAPE_pct": 55.627143193805686,
-          "mean_within_10_pct": 6.249999999999999,
-          "std_within_10_pct": 12.400396819047415,
-          "pooled_within_10_pct": 5.0,
-          "mean_within_20_pct": 16.145833333333332,
-          "std_within_20_pct": 26.76669298166292,
-          "pooled_within_20_pct": 15.0,
-          "pooled_mape_n": 40,
+          "mean_MAE": 2937.52474558878,
+          "std_MAE": 1774.2749534536226,
+          "pooled_MAE": 3692.5247323618746,
+          "mean_RMSE": 3170.4216796567057,
+          "std_RMSE": 1870.7261382882305,
+          "pooled_RMSE": 4334.250248462428,
+          "mean_R2": -27.856472848276855,
+          "std_R2": 50.726465408573894,
+          "pooled_R2": -0.5161879740783208,
+          "mean_MAPE_pct": 33.95281320613391,
+          "std_MAPE_pct": 35.75137865202503,
+          "pooled_MAPE_pct": 46.49668044750385,
+          "mean_within_10_pct": 18.939393939393938,
+          "std_within_10_pct": 32.07865963596989,
+          "pooled_within_10_pct": 10.638297872340425,
+          "mean_within_20_pct": 40.90909090909091,
+          "std_within_20_pct": 37.53785967647742,
+          "pooled_within_20_pct": 27.659574468085108,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         },
         "CatBoost": {
-          "mean_MAE": 4406.9945850373715,
-          "std_MAE": 1586.4361188256805,
-          "pooled_MAE": 4550.8050896386485,
-          "mean_RMSE": 4618.080081131125,
-          "std_RMSE": 1654.4568204841216,
-          "pooled_RMSE": 5111.983421242488,
-          "mean_R2": -21.750823478102763,
-          "std_R2": 28.09627105788897,
-          "pooled_R2": -0.8977194559557713,
-          "mean_MAPE_pct": 47.898175457369476,
-          "std_MAPE_pct": 36.657750308902976,
-          "pooled_MAPE_pct": 55.04193000266314,
-          "mean_within_10_pct": 3.125,
-          "std_within_10_pct": 8.838834764831844,
-          "pooled_within_10_pct": 5.0,
-          "mean_within_20_pct": 12.5,
-          "std_within_20_pct": 19.416079083690583,
-          "pooled_within_20_pct": 15.0,
-          "pooled_mape_n": 40,
+          "mean_MAE": 2542.0190699781824,
+          "std_MAE": 1509.4898539535982,
+          "pooled_MAE": 2922.6956993466433,
+          "mean_RMSE": 2773.5491563901587,
+          "std_RMSE": 1662.4875684901594,
+          "pooled_RMSE": 3564.7333514920792,
+          "mean_R2": -7.554765651943106,
+          "std_R2": 10.996762479236663,
+          "pooled_R2": -0.025602759988939683,
+          "mean_MAPE_pct": 26.2551145899562,
+          "std_MAPE_pct": 18.69765133839526,
+          "pooled_MAPE_pct": 32.88338005347324,
+          "mean_within_10_pct": 27.65151515151515,
+          "std_within_10_pct": 33.96652392392762,
+          "pooled_within_10_pct": 19.148936170212767,
+          "mean_within_20_pct": 46.59090909090909,
+          "std_within_20_pct": 39.56438940626923,
+          "pooled_within_20_pct": 40.42553191489361,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         },
         "LightGBM": {
-          "mean_MAE": 3960.822518013727,
-          "std_MAE": 2575.4579624636012,
-          "pooled_MAE": 4461.246911677992,
-          "mean_RMSE": 4208.385836491361,
-          "std_RMSE": 2581.6528371445247,
-          "pooled_RMSE": 5451.8589098418615,
-          "mean_R2": -20.560755453704115,
-          "std_R2": 25.700296859354864,
-          "pooled_R2": -1.1584517899202016,
-          "mean_MAPE_pct": 46.765682732312314,
-          "std_MAPE_pct": 54.49119395565539,
-          "pooled_MAPE_pct": 58.576231704155646,
-          "mean_within_10_pct": 10.416666666666666,
-          "std_within_10_pct": 19.79558231942368,
-          "pooled_within_10_pct": 12.5,
-          "mean_within_20_pct": 28.125,
-          "std_within_20_pct": 32.40906080438343,
-          "pooled_within_20_pct": 27.500000000000004,
-          "pooled_mape_n": 40,
+          "mean_MAE": 2585.1921712623644,
+          "std_MAE": 1470.4393121588741,
+          "pooled_MAE": 3108.000751690624,
+          "mean_RMSE": 2859.946538563106,
+          "std_RMSE": 1558.59212080864,
+          "pooled_RMSE": 3663.469884511373,
+          "mean_R2": -12.96856767315857,
+          "std_R2": 21.369233622083208,
+          "pooled_R2": -0.08320419603658902,
+          "mean_MAPE_pct": 26.776434880072756,
+          "std_MAPE_pct": 18.349133485989892,
+          "pooled_MAPE_pct": 34.77714002751215,
+          "mean_within_10_pct": 25.757575757575754,
+          "std_within_10_pct": 33.42789617107607,
+          "pooled_within_10_pct": 17.02127659574468,
+          "mean_within_20_pct": 47.348484848484844,
+          "std_within_20_pct": 35.66202886867632,
+          "pooled_within_20_pct": 38.297872340425535,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         },
         "Voting ensemble": {
-          "mean_MAE": 3865.2335337524282,
-          "std_MAE": 2172.573633983011,
-          "pooled_MAE": 4344.6024376674,
-          "mean_RMSE": 4075.8929985846116,
-          "std_RMSE": 2217.9887873001853,
-          "pooled_RMSE": 5134.941251892468,
-          "mean_R2": -16.544591092565167,
-          "std_R2": 19.765865958761935,
-          "pooled_R2": -0.914802982560994,
-          "mean_MAPE_pct": 45.52691293939017,
-          "std_MAPE_pct": 50.70039834216264,
-          "pooled_MAPE_pct": 56.96300036014092,
-          "mean_within_10_pct": 7.291666666666666,
-          "std_within_10_pct": 13.684004681634105,
-          "pooled_within_10_pct": 7.5,
-          "mean_within_20_pct": 16.666666666666664,
-          "std_within_20_pct": 26.726124191242434,
-          "pooled_within_20_pct": 17.5,
-          "pooled_mape_n": 40,
+          "mean_MAE": 2574.2659840804827,
+          "std_MAE": 1308.1182655747843,
+          "pooled_MAE": 3045.9473005829873,
+          "mean_RMSE": 2808.296275774517,
+          "std_RMSE": 1440.2344501520822,
+          "pooled_RMSE": 3592.965340808674,
+          "mean_R2": -9.800203741472648,
+          "std_R2": 11.903785460843894,
+          "pooled_R2": -0.04191223477486061,
+          "mean_MAPE_pct": 27.989708559697423,
+          "std_MAPE_pct": 22.284224449676458,
+          "pooled_MAPE_pct": 36.122613152361545,
+          "mean_within_10_pct": 14.77272727272727,
+          "std_within_10_pct": 20.358218750840425,
+          "pooled_within_10_pct": 12.76595744680851,
+          "mean_within_20_pct": 42.04545454545454,
+          "std_within_20_pct": 42.6734428804699,
+          "pooled_within_20_pct": 34.04255319148936,
+          "pooled_mape_n": 47,
           "pooled_zero_target_count": 0
         }
       },
       "folds": [
+        [
+          "DoubleTree by Hilton Weerawila Rajawarna Resort"
+        ],
         [
           "Earl's Regency Kandy"
         ],
@@ -605,6 +618,12 @@
         ],
         [
           "Grandeeza"
+        ],
+        [
+          "Hilton Colombo"
+        ],
+        [
+          "Hilton Colombo Residences"
         ],
         [
           "Mount Lavinia Hotel"
@@ -623,77 +642,46 @@
         ]
       ],
       "nested_selection": {
-        "mean_MAE": 4209.841397916681,
-        "std_MAE": 2386.7927454522446,
-        "pooled_MAE": 4776.8686591529895,
-        "mean_RMSE": 4448.814986811824,
-        "std_RMSE": 2404.6709054891653,
-        "pooled_RMSE": 5592.729844105417,
-        "mean_R2": -21.90413867542345,
-        "std_R2": 26.90735090138423,
-        "pooled_R2": -1.271437646156274,
-        "mean_MAPE_pct": 49.12116382885107,
-        "std_MAPE_pct": 53.282533719760366,
-        "pooled_MAPE_pct": 61.694015431866035,
-        "mean_within_10_pct": 7.291666666666666,
-        "std_within_10_pct": 13.684004681634105,
-        "pooled_within_10_pct": 7.5,
-        "mean_within_20_pct": 22.916666666666664,
-        "std_within_20_pct": 28.08363360020345,
-        "pooled_within_20_pct": 20.0,
-        "pooled_mape_n": 40,
+        "mean_MAE": 2617.202579201056,
+        "std_MAE": 1336.020878259048,
+        "pooled_MAE": 3110.8577603820186,
+        "mean_RMSE": 2878.975019473897,
+        "std_RMSE": 1494.6865551930534,
+        "pooled_RMSE": 3678.7487887154184,
+        "mean_R2": -9.054670099127595,
+        "std_R2": 11.690762494026835,
+        "pooled_R2": -0.09225828182216955,
+        "mean_MAPE_pct": 28.430010182259863,
+        "std_MAPE_pct": 22.73059821233206,
+        "pooled_MAPE_pct": 36.99211839923585,
+        "mean_within_10_pct": 15.909090909090907,
+        "std_within_10_pct": 25.94185417389817,
+        "pooled_within_10_pct": 12.76595744680851,
+        "mean_within_20_pct": 48.48484848484848,
+        "std_within_20_pct": 39.2761204342236,
+        "pooled_within_20_pct": 38.297872340425535,
+        "pooled_mape_n": 47,
         "pooled_zero_target_count": 0,
         "selected_by_outer_fold": [
           {
-            "model": "CatBoost",
+            "model": "Voting ensemble",
             "hotels": [
-              "Earl's Regency Kandy"
+              "DoubleTree by Hilton Weerawila Rajawarna Resort"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 2972.8571428571427,
-                "Linear Regression": 2516.948522404035,
-                "Random Forest": 3155.0564635871183,
-                "Gradient Boosting": 2633.7082863863648,
-                "CatBoost": 2768.8024377472984,
-                "LightGBM": 2939.093418498405,
-                "Voting ensemble": 2918.848926565505
+                "Median": 2667.333333333333,
+                "Linear Regression": 2430.907290521028,
+                "Random Forest": 2516.505184449604,
+                "Gradient Boosting": 2266.9055495129896,
+                "CatBoost": 2422.842223261362,
+                "LightGBM": 2592.6418989770823,
+                "Voting ensemble": 2413.7058270654334
               },
               "eligible": [
-                "CatBoost",
                 "Voting ensemble",
-                "LightGBM"
-              ],
-              "taught_in_lectures": [
-                "Median",
-                "Hotel median",
-                "Linear Regression",
-                "Decision Tree",
-                "Random Forest",
-                "Gradient Boosting"
-              ]
-            }
-          },
-          {
-            "model": "CatBoost",
-            "hotels": [
-              "Galle Face Hotel"
-            ],
-            "selection": {
-              "rule": "lowest mean MAE among models not taught in the lectures",
-              "scores": {
-                "Median": 2424.047619047619,
-                "Linear Regression": 1612.6970367447927,
-                "Random Forest": 2616.694276314493,
-                "Gradient Boosting": 2338.023865888208,
-                "CatBoost": 2526.3142453501414,
-                "LightGBM": 3002.531897715242,
-                "Voting ensemble": 2690.5855346142957
-              },
-              "eligible": [
                 "CatBoost",
-                "Voting ensemble",
                 "LightGBM"
               ],
               "taught_in_lectures": [
@@ -709,18 +697,49 @@
           {
             "model": "LightGBM",
             "hotels": [
-              "Grandeeza"
+              "Earl's Regency Kandy"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3065.0,
-                "Linear Regression": 2346.9933950531945,
-                "Random Forest": 2772.581808502861,
-                "Gradient Boosting": 2912.7993949747097,
-                "CatBoost": 3118.5248519127713,
-                "LightGBM": 2640.9465932561175,
-                "Voting ensemble": 2822.709165852103
+                "Median": 2807.5,
+                "Linear Regression": 2209.66818758426,
+                "Random Forest": 2384.217609487471,
+                "Gradient Boosting": 1735.9943622418207,
+                "CatBoost": 1918.3700348405466,
+                "LightGBM": 1844.570731795938,
+                "Voting ensemble": 1932.4922483414434
+              },
+              "eligible": [
+                "LightGBM",
+                "CatBoost",
+                "Voting ensemble"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "LightGBM",
+            "hotels": [
+              "Galle Face Hotel"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 2358.5,
+                "Linear Regression": 2030.7040497513378,
+                "Random Forest": 2372.231646508524,
+                "Gradient Boosting": 2369.036586776677,
+                "CatBoost": 2707.905639600535,
+                "LightGBM": 2099.5490170363146,
+                "Voting ensemble": 2382.8917580213224
               },
               "eligible": [
                 "LightGBM",
@@ -738,20 +757,51 @@
             }
           },
           {
-            "model": "CatBoost",
+            "model": "Voting ensemble",
             "hotels": [
-              "Mount Lavinia Hotel"
+              "Grandeeza"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3759.0476190476193,
-                "Linear Regression": 2875.632585171343,
-                "Random Forest": 4426.643019566413,
-                "Gradient Boosting": 3972.7683030440035,
-                "CatBoost": 3885.8373614163247,
-                "LightGBM": 3974.511735493674,
-                "Voting ensemble": 4076.661828664776
+                "Median": 2561.25,
+                "Linear Regression": 2312.255471940479,
+                "Random Forest": 2113.075751322751,
+                "Gradient Boosting": 2281.5542837513294,
+                "CatBoost": 2164.385186311197,
+                "LightGBM": 2264.676717574109,
+                "Voting ensemble": 2153.403613974277
+              },
+              "eligible": [
+                "Voting ensemble",
+                "CatBoost",
+                "LightGBM"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "CatBoost",
+            "hotels": [
+              "Hilton Colombo"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 2591.416666666667,
+                "Linear Regression": 2883.4269885172216,
+                "Random Forest": 2908.026940013977,
+                "Gradient Boosting": 2526.573338878106,
+                "CatBoost": 2479.5092419852745,
+                "LightGBM": 2498.0263814998257,
+                "Voting ensemble": 2616.0480253593305
               },
               "eligible": [
                 "CatBoost",
@@ -769,24 +819,55 @@
             }
           },
           {
-            "model": "LightGBM",
+            "model": "CatBoost",
             "hotels": [
-              "Radisson Blu Hotel Galadari Colombo"
+              "Hilton Colombo Residences"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3923.571428571429,
-                "Linear Regression": 3100.4741645733816,
-                "Random Forest": 4154.0703372122225,
-                "Gradient Boosting": 4080.745611081989,
-                "CatBoost": 4142.121222932442,
-                "LightGBM": 4055.2325566363797,
-                "Voting ensemble": 4086.9708323209966
+                "Median": 2874.541666666667,
+                "Linear Regression": 2054.5230770535845,
+                "Random Forest": 2800.4226481691944,
+                "Gradient Boosting": 2680.6098564752683,
+                "CatBoost": 2271.385154292652,
+                "LightGBM": 2527.3924782828312,
+                "Voting ensemble": 2457.235743485412
               },
               "eligible": [
-                "LightGBM",
+                "CatBoost",
                 "Voting ensemble",
+                "LightGBM"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "Voting ensemble",
+            "hotels": [
+              "Mount Lavinia Hotel"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 2992.8333333333335,
+                "Linear Regression": 2090.4779194139046,
+                "Random Forest": 2074.6719126450394,
+                "Gradient Boosting": 1668.1379634413038,
+                "CatBoost": 2110.49013293278,
+                "LightGBM": 1954.7581677938128,
+                "Voting ensemble": 1930.8533246954473
+              },
+              "eligible": [
+                "Voting ensemble",
+                "LightGBM",
                 "CatBoost"
               ],
               "taught_in_lectures": [
@@ -802,23 +883,54 @@
           {
             "model": "CatBoost",
             "hotels": [
-              "Sentido Heritance Negombo"
+              "Radisson Blu Hotel Galadari Colombo"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 4150.000000000001,
-                "Linear Regression": 3385.3852707301994,
-                "Random Forest": 3880.5166952735817,
-                "Gradient Boosting": 3884.5129793366764,
-                "CatBoost": 3403.2371285936492,
-                "LightGBM": 3991.1977116021526,
-                "Voting ensemble": 3733.9009830991095
+                "Median": 3011.75,
+                "Linear Regression": 2293.558003061121,
+                "Random Forest": 2491.4462708336055,
+                "Gradient Boosting": 2326.72474521536,
+                "CatBoost": 2133.65468990618,
+                "LightGBM": 2332.208146953322,
+                "Voting ensemble": 2228.1846879524587
               },
               "eligible": [
                 "CatBoost",
                 "Voting ensemble",
                 "LightGBM"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "LightGBM",
+            "hotels": [
+              "Sentido Heritance Negombo"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 3217.666666666667,
+                "Linear Regression": 1609.6329493042606,
+                "Random Forest": 2962.72248713767,
+                "Gradient Boosting": 2706.2824307528585,
+                "CatBoost": 2368.044609633013,
+                "LightGBM": 2227.605981044092,
+                "Voting ensemble": 2403.54516419191
+              },
+              "eligible": [
+                "LightGBM",
+                "CatBoost",
+                "Voting ensemble"
               ],
               "taught_in_lectures": [
                 "Median",
@@ -838,13 +950,13 @@
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3805.238095238096,
-                "Linear Regression": 2598.3679032315963,
-                "Random Forest": 3383.103125195634,
-                "Gradient Boosting": 3956.8471015880923,
-                "CatBoost": 3865.103848486412,
-                "LightGBM": 3595.035889264804,
-                "Voting ensemble": 3600.5489590700345
+                "Median": 3185.666666666667,
+                "Linear Regression": 2337.8737889887825,
+                "Random Forest": 2356.8069153762904,
+                "Gradient Boosting": 2540.9562489496066,
+                "CatBoost": 2781.592247410872,
+                "LightGBM": 2398.4304044251594,
+                "Voting ensemble": 2408.28779352909
               },
               "eligible": [
                 "LightGBM",
@@ -862,25 +974,25 @@
             }
           },
           {
-            "model": "Voting ensemble",
+            "model": "LightGBM",
             "hotels": [
               "The Grand Hotel Nuwara Eliya"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3303.571428571429,
-                "Linear Regression": 2280.176703345729,
-                "Random Forest": 3394.2784960306317,
-                "Gradient Boosting": 3871.772023019738,
-                "CatBoost": 3542.2204163456177,
-                "LightGBM": 3819.703419367431,
-                "Voting ensemble": 3510.551760105934
+                "Median": 2917.041666666667,
+                "Linear Regression": 2229.115956341967,
+                "Random Forest": 2572.7634693362415,
+                "Gradient Boosting": 2743.422693732395,
+                "CatBoost": 2487.2045300382147,
+                "LightGBM": 2212.4191695178156,
+                "Voting ensemble": 2345.366230734159
               },
               "eligible": [
+                "LightGBM",
                 "Voting ensemble",
-                "CatBoost",
-                "LightGBM"
+                "CatBoost"
               ],
               "taught_in_lectures": [
                 "Median",
@@ -893,22 +1005,23 @@
             }
           }
         ],
-        "mean_held_out_hotel_MAE": 4209.841397916681
+        "mean_held_out_hotel_MAE": 2617.202579201056
       }
     }
   },
   "with_reference_rows": {
     "diagnosis": {
-      "rows": 42,
-      "hotels": 10,
-      "districts": 5,
+      "rows": 49,
+      "hotels": 13,
+      "districts": 6,
       "rows_per_district": {
-        "Colombo": 15,
+        "Colombo": 21,
         "Gampaha": 8,
         "unknown": 8,
         "Kandy": 7,
         "Kalutara": 3,
-        "Nuwara Eliya": 1
+        "Nuwara Eliya": 1,
+        "Hambantota": 1
       },
       "rows_without_district": 8,
       "rows_per_hotel": {
@@ -917,365 +1030,276 @@
         "Galle Face Hotel": 6,
         "Earl's Regency Kandy": 6,
         "Mount Lavinia Hotel": 6,
+        "Hilton Colombo": 4,
         "Radisson Blu Hotel Galadari Colombo": 3,
         "The Barnhouse": 2,
+        "Hilton Colombo Residences": 2,
         "The Grand Hotel Nuwara Eliya": 1,
+        "DoubleTree by Hilton Weerawila Rajawarna Resort": 1,
         "Queen's Hotel": 1,
         "Hibiscus Beach Hotel and Villas": 1
       },
       "venue_types": {
-        "hotel": 40,
+        "hotel": 47,
         "private_venue": 2
       },
       "price_basis": {
-        "net": 27,
-        "plus_charges": 11,
+        "net": 32,
+        "plus_charges": 13,
         "ambiguous": 2,
         "unknown": 2
       },
       "price_min_median_max": [
         3200.0,
-        9650.0,
+        9800.0,
         19900.0
       ],
       "duplicate_rows": 0,
       "missing_share": {
-        "menu_year": 0.2857,
-        "min_guests": 0.4286,
-        "appetizers": 0.5952,
-        "salads": 0.5952,
-        "soups": 0.4524,
-        "rice_pasta_noodles": 0.4524,
-        "meat_dishes": 0.4524,
-        "fish_seafood": 0.4524,
-        "vegetables": 0.4524,
-        "desserts": 0.5952,
+        "menu_year": 0.2449,
+        "min_guests": 0.449,
+        "appetizers": 0.6531,
+        "salads": 0.6531,
+        "soups": 0.5306,
+        "rice_pasta_noodles": 0.5306,
+        "meat_dishes": 0.5306,
+        "fish_seafood": 0.5306,
+        "vegetables": 0.5306,
+        "desserts": 0.6531,
         "district": 0.0,
         "price_basis": 0.0,
         "incl_couple_room": 0.0,
-        "menu_items": 0.4524,
-        "dessert_included": 0.5952,
-        "seafood_included": 0.4524,
+        "menu_items": 0.5306,
+        "dessert_included": 0.6531,
+        "seafood_included": 0.5306,
         "venue_type": 0.0
       },
       "missing_target_rows": 0,
-      "between_hotel_share_of_variance": 0.7761055416527872,
-      "rows_with_identical_features_but_different_prices": 23,
+      "between_hotel_share_of_variance": 0.7795983093328585,
+      "rows_with_identical_features_but_different_prices": 27,
       "widest_such_gap": 6000.0,
       "price_outliers_kept": 1
     },
     "group_5_fold": {
       "results": {
         "Median": {
-          "mean_MAE": 3599.666666666667,
-          "std_MAE": 1781.1662547998303,
-          "pooled_MAE": 3514.0476190476193,
-          "mean_RMSE": 4035.8637044884845,
-          "std_RMSE": 1955.3316509373233,
-          "pooled_RMSE": 4315.609817307179,
-          "mean_R2": -3.2547685017113457,
-          "std_R2": 4.329555300804233,
-          "pooled_R2": -0.341604479081574,
-          "mean_MAPE_pct": 44.528683669526146,
-          "std_MAPE_pct": 44.64368826642855,
-          "pooled_MAPE_pct": 43.374058096286966,
-          "mean_within_10_pct": 16.111111111111107,
-          "std_within_10_pct": 12.445870454011027,
-          "pooled_within_10_pct": 16.666666666666664,
-          "mean_within_20_pct": 34.44444444444444,
-          "std_within_20_pct": 26.686913609945442,
-          "pooled_within_20_pct": 35.714285714285715,
-          "pooled_mape_n": 42,
+          "mean_MAE": 3173.777777777778,
+          "std_MAE": 1786.068796803074,
+          "pooled_MAE": 3177.6530612244896,
+          "mean_RMSE": 3656.499391120312,
+          "std_RMSE": 1966.4399878061895,
+          "pooled_RMSE": 4065.4460432543246,
+          "mean_R2": -1.2858518186955616,
+          "std_R2": 1.440690036731532,
+          "pooled_R2": -0.31811128485214635,
+          "mean_MAPE_pct": 38.48608575681671,
+          "std_MAPE_pct": 39.83059530133262,
+          "pooled_MAPE_pct": 38.821526099034834,
+          "mean_within_10_pct": 20.444444444444446,
+          "std_within_10_pct": 18.734664510499986,
+          "pooled_within_10_pct": 20.408163265306122,
+          "mean_within_20_pct": 42.88888888888889,
+          "std_within_20_pct": 34.19804340659719,
+          "pooled_within_20_pct": 42.857142857142854,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         },
         "Linear Regression": {
-          "mean_MAE": 3439.070454334961,
-          "std_MAE": 1382.214993496212,
-          "pooled_MAE": 3398.1622848306765,
-          "mean_RMSE": 4018.793404590497,
-          "std_RMSE": 1185.6896799523802,
-          "pooled_RMSE": 4118.179130919558,
-          "mean_R2": -2.6678933773229083,
-          "std_R2": 2.0399097430819477,
-          "pooled_R2": -0.221660752229478,
-          "mean_MAPE_pct": 42.270415060026,
-          "std_MAPE_pct": 30.69330381292935,
-          "pooled_MAPE_pct": 41.689725835351474,
-          "mean_within_10_pct": 18.61111111111111,
-          "std_within_10_pct": 21.054382846263554,
-          "pooled_within_10_pct": 19.047619047619047,
-          "mean_within_20_pct": 37.5,
-          "std_within_20_pct": 36.09775393990841,
-          "pooled_within_20_pct": 38.095238095238095,
-          "pooled_mape_n": 42,
+          "mean_MAE": 4616.468301435272,
+          "std_MAE": 3234.05259498879,
+          "pooled_MAE": 4501.178830001217,
+          "mean_RMSE": 5303.336711687955,
+          "std_RMSE": 3528.3750791752664,
+          "pooled_RMSE": 6013.954064175107,
+          "mean_R2": -5.935266742634265,
+          "std_R2": 8.179005443284039,
+          "pooled_R2": -1.8844026664396578,
+          "mean_MAPE_pct": 45.151178955219194,
+          "std_MAPE_pct": 28.208006080740436,
+          "pooled_MAPE_pct": 44.17311891667532,
+          "mean_within_10_pct": 14.0,
+          "std_within_10_pct": 13.416407864998739,
+          "pooled_within_10_pct": 14.285714285714285,
+          "mean_within_20_pct": 26.0,
+          "std_within_20_pct": 20.73644135332772,
+          "pooled_within_20_pct": 26.53061224489796,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         },
         "Random Forest": {
-          "mean_MAE": 4375.9513963342715,
-          "std_MAE": 2379.7220221668867,
-          "pooled_MAE": 4313.436012880494,
-          "mean_RMSE": 4858.905492780839,
-          "std_RMSE": 2197.419723432279,
-          "pooled_RMSE": 5173.409226740256,
-          "mean_R2": -6.503306184321614,
-          "std_R2": 9.195518613791966,
-          "pooled_R2": -0.9279413647618195,
-          "mean_MAPE_pct": 59.78066748299143,
-          "std_MAPE_pct": 66.37381710934828,
-          "pooled_MAPE_pct": 58.63643451721716,
-          "mean_within_10_pct": 16.38888888888889,
-          "std_within_10_pct": 18.012769818748307,
-          "pooled_within_10_pct": 16.666666666666664,
-          "mean_within_20_pct": 28.333333333333332,
-          "std_within_20_pct": 25.088577647907062,
+          "mean_MAE": 3729.9071844120576,
+          "std_MAE": 1438.359685439893,
+          "pooled_MAE": 3742.5842938964215,
+          "mean_RMSE": 4205.83521534398,
+          "std_RMSE": 1500.6334902922401,
+          "pooled_RMSE": 4430.989642746385,
+          "mean_R2": -2.3218876222331843,
+          "std_R2": 1.5194618396232293,
+          "pooled_R2": -0.5658030873680435,
+          "mean_MAPE_pct": 46.76195861833742,
+          "std_MAPE_pct": 42.23484853300226,
+          "pooled_MAPE_pct": 47.22860800322058,
+          "mean_within_10_pct": 12.222222222222223,
+          "std_within_10_pct": 10.91493483577139,
+          "pooled_within_10_pct": 12.244897959183673,
+          "mean_within_20_pct": 28.666666666666664,
+          "std_within_20_pct": 11.20515754264774,
           "pooled_within_20_pct": 28.57142857142857,
-          "pooled_mape_n": 42,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         },
         "Gradient Boosting": {
-          "mean_MAE": 4486.619047279165,
-          "std_MAE": 2284.2286010921284,
-          "pooled_MAE": 4404.15459665032,
-          "mean_RMSE": 4847.102140694024,
-          "std_RMSE": 2296.9258710484064,
-          "pooled_RMSE": 5181.732275068708,
-          "mean_R2": -5.436636064985292,
-          "std_R2": 7.904015940307827,
-          "pooled_R2": -0.934149749305756,
-          "mean_MAPE_pct": 58.94256325682958,
-          "std_MAPE_pct": 60.24655826577121,
-          "pooled_MAPE_pct": 57.68654615543164,
-          "mean_within_10_pct": 9.166666666666666,
-          "std_within_10_pct": 9.399402397604794,
-          "pooled_within_10_pct": 9.523809523809524,
-          "mean_within_20_pct": 18.333333333333332,
-          "std_within_20_pct": 18.798804795209588,
-          "pooled_within_20_pct": 19.047619047619047,
-          "pooled_mape_n": 42,
+          "mean_MAE": 3692.2612184696854,
+          "std_MAE": 1115.6531384881237,
+          "pooled_MAE": 3710.8460101635374,
+          "mean_RMSE": 4133.632560869308,
+          "std_RMSE": 1263.4378260238484,
+          "pooled_RMSE": 4303.8137259278155,
+          "mean_R2": -2.211247970002768,
+          "std_R2": 0.9742111089236667,
+          "pooled_R2": -0.47721125480490745,
+          "mean_MAPE_pct": 43.16853605605242,
+          "std_MAPE_pct": 30.037614740246372,
+          "pooled_MAPE_pct": 43.61938786441596,
+          "mean_within_10_pct": 10.444444444444445,
+          "std_within_10_pct": 14.563611002498616,
+          "pooled_within_10_pct": 10.204081632653061,
+          "mean_within_20_pct": 22.88888888888889,
+          "std_within_20_pct": 19.07748980563089,
+          "pooled_within_20_pct": 22.448979591836736,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         },
         "CatBoost": {
-          "mean_MAE": 4620.184464085825,
-          "std_MAE": 2159.330977399488,
-          "pooled_MAE": 4536.147116202923,
-          "mean_RMSE": 5077.497332801468,
-          "std_RMSE": 2257.504468873594,
-          "pooled_RMSE": 5388.1813139034075,
-          "mean_R2": -6.145463023275057,
-          "std_R2": 6.671764903318415,
-          "pooled_R2": -1.0913395838936664,
-          "mean_MAPE_pct": 57.378821825482206,
-          "std_MAPE_pct": 55.92517922852389,
-          "pooled_MAPE_pct": 56.1430592857484,
-          "mean_within_10_pct": 11.38888888888889,
-          "std_within_10_pct": 13.622444261376918,
-          "pooled_within_10_pct": 11.904761904761903,
-          "mean_within_20_pct": 27.5,
-          "std_within_20_pct": 29.762433857730834,
+          "mean_MAE": 3578.5772867684645,
+          "std_MAE": 1057.3978859881838,
+          "pooled_MAE": 3591.193187722745,
+          "mean_RMSE": 4060.8630541147927,
+          "std_RMSE": 1284.9672131647558,
+          "pooled_RMSE": 4234.357361104563,
+          "mean_R2": -2.0606659664149634,
+          "std_R2": 0.8807352346079601,
+          "pooled_R2": -0.42991654360551834,
+          "mean_MAPE_pct": 39.86190679776915,
+          "std_MAPE_pct": 22.271859889271337,
+          "pooled_MAPE_pct": 40.22130919746489,
+          "mean_within_10_pct": 12.444444444444445,
+          "std_within_10_pct": 5.465943944999486,
+          "pooled_within_10_pct": 12.244897959183673,
+          "mean_within_20_pct": 28.888888888888893,
+          "std_within_20_pct": 10.030816714037659,
           "pooled_within_20_pct": 28.57142857142857,
-          "pooled_mape_n": 42,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         },
         "LightGBM": {
-          "mean_MAE": 4152.739559998027,
-          "std_MAE": 2467.89166083702,
-          "pooled_MAE": 4054.931482696271,
-          "mean_RMSE": 4611.789372753542,
-          "std_RMSE": 2367.043183586996,
-          "pooled_RMSE": 4986.612787237431,
-          "mean_R2": -5.256254079020407,
-          "std_R2": 8.18843453262764,
-          "pooled_R2": -0.7912303843925099,
-          "mean_MAPE_pct": 54.96863641883285,
-          "std_MAPE_pct": 62.82188489614142,
-          "pooled_MAPE_pct": 53.47198653934334,
-          "mean_within_10_pct": 11.38888888888889,
-          "std_within_10_pct": 13.622444261376918,
-          "pooled_within_10_pct": 11.904761904761903,
-          "mean_within_20_pct": 29.722222222222218,
-          "std_within_20_pct": 26.381577934630588,
-          "pooled_within_20_pct": 30.952380952380953,
-          "pooled_mape_n": 42,
+          "mean_MAE": 3188.9128832294273,
+          "std_MAE": 1102.307940055958,
+          "pooled_MAE": 3184.281619527773,
+          "mean_RMSE": 3779.926621319176,
+          "std_RMSE": 1101.1659477690703,
+          "pooled_RMSE": 3902.9961264995895,
+          "mean_R2": -1.9172288716581491,
+          "std_R2": 1.8361040773164088,
+          "pooled_R2": -0.21487589704976573,
+          "mean_MAPE_pct": 37.745614394631986,
+          "std_MAPE_pct": 29.767040969079183,
+          "pooled_MAPE_pct": 37.98208520815633,
+          "mean_within_10_pct": 22.22222222222222,
+          "std_within_10_pct": 23.73984513246833,
+          "pooled_within_10_pct": 22.448979591836736,
+          "mean_within_20_pct": 40.88888888888889,
+          "std_within_20_pct": 22.4488444531996,
+          "pooled_within_20_pct": 40.816326530612244,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         },
         "Voting ensemble": {
-          "mean_MAE": 4299.635709506269,
-          "std_MAE": 2319.5816423052333,
-          "pooled_MAE": 4212.966843373404,
-          "mean_RMSE": 4739.154254759537,
-          "std_RMSE": 2242.4112800080316,
-          "pooled_RMSE": 5064.527544797195,
-          "mean_R2": -5.692709205555149,
-          "std_R2": 8.035793572245677,
-          "pooled_R2": -0.8476428673078531,
-          "mean_MAPE_pct": 56.58754628532036,
-          "std_MAPE_pct": 61.81983296364067,
-          "pooled_MAPE_pct": 55.24786055475599,
-          "mean_within_10_pct": 13.61111111111111,
-          "std_within_10_pct": 18.22569411369361,
-          "pooled_within_10_pct": 14.285714285714285,
-          "mean_within_20_pct": 23.055555555555554,
-          "std_within_20_pct": 20.637972912229678,
-          "pooled_within_20_pct": 23.809523809523807,
-          "pooled_mape_n": 42,
+          "mean_MAE": 3443.0423699979606,
+          "std_MAE": 1007.4553302872307,
+          "pooled_MAE": 3450.138386885409,
+          "mean_RMSE": 3931.2139850404737,
+          "std_RMSE": 1146.5114028798075,
+          "pooled_RMSE": 4071.5223414286347,
+          "mean_R2": -1.8624346938271246,
+          "std_R2": 0.785746857178779,
+          "pooled_R2": -0.3220543811287393,
+          "mean_MAPE_pct": 40.93303406710645,
+          "std_MAPE_pct": 31.148136217107226,
+          "pooled_MAPE_pct": 41.29168263460922,
+          "mean_within_10_pct": 16.444444444444446,
+          "std_within_10_pct": 9.242948596926855,
+          "pooled_within_10_pct": 16.3265306122449,
+          "mean_within_20_pct": 28.666666666666664,
+          "std_within_20_pct": 18.04315813696581,
+          "pooled_within_20_pct": 28.57142857142857,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         }
       },
       "folds": [
         [
-          "Hibiscus Beach Hotel and Villas",
+          "Hilton Colombo Residences",
           "Sentido Heritance Negombo"
         ],
         [
-          "Grandeeza"
+          "Grandeeza",
+          "Hibiscus Beach Hotel and Villas",
+          "The Grand Hotel Nuwara Eliya"
         ],
         [
-          "Mount Lavinia Hotel",
-          "Radisson Blu Hotel Galadari Colombo"
+          "Hilton Colombo",
+          "Mount Lavinia Hotel"
         ],
         [
+          "DoubleTree by Hilton Weerawila Rajawarna Resort",
           "Galle Face Hotel",
-          "The Barnhouse"
+          "Radisson Blu Hotel Galadari Colombo"
         ],
         [
           "Earl's Regency Kandy",
           "Queen's Hotel",
-          "The Grand Hotel Nuwara Eliya"
+          "The Barnhouse"
         ]
       ],
       "nested_selection": {
-        "mean_MAE": 4516.000917111169,
-        "std_MAE": 2175.5590176596065,
-        "pooled_MAE": 4436.924690512775,
-        "mean_RMSE": 4955.051041991255,
-        "std_RMSE": 2289.1799845886694,
-        "pooled_RMSE": 5288.8822555829365,
-        "mean_R2": -5.811999688438564,
-        "std_R2": 6.719127097522584,
-        "pooled_R2": -1.0149670652426286,
-        "mean_MAPE_pct": 56.6161666955618,
-        "std_MAPE_pct": 56.347171579073176,
-        "pooled_MAPE_pct": 55.416721066776574,
-        "mean_within_10_pct": 11.38888888888889,
-        "std_within_10_pct": 13.622444261376918,
-        "pooled_within_10_pct": 11.904761904761903,
-        "mean_within_20_pct": 27.5,
-        "std_within_20_pct": 29.762433857730834,
-        "pooled_within_20_pct": 28.57142857142857,
-        "pooled_mape_n": 42,
+        "mean_MAE": 3846.539263729383,
+        "std_MAE": 1110.9982580216615,
+        "pooled_MAE": 3855.328946568544,
+        "mean_RMSE": 4341.716375708338,
+        "std_RMSE": 1298.3918748990611,
+        "pooled_RMSE": 4502.830291997549,
+        "mean_R2": -2.4192854969499327,
+        "std_R2": 0.5949442250760706,
+        "pooled_R2": -0.616988135811174,
+        "mean_MAPE_pct": 44.25623019132299,
+        "std_MAPE_pct": 29.520921245794142,
+        "pooled_MAPE_pct": 44.62557071498389,
+        "mean_within_10_pct": 8.222222222222223,
+        "std_within_10_pct": 4.621474298463427,
+        "pooled_within_10_pct": 8.16326530612245,
+        "mean_within_20_pct": 24.88888888888889,
+        "std_within_20_pct": 16.41664316599183,
+        "pooled_within_20_pct": 24.489795918367346,
+        "pooled_mape_n": 49,
         "pooled_zero_target_count": 0,
         "selected_by_outer_fold": [
           {
             "model": "CatBoost",
             "hotels": [
-              "Hibiscus Beach Hotel and Villas",
+              "Hilton Colombo Residences",
               "Sentido Heritance Negombo"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3880.833333333333,
-                "Linear Regression": 1983.3444708715347,
-                "Random Forest": 3766.583970266586,
-                "Gradient Boosting": 3504.0159922575854,
-                "CatBoost": 3460.317951782434,
-                "LightGBM": 3946.032417926235,
-                "Voting ensemble": 3621.671382287341
-              },
-              "eligible": [
-                "CatBoost",
-                "Voting ensemble",
-                "LightGBM"
-              ],
-              "taught_in_lectures": [
-                "Median",
-                "Hotel median",
-                "Linear Regression",
-                "Decision Tree",
-                "Random Forest",
-                "Gradient Boosting"
-              ]
-            }
-          },
-          {
-            "model": "CatBoost",
-            "hotels": [
-              "Grandeeza"
-            ],
-            "selection": {
-              "rule": "lowest mean MAE among models not taught in the lectures",
-              "scores": {
-                "Median": 3356.851851851852,
-                "Linear Regression": 3344.3044186006214,
-                "Random Forest": 3315.367947149801,
-                "Gradient Boosting": 2635.3711710251773,
-                "CatBoost": 2973.9115110928356,
-                "LightGBM": 3298.1415487113354,
-                "Voting ensemble": 3135.0575562213066
-              },
-              "eligible": [
-                "CatBoost",
-                "Voting ensemble",
-                "LightGBM"
-              ],
-              "taught_in_lectures": [
-                "Median",
-                "Hotel median",
-                "Linear Regression",
-                "Decision Tree",
-                "Random Forest",
-                "Gradient Boosting"
-              ]
-            }
-          },
-          {
-            "model": "CatBoost",
-            "hotels": [
-              "Mount Lavinia Hotel",
-              "Radisson Blu Hotel Galadari Colombo"
-            ],
-            "selection": {
-              "rule": "lowest mean MAE among models not taught in the lectures",
-              "scores": {
-                "Median": 4094.166666666667,
-                "Linear Regression": 3794.9071999565836,
-                "Random Forest": 4030.9992932222103,
-                "Gradient Boosting": 4043.3939207555445,
-                "CatBoost": 3813.3401635774044,
-                "LightGBM": 4138.747042504869,
-                "Voting ensemble": 3915.7144065801235
-              },
-              "eligible": [
-                "CatBoost",
-                "Voting ensemble",
-                "LightGBM"
-              ],
-              "taught_in_lectures": [
-                "Median",
-                "Hotel median",
-                "Linear Regression",
-                "Decision Tree",
-                "Random Forest",
-                "Gradient Boosting"
-              ]
-            }
-          },
-          {
-            "model": "CatBoost",
-            "hotels": [
-              "Galle Face Hotel",
-              "The Barnhouse"
-            ],
-            "selection": {
-              "rule": "lowest mean MAE among models not taught in the lectures",
-              "scores": {
-                "Median": 3033.75,
-                "Linear Regression": 2265.815152568058,
-                "Random Forest": 3115.2179917979392,
-                "Gradient Boosting": 2536.8967499709215,
-                "CatBoost": 2582.816225060633,
-                "LightGBM": 3070.552372733539,
-                "Voting ensemble": 2802.9685961711994
+                "Median": 3703.7878787878785,
+                "Linear Regression": 2675.245397123847,
+                "Random Forest": 3487.353482525967,
+                "Gradient Boosting": 3042.485553040783,
+                "CatBoost": 2404.9288721159287,
+                "LightGBM": 3516.7979715330544,
+                "Voting ensemble": 2964.4280852739957
               },
               "eligible": [
                 "CatBoost",
@@ -1295,25 +1319,123 @@
           {
             "model": "Voting ensemble",
             "hotels": [
-              "Earl's Regency Kandy",
-              "Queen's Hotel",
+              "Grandeeza",
+              "Hibiscus Beach Hotel and Villas",
               "The Grand Hotel Nuwara Eliya"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 2763.214285714286,
-                "Linear Regression": 1926.1387545286732,
-                "Random Forest": 3208.8772500509103,
-                "Gradient Boosting": 2624.812568598352,
-                "CatBoost": 2665.54296817361,
-                "LightGBM": 3208.0109172618227,
-                "Voting ensemble": 2508.544775044161
+                "Median": 2853.5833333333335,
+                "Linear Regression": 2205.11208136358,
+                "Random Forest": 1991.7040739137406,
+                "Gradient Boosting": 2070.464839764245,
+                "CatBoost": 2232.60349359828,
+                "LightGBM": 2057.30676413416,
+                "Voting ensemble": 2042.584771135719
               },
               "eligible": [
                 "Voting ensemble",
+                "LightGBM",
+                "CatBoost"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "CatBoost",
+            "hotels": [
+              "Hilton Colombo",
+              "Mount Lavinia Hotel"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 3828.6363636363635,
+                "Linear Regression": 3102.5409771559684,
+                "Random Forest": 3536.304436066179,
+                "Gradient Boosting": 3041.7068481391393,
+                "CatBoost": 2754.0688014204566,
+                "LightGBM": 2947.2018306841414,
+                "Voting ensemble": 3008.6654036068326
+              },
+              "eligible": [
                 "CatBoost",
+                "LightGBM",
+                "Voting ensemble"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "CatBoost",
+            "hotels": [
+              "DoubleTree by Hilton Weerawila Rajawarna Resort",
+              "Galle Face Hotel",
+              "Radisson Blu Hotel Galadari Colombo"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 3226.3333333333335,
+                "Linear Regression": 3448.094914727335,
+                "Random Forest": 2970.1265059409234,
+                "Gradient Boosting": 2779.211431194639,
+                "CatBoost": 2924.525899482383,
+                "LightGBM": 3133.4231881845226,
+                "Voting ensemble": 2963.5360839959853
+              },
+              "eligible": [
+                "CatBoost",
+                "Voting ensemble",
                 "LightGBM"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "LightGBM",
+            "hotels": [
+              "Earl's Regency Kandy",
+              "Queen's Hotel",
+              "The Barnhouse"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 3057.25,
+                "Linear Regression": 3393.074780542881,
+                "Random Forest": 3207.132719675386,
+                "Gradient Boosting": 2766.2987679621074,
+                "CatBoost": 2485.29685183364,
+                "LightGBM": 2428.455664548499,
+                "Voting ensemble": 2584.1696205770286
+              },
+              "eligible": [
+                "LightGBM",
+                "CatBoost",
+                "Voting ensemble"
               ],
               "taught_in_lectures": [
                 "Median",
@@ -1326,167 +1448,170 @@
             }
           }
         ],
-        "mean_held_out_hotel_MAE": 3952.515167340696
+        "mean_held_out_hotel_MAE": 3184.898164458755
       }
     },
     "leave_one_hotel_out": {
       "results": {
         "Median": {
-          "mean_MAE": 3407.666666666667,
-          "std_MAE": 1708.9201702092898,
-          "pooled_MAE": 3590.9523809523807,
-          "mean_RMSE": 3639.6300366017713,
-          "std_RMSE": 1795.5959074809753,
-          "pooled_RMSE": 4361.69541632172,
-          "mean_R2": -5.784793307684871,
-          "std_R2": 4.437301995447293,
-          "pooled_R2": -0.3704109639252411,
-          "mean_MAPE_pct": 38.63602619807921,
-          "std_MAPE_pct": 34.519928594164504,
-          "pooled_MAPE_pct": 44.05320149933035,
-          "mean_within_10_pct": 12.5,
-          "std_within_10_pct": 18.10889557000736,
-          "pooled_within_10_pct": 11.904761904761903,
-          "mean_within_20_pct": 31.25,
-          "std_within_20_pct": 36.81210633527381,
-          "pooled_within_20_pct": 33.33333333333333,
-          "pooled_mape_n": 42,
+          "mean_MAE": 3074.7435897435903,
+          "std_MAE": 1558.6847265958172,
+          "pooled_MAE": 3326.530612244898,
+          "mean_RMSE": 3274.165500680046,
+          "std_RMSE": 1657.4448682980096,
+          "pooled_RMSE": 4075.0696751273904,
+          "mean_R2": -12.13719719781441,
+          "std_R2": 20.714584108749893,
+          "pooled_R2": -0.3243590773361864,
+          "mean_MAPE_pct": 34.93196068085099,
+          "std_MAPE_pct": 30.438006348795845,
+          "pooled_MAPE_pct": 40.19641491823558,
+          "mean_within_10_pct": 13.782051282051281,
+          "std_within_10_pct": 17.627233850476177,
+          "pooled_within_10_pct": 16.3265306122449,
+          "mean_within_20_pct": 23.076923076923077,
+          "std_within_20_pct": 28.697384655049767,
+          "pooled_within_20_pct": 30.612244897959183,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         },
         "Linear Regression": {
-          "mean_MAE": 4435.82332098129,
-          "std_MAE": 1782.3555287779557,
-          "pooled_MAE": 4028.9128730837588,
-          "mean_RMSE": 4630.14659171542,
-          "std_RMSE": 1748.0957598180498,
-          "pooled_RMSE": 4518.925972559417,
-          "mean_R2": -21.75215398272661,
-          "std_R2": 37.83937212744367,
-          "pooled_R2": -0.4709930087686587,
-          "mean_MAPE_pct": 50.25677640045991,
-          "std_MAPE_pct": 33.183197472287446,
-          "pooled_MAPE_pct": 47.32944712618885,
-          "mean_within_10_pct": 4.999999999999999,
-          "std_within_10_pct": 11.249142628509214,
-          "pooled_within_10_pct": 4.761904761904762,
-          "mean_within_20_pct": 15.833333333333332,
-          "std_within_20_pct": 27.273194908074615,
-          "pooled_within_20_pct": 19.047619047619047,
-          "pooled_mape_n": 42,
+          "mean_MAE": 4025.604928588721,
+          "std_MAE": 3272.1870151984613,
+          "pooled_MAE": 4620.101380500031,
+          "mean_RMSE": 4389.3664330639085,
+          "std_RMSE": 3563.5950317536726,
+          "pooled_RMSE": 6396.011495584292,
+          "mean_R2": -49.602203147207916,
+          "std_R2": 86.88811608117233,
+          "pooled_R2": -2.2625272407669774,
+          "mean_MAPE_pct": 41.557691060824986,
+          "std_MAPE_pct": 34.58669157628559,
+          "pooled_MAPE_pct": 44.453515886773275,
+          "mean_within_10_pct": 17.307692307692307,
+          "std_within_10_pct": 29.74847071651768,
+          "pooled_within_10_pct": 14.285714285714285,
+          "mean_within_20_pct": 41.666666666666664,
+          "std_within_20_pct": 39.67460238079361,
+          "pooled_within_20_pct": 30.612244897959183,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         },
         "Random Forest": {
-          "mean_MAE": 3455.7071195993863,
-          "std_MAE": 2571.7640165657817,
-          "pooled_MAE": 4029.4790176143642,
-          "mean_RMSE": 3672.587975477311,
-          "std_RMSE": 2593.765943236348,
-          "pooled_RMSE": 4966.283015590753,
-          "mean_R2": -8.100526623660864,
-          "std_R2": 11.426067932211994,
-          "pooled_R2": -0.7766549296693106,
-          "mean_MAPE_pct": 45.31088055407465,
-          "std_MAPE_pct": 55.387994485032245,
-          "pooled_MAPE_pct": 55.97852143819291,
-          "mean_within_10_pct": 27.5,
-          "std_within_10_pct": 40.07130989302958,
-          "pooled_within_10_pct": 16.666666666666664,
-          "mean_within_20_pct": 36.666666666666664,
-          "std_within_20_pct": 40.673344928273615,
-          "pooled_within_20_pct": 28.57142857142857,
-          "pooled_mape_n": 42,
+          "mean_MAE": 3035.1904662364823,
+          "std_MAE": 1713.7228337278007,
+          "pooled_MAE": 3238.360312828416,
+          "mean_RMSE": 3261.4874718455435,
+          "std_RMSE": 1802.0529238783681,
+          "pooled_RMSE": 3917.5374742070503,
+          "mean_R2": -32.507501628689056,
+          "std_R2": 86.28878930484353,
+          "pooled_R2": -0.2239452587134816,
+          "mean_MAPE_pct": 36.77461410718942,
+          "std_MAPE_pct": 34.69283175291913,
+          "pooled_MAPE_pct": 40.62725788715649,
+          "mean_within_10_pct": 22.115384615384617,
+          "std_within_10_pct": 32.60420506674236,
+          "pooled_within_10_pct": 18.367346938775512,
+          "mean_within_20_pct": 36.217948717948715,
+          "std_within_20_pct": 41.29643203892195,
+          "pooled_within_20_pct": 34.69387755102041,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         },
         "Gradient Boosting": {
-          "mean_MAE": 3982.7030740912937,
-          "std_MAE": 2123.1156096357086,
-          "pooled_MAE": 4473.497488443832,
-          "mean_RMSE": 4170.399389674747,
-          "std_RMSE": 2156.6321029078767,
-          "pooled_RMSE": 5254.052180494016,
-          "mean_R2": -12.670364970003304,
-          "std_R2": 14.377933809466354,
-          "pooled_R2": -0.9885152140252851,
-          "mean_MAPE_pct": 48.33239520753978,
-          "std_MAPE_pct": 47.798441394920964,
-          "pooled_MAPE_pct": 57.922849404919496,
-          "mean_within_10_pct": 7.5,
-          "std_within_10_pct": 12.69903272295829,
-          "pooled_within_10_pct": 9.523809523809524,
-          "mean_within_20_pct": 18.333333333333332,
-          "std_within_20_pct": 26.585524697789776,
-          "pooled_within_20_pct": 19.047619047619047,
-          "pooled_mape_n": 42,
+          "mean_MAE": 3545.010723667464,
+          "std_MAE": 1516.3436740508064,
+          "pooled_MAE": 3689.2666035520992,
+          "mean_RMSE": 3725.714204032358,
+          "std_RMSE": 1553.6657987672359,
+          "pooled_RMSE": 4164.74291173319,
+          "mean_R2": -31.185122858594653,
+          "std_R2": 52.82377919519418,
+          "pooled_R2": -0.38328628395323916,
+          "mean_MAPE_pct": 40.98335313247271,
+          "std_MAPE_pct": 30.36601380954201,
+          "pooled_MAPE_pct": 43.20857374491951,
+          "mean_within_10_pct": 4.487179487179487,
+          "std_within_10_pct": 11.084369529352937,
+          "pooled_within_10_pct": 4.081632653061225,
+          "mean_within_20_pct": 26.602564102564102,
+          "std_within_20_pct": 34.67518181088938,
+          "pooled_within_20_pct": 22.448979591836736,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         },
         "CatBoost": {
-          "mean_MAE": 3817.253498846147,
-          "std_MAE": 2112.936943232931,
-          "pooled_MAE": 4216.283578006898,
-          "mean_RMSE": 4012.6579515954545,
-          "std_RMSE": 2171.709871857542,
-          "pooled_RMSE": 5026.06598841491,
-          "mean_R2": -12.088431084216383,
-          "std_R2": 18.436017941330704,
-          "pooled_R2": -0.8196863079336945,
-          "mean_MAPE_pct": 42.43191044933508,
-          "std_MAPE_pct": 41.419822385099806,
-          "pooled_MAPE_pct": 53.2255590266543,
-          "mean_within_10_pct": 11.666666666666666,
-          "std_within_10_pct": 20.861092617242875,
-          "pooled_within_10_pct": 14.285714285714285,
-          "mean_within_20_pct": 20.0,
-          "std_within_20_pct": 33.14763086705844,
-          "pooled_within_20_pct": 19.047619047619047,
-          "pooled_mape_n": 42,
+          "mean_MAE": 3681.542995889603,
+          "std_MAE": 1672.5224811056662,
+          "pooled_MAE": 3675.332323766243,
+          "mean_RMSE": 3820.773294210012,
+          "std_RMSE": 1745.9946011666016,
+          "pooled_RMSE": 4196.763547367652,
+          "mean_R2": -34.97279058926296,
+          "std_R2": 75.24291963083724,
+          "pooled_R2": -0.40463885391995724,
+          "mean_MAPE_pct": 41.7395914251169,
+          "std_MAPE_pct": 30.173203901309837,
+          "pooled_MAPE_pct": 43.867346794956354,
+          "mean_within_10_pct": 7.05128205128205,
+          "std_within_10_pct": 20.929266304249364,
+          "pooled_within_10_pct": 8.16326530612245,
+          "mean_within_20_pct": 23.717948717948715,
+          "std_within_20_pct": 38.766596482655046,
+          "pooled_within_20_pct": 24.489795918367346,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         },
         "LightGBM": {
-          "mean_MAE": 3609.9745185259744,
-          "std_MAE": 2448.8298020202396,
-          "pooled_MAE": 4005.1288659377856,
-          "mean_RMSE": 3838.492575086317,
-          "std_RMSE": 2441.6979043815163,
-          "pooled_RMSE": 4996.766624903949,
-          "mean_R2": -8.123637371661811,
-          "std_R2": 9.32222827361171,
-          "pooled_R2": -0.7985324872677431,
-          "mean_MAPE_pct": 45.47788028964568,
-          "std_MAPE_pct": 51.85436925803468,
-          "pooled_MAPE_pct": 53.70139989112126,
-          "mean_within_10_pct": 12.5,
-          "std_within_10_pct": 18.10889557000736,
-          "pooled_within_10_pct": 11.904761904761903,
-          "mean_within_20_pct": 40.0,
-          "std_within_20_pct": 41.72218523448575,
-          "pooled_within_20_pct": 33.33333333333333,
-          "pooled_mape_n": 42,
+          "mean_MAE": 3056.5151254667053,
+          "std_MAE": 1704.2580773308935,
+          "pooled_MAE": 3295.1006332370866,
+          "mean_RMSE": 3346.306114577085,
+          "std_RMSE": 1697.046226268167,
+          "pooled_RMSE": 3826.6906384782715,
+          "mean_R2": -16.387722018626935,
+          "std_R2": 23.539969052462506,
+          "pooled_R2": -0.16783740999652497,
+          "mean_MAPE_pct": 35.944470653386816,
+          "std_MAPE_pct": 34.24730054291558,
+          "pooled_MAPE_pct": 39.75583612413267,
+          "mean_within_10_pct": 19.87179487179487,
+          "std_within_10_pct": 30.34112795503894,
+          "pooled_within_10_pct": 12.244897959183673,
+          "mean_within_20_pct": 31.730769230769226,
+          "std_within_20_pct": 31.893307267090506,
+          "pooled_within_20_pct": 28.57142857142857,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         },
         "Voting ensemble": {
-          "mean_MAE": 3583.495298738434,
-          "std_MAE": 2214.4670558156386,
-          "pooled_MAE": 4052.1768231132805,
-          "mean_RMSE": 3798.6667575124957,
-          "std_RMSE": 2227.221722689279,
-          "pooled_RMSE": 4924.026018375117,
-          "mean_R2": -8.86069597086785,
-          "std_R2": 12.507041402256604,
-          "pooled_R2": -0.7465492352271184,
-          "mean_MAPE_pct": 43.928077855878676,
-          "std_MAPE_pct": 48.46783506982857,
-          "pooled_MAPE_pct": 53.9807576640979,
-          "mean_within_10_pct": 18.75,
-          "std_within_10_pct": 32.11007783804692,
-          "pooled_within_10_pct": 16.666666666666664,
-          "mean_within_20_pct": 33.33333333333333,
-          "std_within_20_pct": 42.309850588132825,
-          "pooled_within_20_pct": 23.809523809523807,
-          "pooled_mape_n": 42,
+          "mean_MAE": 3117.630861999248,
+          "std_MAE": 1718.3106261098133,
+          "pooled_MAE": 3323.799099480128,
+          "mean_RMSE": 3322.4551655091896,
+          "std_RMSE": 1787.2052144710917,
+          "pooled_RMSE": 3890.4511967074263,
+          "mean_R2": -23.25314133214312,
+          "std_R2": 51.797259665651836,
+          "pooled_R2": -0.20707878967989513,
+          "mean_MAPE_pct": 36.53397158685651,
+          "std_MAPE_pct": 33.44018629819386,
+          "pooled_MAPE_pct": 40.578336873430274,
+          "mean_within_10_pct": 19.87179487179487,
+          "std_within_10_pct": 33.59936575171292,
+          "pooled_within_10_pct": 14.285714285714285,
+          "mean_within_20_pct": 32.692307692307686,
+          "std_within_20_pct": 40.32012215646489,
+          "pooled_within_20_pct": 28.57142857142857,
+          "pooled_mape_n": 49,
           "pooled_zero_target_count": 0
         }
       },
       "folds": [
+        [
+          "DoubleTree by Hilton Weerawila Rajawarna Resort"
+        ],
         [
           "Earl's Regency Kandy"
         ],
@@ -1498,6 +1623,12 @@
         ],
         [
           "Hibiscus Beach Hotel and Villas"
+        ],
+        [
+          "Hilton Colombo"
+        ],
+        [
+          "Hilton Colombo Residences"
         ],
         [
           "Mount Lavinia Hotel"
@@ -1519,47 +1650,78 @@
         ]
       ],
       "nested_selection": {
-        "mean_MAE": 3983.5354232007667,
-        "std_MAE": 1994.6064439092645,
-        "pooled_MAE": 4125.258351586725,
-        "mean_RMSE": 4167.383801537672,
-        "std_RMSE": 2018.339127621455,
-        "pooled_RMSE": 4896.254035047114,
-        "mean_R2": -11.778606098736647,
-        "std_R2": 18.596552414349116,
-        "pooled_R2": -0.7269033807047347,
-        "mean_MAPE_pct": 46.63716883879807,
-        "std_MAPE_pct": 43.77057728527027,
-        "pooled_MAPE_pct": 53.41765804450305,
-        "mean_within_10_pct": 11.666666666666666,
-        "std_within_10_pct": 20.861092617242875,
-        "pooled_within_10_pct": 14.285714285714285,
-        "mean_within_20_pct": 20.0,
-        "std_within_20_pct": 33.14763086705844,
-        "pooled_within_20_pct": 19.047619047619047,
-        "pooled_mape_n": 42,
+        "mean_MAE": 3409.4333051500926,
+        "std_MAE": 1848.1265567849728,
+        "pooled_MAE": 3508.3313962246434,
+        "mean_RMSE": 3588.902273474784,
+        "std_RMSE": 1900.0991311499631,
+        "pooled_RMSE": 4107.378559388273,
+        "mean_R2": -32.957180741445306,
+        "std_R2": 75.54322546916906,
+        "pooled_R2": -0.3454424896628092,
+        "mean_MAPE_pct": 40.12624698099712,
+        "std_MAPE_pct": 35.087865794543035,
+        "pooled_MAPE_pct": 42.413028723917876,
+        "mean_within_10_pct": 10.897435897435896,
+        "std_within_10_pct": 23.907764357655793,
+        "pooled_within_10_pct": 10.204081632653061,
+        "mean_within_20_pct": 28.846153846153847,
+        "std_within_20_pct": 37.9777262656375,
+        "pooled_within_20_pct": 28.57142857142857,
+        "pooled_mape_n": 49,
         "pooled_zero_target_count": 0,
         "selected_by_outer_fold": [
           {
-            "model": "Voting ensemble",
+            "model": "CatBoost",
+            "hotels": [
+              "DoubleTree by Hilton Weerawila Rajawarna Resort"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 3276.6666666666665,
+                "Linear Regression": 4149.223171217008,
+                "Random Forest": 3171.6363112706363,
+                "Gradient Boosting": 3123.846935670024,
+                "CatBoost": 2705.253960681554,
+                "LightGBM": 3271.968116369813,
+                "Voting ensemble": 2992.6881319323297
+              },
+              "eligible": [
+                "CatBoost",
+                "Voting ensemble",
+                "LightGBM"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "CatBoost",
             "hotels": [
               "Earl's Regency Kandy"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3268.8425925925926,
-                "Linear Regression": 3583.688327267003,
-                "Random Forest": 3669.881852464469,
-                "Gradient Boosting": 3593.8677165047693,
-                "CatBoost": 3626.422151080921,
-                "LightGBM": 3609.0181123839225,
-                "Voting ensemble": 3553.9712335855243
+                "Median": 3041.1111111111113,
+                "Linear Regression": 3568.7673254350716,
+                "Random Forest": 3141.762990902221,
+                "Gradient Boosting": 3049.1769862294973,
+                "CatBoost": 2660.150766286917,
+                "LightGBM": 2879.290934549719,
+                "Voting ensemble": 2791.1162898079856
               },
               "eligible": [
+                "CatBoost",
                 "Voting ensemble",
-                "LightGBM",
-                "CatBoost"
+                "LightGBM"
               ],
               "taught_in_lectures": [
                 "Median",
@@ -1572,51 +1734,20 @@
             }
           },
           {
-            "model": "Voting ensemble",
+            "model": "CatBoost",
             "hotels": [
               "Galle Face Hotel"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 2822.824074074074,
-                "Linear Regression": 2376.2909395278675,
-                "Random Forest": 2762.1124362228993,
-                "Gradient Boosting": 2301.1531935283556,
-                "CatBoost": 3006.0467539500646,
-                "LightGBM": 2920.5513738885525,
-                "Voting ensemble": 2801.838663277546
-              },
-              "eligible": [
-                "Voting ensemble",
-                "LightGBM",
-                "CatBoost"
-              ],
-              "taught_in_lectures": [
-                "Median",
-                "Hotel median",
-                "Linear Regression",
-                "Decision Tree",
-                "Random Forest",
-                "Gradient Boosting"
-              ]
-            }
-          },
-          {
-            "model": "CatBoost",
-            "hotels": [
-              "Grandeeza"
-            ],
-            "selection": {
-              "rule": "lowest mean MAE among models not taught in the lectures",
-              "scores": {
-                "Median": 3356.851851851852,
-                "Linear Regression": 3344.3044186006214,
-                "Random Forest": 3315.367947149801,
-                "Gradient Boosting": 2635.3711710251773,
-                "CatBoost": 2973.9115110928356,
-                "LightGBM": 3298.1415487113354,
-                "Voting ensemble": 3135.0575562213066
+                "Median": 2722.256944444445,
+                "Linear Regression": 2692.3871004235457,
+                "Random Forest": 2772.862921543477,
+                "Gradient Boosting": 2566.7235125455095,
+                "CatBoost": 2376.163441625679,
+                "LightGBM": 2965.947803317278,
+                "Voting ensemble": 2598.480157074162
               },
               "eligible": [
                 "CatBoost",
@@ -1636,18 +1767,18 @@
           {
             "model": "Voting ensemble",
             "hotels": [
-              "Hibiscus Beach Hotel and Villas"
+              "Grandeeza"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3208.5185185185182,
-                "Linear Regression": 2131.8192932919937,
-                "Random Forest": 3284.196207101364,
-                "Gradient Boosting": 3142.691943639018,
-                "CatBoost": 3627.93919389431,
-                "LightGBM": 3217.144808475732,
-                "Voting ensemble": 3125.459062132032
+                "Median": 3214.7222222222226,
+                "Linear Regression": 2817.3333696489467,
+                "Random Forest": 2510.1477144732803,
+                "Gradient Boosting": 2671.219342349272,
+                "CatBoost": 2784.7152744219325,
+                "LightGBM": 2699.4180676693445,
+                "Voting ensemble": 2576.133170778139
               },
               "eligible": [
                 "Voting ensemble",
@@ -1665,20 +1796,51 @@
             }
           },
           {
-            "model": "CatBoost",
+            "model": "LightGBM",
             "hotels": [
-              "Mount Lavinia Hotel"
+              "Hibiscus Beach Hotel and Villas"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3560.5555555555557,
-                "Linear Regression": 3609.7136552343923,
-                "Random Forest": 3795.1759214927724,
-                "Gradient Boosting": 3680.35238884386,
-                "CatBoost": 2648.290641390632,
-                "LightGBM": 3982.337660016225,
-                "Voting ensemble": 3297.775902778852
+                "Median": 2989.305555555556,
+                "Linear Regression": 1919.0922582412352,
+                "Random Forest": 2529.004820030224,
+                "Gradient Boosting": 2308.2939492016776,
+                "CatBoost": 2509.9275754925056,
+                "LightGBM": 2329.4949909725324,
+                "Voting ensemble": 2376.921223818403
+              },
+              "eligible": [
+                "LightGBM",
+                "Voting ensemble",
+                "CatBoost"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "CatBoost",
+            "hotels": [
+              "Hilton Colombo"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 3022.2222222222226,
+                "Linear Regression": 2733.291308408105,
+                "Random Forest": 3319.0326260539773,
+                "Gradient Boosting": 2894.745854164786,
+                "CatBoost": 2908.372539422225,
+                "LightGBM": 3028.913015593697,
+                "Voting ensemble": 2991.848739737247
               },
               "eligible": [
                 "CatBoost",
@@ -1698,22 +1860,84 @@
           {
             "model": "CatBoost",
             "hotels": [
+              "Hilton Colombo Residences"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 3330.555555555555,
+                "Linear Regression": 2653.1175919033217,
+                "Random Forest": 3778.257243697735,
+                "Gradient Boosting": 3281.658469978214,
+                "CatBoost": 2862.1047652422767,
+                "LightGBM": 3451.797870616599,
+                "Voting ensemble": 3191.071895166339
+              },
+              "eligible": [
+                "CatBoost",
+                "Voting ensemble",
+                "LightGBM"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "Voting ensemble",
+            "hotels": [
+              "Mount Lavinia Hotel"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 3710.0,
+                "Linear Regression": 2880.465602263219,
+                "Random Forest": 3061.8609056114133,
+                "Gradient Boosting": 3084.546618022269,
+                "CatBoost": 3035.971608190556,
+                "LightGBM": 2961.251536613399,
+                "Voting ensemble": 2882.638220947591
+              },
+              "eligible": [
+                "Voting ensemble",
+                "LightGBM",
+                "CatBoost"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "Voting ensemble",
+            "hotels": [
               "Queen's Hotel"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3481.2962962962965,
-                "Linear Regression": 3413.2194684196966,
-                "Random Forest": 4666.243561782837,
-                "Gradient Boosting": 4232.672337848233,
-                "CatBoost": 3851.319874782904,
-                "LightGBM": 4495.942030313967,
-                "Voting ensemble": 4304.768054404325
+                "Median": 3438.8888888888887,
+                "Linear Regression": 2930.123409776638,
+                "Random Forest": 3680.582490323392,
+                "Gradient Boosting": 3478.728096225202,
+                "CatBoost": 3482.352156522302,
+                "LightGBM": 3540.6387161399703,
+                "Voting ensemble": 3468.753568903525
               },
               "eligible": [
-                "CatBoost",
                 "Voting ensemble",
+                "CatBoost",
                 "LightGBM"
               ],
               "taught_in_lectures": [
@@ -1734,17 +1958,79 @@
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3751.527777777778,
-                "Linear Regression": 3909.2883074375786,
-                "Random Forest": 4921.307693794545,
-                "Gradient Boosting": 4299.509882661894,
-                "CatBoost": 3582.9078794577676,
-                "LightGBM": 4001.902373855819,
-                "Voting ensemble": 4110.798583435198
+                "Median": 3605.0,
+                "Linear Regression": 3043.2377701594764,
+                "Random Forest": 3484.355088435373,
+                "Gradient Boosting": 3323.3377467468467,
+                "CatBoost": 3384.1210680523113,
+                "LightGBM": 3498.609674538171,
+                "Voting ensemble": 3446.591914463534
               },
               "eligible": [
                 "CatBoost",
+                "Voting ensemble",
+                "LightGBM"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "Voting ensemble",
+            "hotels": [
+              "Sentido Heritance Negombo"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 3834.8611111111113,
+                "Linear Regression": 2610.2590193068845,
+                "Random Forest": 3423.21870223178,
+                "Gradient Boosting": 3267.2396119548644,
+                "CatBoost": 3331.356903254269,
+                "LightGBM": 3387.312238362612,
+                "Voting ensemble": 3268.3523843506914
+              },
+              "eligible": [
+                "Voting ensemble",
+                "CatBoost",
+                "LightGBM"
+              ],
+              "taught_in_lectures": [
+                "Median",
+                "Hotel median",
+                "Linear Regression",
+                "Decision Tree",
+                "Random Forest",
+                "Gradient Boosting"
+              ]
+            }
+          },
+          {
+            "model": "LightGBM",
+            "hotels": [
+              "The Barnhouse"
+            ],
+            "selection": {
+              "rule": "lowest mean MAE among models not taught in the lectures",
+              "scores": {
+                "Median": 3599.444444444445,
+                "Linear Regression": 2670.784110402701,
+                "Random Forest": 3372.852131049703,
+                "Gradient Boosting": 3153.197523676448,
+                "CatBoost": 3201.522994314084,
+                "LightGBM": 3191.955021510897,
+                "Voting ensemble": 3222.521718908103
+              },
+              "eligible": [
                 "LightGBM",
+                "CatBoost",
                 "Voting ensemble"
               ],
               "taught_in_lectures": [
@@ -1758,87 +2044,25 @@
             }
           },
           {
-            "model": "CatBoost",
-            "hotels": [
-              "Sentido Heritance Negombo"
-            ],
-            "selection": {
-              "rule": "lowest mean MAE among models not taught in the lectures",
-              "scores": {
-                "Median": 4058.518518518519,
-                "Linear Regression": 3832.7651021760976,
-                "Random Forest": 4231.685415176745,
-                "Gradient Boosting": 4024.7944255497796,
-                "CatBoost": 3529.7537714511036,
-                "LightGBM": 4221.3021486033595,
-                "Voting ensemble": 3860.85768666564
-              },
-              "eligible": [
-                "CatBoost",
-                "Voting ensemble",
-                "LightGBM"
-              ],
-              "taught_in_lectures": [
-                "Median",
-                "Hotel median",
-                "Linear Regression",
-                "Decision Tree",
-                "Random Forest",
-                "Gradient Boosting"
-              ]
-            }
-          },
-          {
-            "model": "CatBoost",
-            "hotels": [
-              "The Barnhouse"
-            ],
-            "selection": {
-              "rule": "lowest mean MAE among models not taught in the lectures",
-              "scores": {
-                "Median": 3861.851851851852,
-                "Linear Regression": 4381.374164227747,
-                "Random Forest": 4399.396102503418,
-                "Gradient Boosting": 4075.7871953199033,
-                "CatBoost": 3329.6118117787096,
-                "LightGBM": 4004.1880780829943,
-                "Voting ensemble": 3901.31733172814
-              },
-              "eligible": [
-                "CatBoost",
-                "Voting ensemble",
-                "LightGBM"
-              ],
-              "taught_in_lectures": [
-                "Median",
-                "Hotel median",
-                "Linear Regression",
-                "Decision Tree",
-                "Random Forest",
-                "Gradient Boosting"
-              ]
-            }
-          },
-          {
-            "model": "CatBoost",
+            "model": "LightGBM",
             "hotels": [
               "The Grand Hotel Nuwara Eliya"
             ],
             "selection": {
               "rule": "lowest mean MAE among models not taught in the lectures",
               "scores": {
-                "Median": 3583.7962962962965,
-                "Linear Regression": 2892.3179799443824,
-                "Random Forest": 3517.1054800087463,
-                "Gradient Boosting": 3260.443389537749,
-                "CatBoost": 3228.4582188192235,
-                "LightGBM": 3393.668601920472,
-                "Voting ensemble": 3275.902192106586
+                "Median": 3412.118055555555,
+                "Linear Regression": 2694.1184747500456,
+                "Random Forest": 3263.7708993710653,
+                "Gradient Boosting": 3002.2239049374216,
+                "CatBoost": 3156.3043105313604,
+                "LightGBM": 3011.809371959754,
+                "Voting ensemble": 3093.711431450369
               },
               "eligible": [
-                "CatBoost",
+                "LightGBM",
                 "Voting ensemble",
-                "LightGBM"
+                "CatBoost"
               ],
               "taught_in_lectures": [
                 "Median",
@@ -1851,7 +2075,7 @@
             }
           }
         ],
-        "mean_held_out_hotel_MAE": 3983.5354232007667
+        "mean_held_out_hotel_MAE": 3409.4333051500926
       }
     }
   }
