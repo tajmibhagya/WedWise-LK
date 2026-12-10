@@ -13,8 +13,8 @@ The arrangement (home or hotel) and the package level (Budget, Normal, Premium, 
 | Item                 | Link                                                                      |
 | -------------------- | ------------------------------------------------------------------------- |
 | Deployed application | _add after deployment_                                                    |
-| Dataset              | [`data/`](data/) in this repository, with its [data card](data/README.md) |
-| GitHub repository    | _add after creating the repository_                                       |
+| Dataset              | [`data/published/`](https://github.com/tajmibhagya/WedWise-LK/tree/main/data/published), with its [data card](data/published/DATA_CARD.md) |
+| GitHub repository    | https://github.com/tajmibhagya/WedWise-LK                                 |
 
 ## Run it
 
