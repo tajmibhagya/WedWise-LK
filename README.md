@@ -13,7 +13,7 @@ The arrangement (home or hotel) and the package level (Budget, Normal, Premium, 
 | Item                 | Link                                                                      |
 | -------------------- | ------------------------------------------------------------------------- |
 | Deployed application | https://wedwise-lk-clqhaegwzfhkwlamx5jdm5.streamlit.app/                  |
-| Dataset              | [`data/published/`](https://github.com/tajmibhagya/WedWise-LK/tree/main/data/published), with its [data card](data/published/DATA_CARD.md) |
+| Datasets             | [`data/published/`](https://github.com/tajmibhagya/WedWise-LK/tree/main/data/published): price per guest and gold price, with one [data card](data/published/DATA_CARD.md) |
 | GitHub repository    | https://github.com/tajmibhagya/WedWise-LK                                 |
 
 ## Run it

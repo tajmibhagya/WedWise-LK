@@ -1,4 +1,13 @@
-# WedWise LK venue and food price table (v1.0)
+# WedWise LK published datasets (v1.0)
+
+Two datasets, one for each model in the app:
+
+1. **Price per guest** (hotel and venue wedding menus): `wedwise_venue_food_prices.csv`
+2. **Gold (jewellery) price**: `wedwise_gold_price_lkr.csv`
+
+---
+
+# Dataset 1: venue and food price table
 
 `wedwise_venue_food_prices.csv` · 13,523 rows · LKR per person · built on 10 December 2026
 
@@ -70,3 +79,41 @@ Fixed seed 3720. The rule is in `src/venue_food_data.py`.
 
 Eleven hotels in six districts; four of them print full menus. The three newest (Hilton Colombo, Hilton Colombo Residences, DoubleTree Weerawila) come from dated 2024 and 2025 campaign articles, so those prices are expired and carry no menu detail. Tax bases differ and several prices
 have expired. A quotation from the hotel is always better than any figure in this table.
+
+
+---
+
+# Dataset 2: gold price in rupees (jewellery budget)
+
+`wedwise_gold_price_lkr.csv` · 1,673 rows · built from `data/raw/gold_xau_lkr_raw.csv`, unchanged
+
+## What it is
+
+The price of one troy ounce of pure gold (XAU) in Sri Lankan rupees, one value per published date
+from **1 January 2020 to 4 December 2026**. The app converts it to the price of one pawn (8 g) of 24K
+gold, the unit jewellers use, and forecasts it to the wedding date.
+
+| Column | Meaning |
+|---|---|
+| `Currency` | Always `XAU` (one troy ounce of pure gold) |
+| `Date` | Publication date, `YYYY-MM-DD`. No duplicates. |
+| `Exchange Rate` | LKR per troy ounce. Range 273,661 to 1,711,694. No missing values. |
+
+Pawn price = `Exchange Rate` x 8 / 31.1035 (grams in a troy ounce). On 4 December 2026 that is about
+LKR 318,651 for 24K gold.
+
+## Limits
+
+* **The original publisher of the series is not recorded.** Check it against a published source
+  (for example the Central Bank or a bullion dealer) before relying on it.
+* It is the pure-gold reference rate. Jewellers' retail prices differ (making charges, 22K and 18K
+  purities, margins).
+* Days without a published rate are missing; the app fills gaps with the last known price.
+* Most of the history is a rising market, so forecasts that carry on the average growth over-forecast if
+  gold falls.
+
+## How the model uses it
+
+`src/gold.py` carries today's price forward at the average daily growth of the whole history. Fifteen
+methods, including Ridge, Extra Trees, CatBoost, LightGBM and a voting ensemble, were compared in
+`notebooks/gold_model_selection.ipynb`. None of the learned models beat this rule.
