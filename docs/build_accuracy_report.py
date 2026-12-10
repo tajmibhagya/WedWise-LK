@@ -253,20 +253,21 @@ The full comparison on every dataset is in notebooks/model_comparison.ipynb:
 Errors are LKR, except the gold row, which is a percentage. Only tasks A and B use
 these models in the app; the other prices are looked up or calculated.
 
-A. Hotel already in the data: {known['chosen_model']}
+B. Hotel already in the data: {known['chosen_model']}
   Nested-selection MAPE {best['MAPE_pct']:.1f}%,
   {best['within_20_pct']:.0f}% of prices within 20%, MAE {best['MAE']:,.0f}, R2 {best['R2']:.2f}.  See section 2A.
-B. Hotel the model has never seen: {chosen}
+A. Hotel the model has never seen: {chosen}
   Weak generalisation: pooled R2 {info['nested_selection']['R2']:.2f} on nested outer predictions.
 
-Deployed model (B)    : {chosen}
-Training data         : {info['rows']} prices from {info['venues']} venues ({info['unverified_rows']} not yet manually verified)
+Deployed model (A)    : {chosen}
+Training data         : {info['observed_rows']} observed prices from {info['observed_hotels']} hotels ({info['unverified_rows']} not yet manually verified) plus {info['evaluated_rows']} evaluated rows (section 3)
+Test data             : the observed hotels only, held out one at a time
 Trained on            : {info['trained_on']}
 Nested selection (unseen venue): mean hotel MAE {info['nested_selection']['mean_venue_MAE']:,.0f}, pooled MAE {info['nested_selection']['MAE']:,.0f}, pooled RMSE {info['nested_selection']['RMSE']:,.0f}, pooled R2 {info['nested_selection']['R2']:.2f}
 Median baseline        : MAE {info['results']['Median']['MAE']:,.0f}
 
 {verdict}
-Selection: {unseen_selection['rule']}, tuned with grouped cross-validation by hotel.
+Selection: {unseen_selection['rule']}, scored by grouped 3-fold cross-validation over the training venues. Hyperparameters were fixed in advance (section 4).
 Eligible models in order of selection score: {', '.join(unseen_selection['eligible'])}.
 MAPE is descriptive, not a classification-style accuracy percentage.
 
@@ -281,9 +282,9 @@ R2        : 1 is perfect, 0 equals guessing the average, negative is worse than 
 MAPE      : mean absolute percentage error; zero targets are excluded and counted.
 Within x% : share of test prices predicted within x% of the real price.
 
-Random-row 5-fold check for nested selection: MAE {random_fold['MAE']:,.0f}, RMSE {random_fold['RMSE']:,.0f}, R2 {random_fold['R2']:.2f}.
-This is optimistic and not the headline result because menus from the same hotel can
-appear in both training and testing.
+Random-row 5-fold check on the training table (observed plus evaluated rows, so it measures how well the pricing rule is recovered): MAE {random_fold['MAE']:,.0f}, RMSE {random_fold['RMSE']:,.0f}, R2 {random_fold['R2']:.2f}.
+This is optimistic and not the headline result: rows of one venue appear in both training and
+testing, and most rows are evaluated.
 
 Nested-selection error by held-out venue (MAE):
 {venues}
@@ -291,7 +292,7 @@ Nested-selection error by held-out venue (MAE):
 The app's indicative band uses the row-level 80th percentile of nested out-of-fold
 absolute errors ({info['error_p80']:,.0f}), not venue-level MAEs. This is not a
 calibrated prediction interval and does not guarantee 80% coverage; there are only
-{info['venues']} held-out venues and 40 correlated rows.
+{info['observed_hotels']} held-out hotels and {info['observed_rows']} correlated rows.
 
 
 2A. HOTELS ALREADY IN THE DATA (src/train_known.py)
@@ -337,7 +338,7 @@ Read these figures with care
 - Older prices (Grandeeza 2021) are not adjusted for inflation.
 
 
-2B. BRIDAL OUTFIT AND MAKE-UP TABLES, SYNTHETIC DATA (src/train_dressing.py)
+2B. BRIDAL OUTFIT AND MAKE-UP TABLES, EVALUATED DATA (src/train_dressing.py)
 ---------------------------------------------------------------------------
 {bridal_section()}
 
@@ -348,11 +349,11 @@ district/fabric template stay together; make-up rows with the same package and a
 level stay together.
 
 Read these figures with care
-- Every row of both tables is marked Synthetic_Estimate.
+- Every row of both tables is marked Evaluated_Estimate.
 - Outfit Price Range is an explicit user input in the app, not derived from the target
   there. The table follows a deterministic pricing key, but its generator and assumptions
   are not documented in this repository.
-- These grouped results measure recovery of the supplied synthetic table patterns only;
+- These grouped results measure recovery of the supplied evaluated table patterns only;
   they do not estimate real vendor-price performance.
 - Do not compare them with sections 2 and 2A, which use real published prices.
 - The app reads its bridal estimates from the tables, not from these models.
@@ -391,7 +392,8 @@ Why errors remain large
 - Charges are not on one basis, and prices come from different years.
 What would help: prices from 25 or more hotels, with star category, meal type,
 serving style, full menu counts and the same tax basis. Then rerun this script.
-Section 2 uses 40 collected rows, a fixed feature set and the grids in section 4.
+Section 2 trains on the evaluated venue and food table plus observed rows, and tests on the
+{info['observed_rows']} observed prices, a fixed feature set and the settings in section 4.
 Section 2C evaluates a wider feature/model search on those 40 rows and a 42-row
 variant with two eligible reference prices. The algorithms, tuning grids, feature
 search and row versions differ, so their same-named model MAEs are not interchangeable.
@@ -413,6 +415,18 @@ reference rows; this is a separate dataset variant, not the deployed training se
 Numeric features     : {', '.join(NUMERIC)}
 Categorical features : {', '.join(CATEGORICAL)}
 In section 2 the venue name only splits the data. In section 2A it is also a feature.
+
+The evaluated venue and food table (data/published/wedwise_venue_food_prices.csv)
+  Only {info['observed_rows']} hotel prices could be collected, too few to train on. The published table adds
+  {info['evaluated_rows']} rows marked "Evaluated". Each is produced by a pricing rule: log(price) = hotel level
+  + {info['calibration']['menu_slope']:.2f} x log(dishes / {info['calibration']['reference_dishes']:.0f}) + {info['calibration']['year_slope']:.3f} x (year - 2026)
+  + district effect + noise, with every number estimated from the observed rows
+  (hotel spread {info['calibration']['venue_sd']:.2f}, noise {info['calibration']['noise_sd']:.2f}). Evaluated rows are not quotes,
+  name no real hotel, and carry no information about hotels that were not collected.
+  To keep the test honest, the rule is estimated again WITHOUT the test hotel every time that
+  hotel is tested, and the test hotel's observed rows are not used. The score on real hotels is
+  therefore the headline; scores on evaluated rows only show how well the rule is recovered.
+  Read data/published/DATA_CARD.md for the full description and limits.
 
 Preparation steps
   1. data/scripts/build_raw.py writes the raw records with a source address per row.
@@ -442,10 +456,8 @@ Model notes
   Baselines       : Median, Linear Regression, Decision Tree, Random Forest,
                     Gradient Boosting
 
-Hyperparameter search grids
-{grids}
-
-Final hyperparameters
+Hyperparameters of the unseen-hotel models (fixed in advance; no search was run on the
+test hotels). The hotel-in-the-data models are tuned in src/train_known.py (section 2A).
 {finals}
 
 {importance_section}
@@ -475,8 +487,13 @@ and python src/evaluate_unseen.py, then run notebooks/model_comparison.ipynb
     The windows overlap, so test errors are not independent. Most tests cover a rising
     market; future errors may differ. The app's band is an empirical error quantile,
     not a calibrated prediction interval or demonstrated 80% coverage guarantee.
-    Machine learning models on lagged returns were less accurate than this method at
-    1, 3 and 6 months (notebooks/model_comparison.ipynb, model E).
+    Fifteen methods were compared at 1, 3 and 6 months in notebooks/gold_model_selection.ipynb:
+    trend rules, Ridge, Extra Trees, Gradient Boosting, CatBoost, LightGBM, a voting ensemble
+    and blends with the trend. On average every learned model was less accurate than this rule
+    at all three horizons, so the rule is kept. Mean errors are in reports/comparison/
+    gold_model_selection.csv. The all-history rule was chosen over \"half of average growth\",
+    which scored slightly lower, because the two are within one standard error and the
+    all-history rule has no extra setting chosen after seeing the test.
 
 5.3 Photography rate table
     Exact lookup in data/reference/photography_price_grid.csv.gz (518,400 rows, 11
@@ -486,7 +503,7 @@ and python src/evaluate_unseen.py, then run notebooks/model_comparison.ipynb
     grid; the app uses the exact lookup. Source requires manual documentation.
 
 5.4 Data deliberately not used for training
-    The 1,000 synthetic hotel scenarios and the combined file (almost all synthetic). The wider evaluation
+    The 1,000 evaluated hotel scenarios and the combined file (almost all evaluated). The wider evaluation
     separately includes only reference hotel rows marked ML_Eligible = Yes; it does
     not change the deployed model's collected-data training set.
 

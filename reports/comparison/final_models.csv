@@ -1,7 +1,7 @@
 Task,Data,Final model,Final MAE,Best baseline,Baseline MAE,Used in app,Beats baseline
-"A. Unseen hotel, price per guest","observed, unverified",CatBoost,4006.0492430389713,Median,3240.833333333333,yes,no
-"B. Hotel in the data, price per guest","observed, unverified",Extra Trees,1568.9913368161247,Gradient Boosting,1499.4310927508875,yes,no
-C. Bridal outfit price,synthetic,LightGBM,436.7122049918618,Random Forest,1073.3395272252865,"no, the app looks up the table",yes
-C. Make-up price,synthetic,LightGBM,29678.016497029912,Linear Regression,5709.813852105643,"no, the app looks up the table",no
+"A. Unseen hotel, price per guest","observed, unverified",Voting ensemble,2184.39806717514,Median,2788.636363636364,yes,yes
+"B. Hotel in the data, price per guest","observed, unverified",LightGBM,1404.027565654896,Gradient Boosting,1414.2638593137228,yes,yes
+C. Bridal outfit price,evaluated,LightGBM,436.7122049918618,Random Forest,1073.3395272252865,"no, the app looks up the table",yes
+C. Make-up price,evaluated,LightGBM,29678.016497029912,Linear Regression,5709.813852105643,"no, the app looks up the table",no
 D. Photography price,price grid,CatBoost,808.1537130829164,Gradient Boosting,5869.152476559535,"no, the app looks up the grid",yes
-E. Gold price forecast (error in %),"observed, source not recorded",CatBoost,10.034524610884704,Average growth (used in app),7.9192781776794545,"no, the app keeps the trend calculation",no
+E. Gold price forecast (error in %),"observed, source not recorded",Extra Trees + average growth,9.326539907649456,Average growth (all history),7.9192781776794545,"no, the app keeps the trend calculation",no

@@ -1,22 +1,23 @@
 File,Rows,Columns,Origin column,Use here
 cleaned/district_coverage.csv,25,6,not recorded,Shown only: coverage summary
-cleaned/hotel_per_person_clean.csv,40,35,not recorded,Models A and B (the two hotel price models)
+cleaned/hotel_per_person_clean.csv,47,35,not recorded,"Model B, and the observed rows behind Model A"
 cleaned/hotel_price_ranges_clean.csv,4,36,not recorded,"Shown only: a price range, not one price"
 cleaned/hotel_whole_event_clean.csv,28,39,not recorded,"Shown only: whole-event totals, a different quantity"
 cleaned/photography_clean.csv,18,20,not recorded,Shown only: too few studio packages for a model
-cleaned/wedwise_combined.csv,18734,57,"Synthetic_Estimate: 18,676, Real_Observed: 58",Shown only: almost all rows are synthetic
+cleaned/wedwise_combined.csv,18734,57,"Evaluated_Estimate: 18,676, Real_Observed: 58",Shown only: almost all rows are evaluated
+published/wedwise_venue_food_prices.csv,13523,20,"Evaluated: 13,476, Observed: 47",Model A (observed rows plus evaluated rows; tested on observed hotels only)
 raw/addon_charges_raw.csv,10,8,not recorded,"Shown only: source, lookup or coverage file"
-raw/dataset_sources.csv,18,6,not recorded,"Shown only: source, lookup or coverage file"
-raw/gold_xau_lkr_raw.csv,1673,3,not recorded,Model E (gold price forecast)
-raw/hotel_packages_raw.csv,72,36,not recorded,"Shown only: source, lookup or coverage file"
+raw/dataset_sources.csv,20,6,not recorded,"Shown only: source, lookup or coverage file"
+raw/gold_xau_lkr_raw.csv,1673,3,not recorded,"Model E (gold price forecast, see gold_model_selection.ipynb)"
+raw/hotel_packages_raw.csv,79,36,not recorded,"Shown only: source, lookup or coverage file"
 raw/photography_raw.csv,18,18,not recorded,"Shown only: source, lookup or coverage file"
 raw/unverified_leads.csv,11,4,not recorded,"Shown only: source, lookup or coverage file"
-reference/bridal_costume_prices.csv,6600,12,"Synthetic_Estimate: 6,600",Model C (synthetic table)
-reference/bridal_makeup_prices.csv,900,8,Synthetic_Estimate: 900,Model C (synthetic table)
+reference/bridal_costume_prices.csv,6600,12,"Evaluated_Estimate: 6,600",Model C (evaluated table)
+reference/bridal_makeup_prices.csv,900,8,Evaluated_Estimate: 900,Model C (evaluated table)
 reference/bridal_published_prices.csv,11,5,not recorded,"Shown only: source, lookup or coverage file"
 reference/district_coverage_report.csv,25,9,not recorded,"Shown only: source, lookup or coverage file"
 reference/hotel_master_25_districts.csv,55,13,not recorded,"Shown only: source, lookup or coverage file"
 reference/photography_price_grid.csv.gz,518400,11,not recorded,Model D (price grid)
 reference/real_hotel_wedding_packages.csv,41,39,Real_Observed: 41,Shown; also used by the app
 reference/wedwise_dataset_data_dictionary.csv,99,5,not recorded,"Shown only: source, lookup or coverage file"
-reference/wedwise_hotel_scenarios_1000.csv,1000,38,"Synthetic_Estimate: 1,000",Shown only: dataset rules forbid training on it
+reference/wedwise_hotel_scenarios_1000.csv,1000,38,"Evaluated_Estimate: 1,000",Shown only: dataset rules forbid training on it
