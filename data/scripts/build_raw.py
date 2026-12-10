@@ -24,6 +24,8 @@ SOURCES = [
  ("S16","Studio N&K","","official web page (video)","https://studio-nk.lk/videography/wedding-video/"),
  ("S17","Y Creations Photography","Kandy","official web page","https://www.ycreationsphotography.com/weddings"),
  ("S18","Udarata.LK","Kandy","official web page (older page)","https://udarata.lk/wedding-photography/"),
+ ("S19","Hilton Colombo","Colombo","press article, Yamu, 9 May 2024 (campaign prices)","https://www.yamu.lk/trending/introducing-forever-starts-here-the-wedding-campaign-brought-to-you-by-hilton-hotels-in-sri-lanka/"),
+ ("S20","Hilton Colombo","Colombo","press article, Daily Mirror, 25 Jan 2025 (campaign prices)","https://www.dailymirror.lk/print/business-news/Celebrating-love-with-Hiltons-exclusive-wedding-campaign/273-300894"),
 ]
 SRC = {s[0]: s for s in SOURCES}
 
@@ -113,6 +115,30 @@ def write(name, fields, rows):
     with open(RAW/name, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields); w.writeheader(); w.writerows(rows)
     print(name, len(rows))
+
+# --- v0.3 additions, read on 2026-12-10 from press articles about Hilton campaigns (2024 and 2025).
+# These are campaign prices, so they are expired; the year is the campaign year.
+D3 = "2026-12-10"
+RES = "Hilton Colombo Residences"
+DT = "DoubleTree by Hilton Weerawila Rajawarna Resort"
+add("S19","Grand Marquee, lunch",10000, menu_year=2024, price_basis="net", tax_wording="nett per person",
+    valid_until="2024-05-31", collection_date=D3, notes="Campaign price; booking window May 2024; minimum guests not stated")
+add("S19","Grand Marquee, dinner",12000, menu_year=2024, price_basis="net", tax_wording="nett per person",
+    valid_until="2024-05-31", collection_date=D3, notes="Campaign price; booking window May 2024; minimum guests not stated")
+add("S19","Residences wedding package",7700, provider_name=RES, menu_year=2024, price_basis="plus_charges",
+    tax_wording="excluding taxes and service charge", min_guests=150, valid_until="2024-11-30",
+    collection_date=D3, notes="Campaign price; venue within the Residences not named; events until 30 Nov 2024")
+add("S19","Grand Rajawarna Ballroom",7700, provider_name=DT, district="Hambantota", menu_year=2024,
+    price_basis="plus_charges", tax_wording="excluding taxes and service charge", min_guests=150,
+    valid_from="2024-09-01", valid_until="2024-11-30", collection_date=D3,
+    notes="Campaign price; Weerawila is in Hambantota district")
+add("S20","Grand Marquee, lunch (from)",12000, menu_year=2025, price_basis="net", tax_wording="nett per person",
+    valid_until="2025-01-31", collection_date=D3, notes="'Starting from'; campaign ran January 2025; up to 300 guests")
+add("S20","Grand Marquee, dinner",13000, menu_year=2025, price_basis="net", tax_wording="nett per person",
+    valid_until="2025-01-31", collection_date=D3, notes="Campaign ran January 2025")
+add("S20","Residences wedding package (from)",8200, provider_name=RES, menu_year=2025, price_basis="net",
+    tax_wording="nett per person", min_guests=150, valid_until="2025-01-31", collection_date=D3,
+    notes="'Starting at'; campaign ran January 2025")
 
 write("hotel_packages_raw.csv", HF, hotel)
 

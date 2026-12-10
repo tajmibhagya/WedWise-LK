@@ -1,5 +1,5 @@
 district,province,hotel_rows,hotel_venues,photography_rows,status
-Colombo,Western,15,3,0,has rows
+Colombo,Western,21,5,0,has rows
 Gampaha,Western,8,1,0,has rows
 Kalutara,Western,6,2,0,has rows
 Kandy,Central,6,1,5,has rows
@@ -7,7 +7,7 @@ Matale,Central,0,0,0,no usable price found
 Nuwara Eliya,Central,1,1,0,has rows
 Galle,Southern,0,0,0,no usable price found
 Matara,Southern,0,0,0,no usable price found
-Hambantota,Southern,0,0,0,no usable price found
+Hambantota,Southern,1,1,0,has rows
 Jaffna,Northern,0,0,5,has rows
 Kilinochchi,Northern,0,0,0,no usable price found
 Mannar,Northern,0,0,0,not searched specifically
