@@ -68,11 +68,6 @@ h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif !important; color
 .card p { margin: 0; font-size: .92rem; }
 .card .num { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem;
   border-radius: 50%; background: #f6dfe3; color: #8a1c4a; font-weight: 700; margin-bottom: .5rem; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem;
-  margin: .4rem 0 1rem; text-align: center; }
-.stats div { padding: .9rem; border-radius: 16px; background: #5e1233; color: #fbe9ec; }
-.stats b { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 2.1rem;
-  color: #f0d79a; line-height: 1.1; }
 .meter { background: #fff; border: 1px solid #eddcd3; border-radius: 18px; padding: 1rem 1.2rem; }
 .meter .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem;
   margin-bottom: .55rem; }

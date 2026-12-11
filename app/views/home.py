@@ -22,12 +22,6 @@ if a.button("Start Planning", type="primary", width="stretch"):
     st.switch_page("views/plan.py")
 
 data = ui.load_data()
-st.html(f"""<div class="stats">
-  <div><b>{len(data.venues)}</b>venues listed</div>
-  <div><b>{len(data.coverage)}</b>districts to choose from</div>
-  <div><b>{len(BRANCHES)}</b>cost areas covered</div>
-  <div><b>{len(data.hotels)}</b>observed hotel prices</div>
-</div>""")
 
 st.header("Your planning journey")
 steps = [("1", "Set the basics", "Home or hotel, package level, district, date, guests and budget."),
