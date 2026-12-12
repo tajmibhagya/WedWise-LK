@@ -5,6 +5,7 @@ cleaned/hotel_price_ranges_clean.csv,4,36,not recorded,"Shown only: a price rang
 cleaned/hotel_whole_event_clean.csv,28,39,not recorded,"Shown only: whole-event totals, a different quantity"
 cleaned/photography_clean.csv,18,20,not recorded,Shown only: too few studio packages for a model
 cleaned/wedwise_combined.csv,18734,57,"Evaluated_Estimate: 18,676, Real_Observed: 58",Shown only: almost all rows are evaluated
+published/wedwise_gold_price_lkr.csv,1673,3,not recorded,"Shown only: source, lookup or coverage file"
 published/wedwise_venue_food_prices.csv,13523,20,"Evaluated: 13,476, Observed: 47",Model A (observed rows plus evaluated rows; tested on observed hotels only)
 raw/addon_charges_raw.csv,10,8,not recorded,"Shown only: source, lookup or coverage file"
 raw/dataset_sources.csv,20,6,not recorded,"Shown only: source, lookup or coverage file"

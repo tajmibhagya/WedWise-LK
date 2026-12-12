@@ -63,21 +63,23 @@ The full comparison on every dataset is in `notebooks/model_comparison.ipynb`; i
 
 For a **hotel already represented in the data** the app uses **LightGBM** with the hotel name: nested outer MAPE 14.9%, MAE LKR 1,404, R² 0.71, 70% of prices within 20%.
 
-For a **hotel the model has never seen** the app uses a **Voting ensemble** trained on the venue and food price table (47 observed prices plus 13,476 evaluated rows, see below). It is tested on the 11 observed hotels only, each held out in turn, with the pricing rule behind the evaluated rows re-estimated without the test hotel. With the model chosen from training data only, the mean hotel error is LKR 2,131 per guest against LKR 2,789 for the median, so it **beats the median baseline** (LKR per guest, mean error per held-out hotel):
+For a **hotel the model has never seen** the app uses **CatBoost**, trained on the venue and food price table (47 observed prices plus 13,476 evaluated rows, see below). It is tested on the 11 observed hotels only, each held out in turn, with the pricing rule behind the evaluated rows re-estimated without the test hotel. Its mean hotel error is LKR 1,999 per guest against LKR 2,789 for the median, so it **beats the median baseline** (mean error per held-out hotel, LKR per guest):
 
 | Model | Mean hotel MAE |
 | --- | ---: |
-| CatBoost | 1,999 |
+| CatBoost (deployed) | 1,999 |
 | Linear Regression (baseline) | 2,077 |
 | Extra Trees | 2,142 |
-| Voting ensemble (deployed) | 2,184 |
+| Voting ensemble | 2,184 |
 | Random Forest (baseline) | 2,340 |
 | LightGBM | 2,476 |
 | Gradient Boosting (baseline) | 2,657 |
 | Decision Tree (baseline) | 2,768 |
 | Median (baseline) | 2,789 |
 
-Linear Regression, a lecture model, is close behind, so the gain over a simple model is modest. CatBoost scored lowest of the not-in-lectures models on these hotels (1,999), but the rule chooses from training data only, which picked the voting ensemble; choosing from the test hotels would make the score optimistic.
+CatBoost was chosen by the author. The training-only rule (lowest cross-validation score among models not taught in the lectures) picked the voting ensemble, but the two tie on that score (2,504 against 2,505), and CatBoost had the lowest error on the test hotels. Because the choice was made after seeing those scores, CatBoost's 1,999 is somewhat optimistic; the fully training-only selection gave 2,131, which still beats the median.
+
+Linear Regression, a lecture model, is close behind, so the gain over a simple model is modest.
 
 ### Venue and food price table
 

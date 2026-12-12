@@ -134,6 +134,15 @@ def model_sets():
     return sets, best, unseen
 
 
+def _why_hotel(unseen):
+    rule = unseen["final_selection_rule"]
+    if rule.get("deployed_override"):
+        return (f"A model not taught in the lectures. It tied with {rule['rule_choice']} on the "
+                "training-only cross-validation score and had the lowest error on the test hotels, "
+                "so its test score is slightly optimistic.")
+    return "Chosen as the lowest cross-validation error among models not taught in the lectures."
+
+
 def final_models(unseen):
     """The two models the app relies on, with the reason each was chosen (from saved results)."""
     choice = _read("reports/comparison/gold_choice.json")
@@ -146,7 +155,7 @@ def final_models(unseen):
     hotel_beats = nested["mean_venue_MAE"] < median["mean_venue_MAE"]
     ui.cards([
         f"<h4>Hotel price with food: {unseen['chosen_model']}</h4>"
-        f"<p>Chosen as the lowest cross-validation error among models not taught in the lectures. "
+        f"<p>{_why_hotel(unseen)} "
         f"Tested on {unseen['observed_hotels']} real hotels held out one at a time, its average "
         f"error is LKR {nested['mean_venue_MAE']:,.0f} per guest, against LKR "
         f"{median['mean_venue_MAE']:,.0f} for the median. "

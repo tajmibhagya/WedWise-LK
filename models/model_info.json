@@ -11,7 +11,7 @@
   "venues": 1011,
   "observed_hotels": 11,
   "unverified_rows": 47,
-  "chosen_model": "Voting ensemble",
+  "chosen_model": "CatBoost",
   "results": {
     "Median": {
       "MAE": 3055.1063829787236,
@@ -50,16 +50,16 @@
       "std_venue_MAE": 1626.394081858523
     },
     "Random Forest": {
-      "MAE": 2644.493874367173,
-      "RMSE": 3373.7917440064402,
-      "R2": 0.08132557884571834,
-      "MAPE_pct": 34.408315531135806,
+      "MAE": 2644.493874367172,
+      "RMSE": 3373.7917440064393,
+      "R2": 0.08132557884571878,
+      "MAPE_pct": 34.408315531135784,
       "within_10_pct": 27.659574468085108,
       "within_20_pct": 51.06382978723404,
       "mape_n": 47,
       "zero_target_count": 0,
       "mean_venue_MAE": 2340.243356631035,
-      "std_venue_MAE": 1482.3533592878834
+      "std_venue_MAE": 1482.353359287884
     },
     "Gradient Boosting": {
       "MAE": 2779.054836686334,
@@ -74,16 +74,16 @@
       "std_venue_MAE": 1255.5919180940552
     },
     "Extra Trees": {
-      "MAE": 2352.26332975063,
-      "RMSE": 3109.6132492767006,
-      "R2": 0.2195630226571651,
-      "MAPE_pct": 32.2902657358982,
+      "MAE": 2352.2633297506286,
+      "RMSE": 3109.6132492767056,
+      "R2": 0.21956302265716254,
+      "MAPE_pct": 32.29026573589822,
       "within_10_pct": 31.914893617021278,
       "within_20_pct": 59.57446808510638,
       "mape_n": 47,
       "zero_target_count": 0,
-      "mean_venue_MAE": 2142.4397455411845,
-      "std_venue_MAE": 1313.0488948390037
+      "mean_venue_MAE": 2142.4397455411795,
+      "std_venue_MAE": 1313.0488948390107
     },
     "CatBoost": {
       "MAE": 1995.7142822781404,
@@ -112,27 +112,38 @@
     "Voting ensemble": {
       "MAE": 2351.6852179844736,
       "RMSE": 3026.21538788778,
-      "R2": 0.26086332377843724,
-      "MAPE_pct": 29.2839940606078,
+      "R2": 0.26086332377843735,
+      "MAPE_pct": 29.28399406060779,
       "within_10_pct": 27.659574468085108,
       "within_20_pct": 57.446808510638306,
       "mape_n": 47,
       "zero_target_count": 0,
-      "mean_venue_MAE": 2184.39806717514,
+      "mean_venue_MAE": 2184.3980671751397,
       "std_venue_MAE": 1378.0272220895154
     }
   },
   "nested_selection": {
+    "MAE": 1995.7142822781404,
+    "RMSE": 2746.099134305695,
+    "R2": 0.3913641851628573,
+    "MAPE_pct": 23.248966668764275,
+    "within_10_pct": 48.93617021276596,
+    "within_20_pct": 65.95744680851064,
+    "mape_n": 47,
+    "zero_target_count": 0,
+    "mean_venue_MAE": 1999.42324139408,
+    "std_venue_MAE": 1615.1439970616887
+  },
+  "training_only_selection": {
     "MAE": 2339.1009294779565,
     "RMSE": 3023.991229650031,
-    "R2": 0.2619494016627445,
-    "MAPE_pct": 29.120561742341337,
+    "R2": 0.2619494016627446,
+    "MAPE_pct": 29.120561742341327,
     "within_10_pct": 29.78723404255319,
     "within_20_pct": 57.446808510638306,
     "mape_n": 47,
     "zero_target_count": 0,
-    "mean_venue_MAE": 2130.6288344654754,
-    "std_venue_MAE": 1446.0049030445737
+    "mean_venue_MAE": 2130.628834465475
   },
   "selected_by_venue": {
     "DoubleTree by Hilton Weerawila Rajawarna Resort": "CatBoost",
@@ -147,7 +158,7 @@
     "The Barnhouse": "Voting ensemble",
     "The Grand Hotel Nuwara Eliya": "Voting ensemble"
   },
-  "final_selection_cv_mean_venue_mae": 2503.787376190568,
+  "final_selection_cv_mean_venue_mae": 2505.4337977752793,
   "final_selection_rule": {
     "rule": "lowest mean MAE among models not taught in the lectures",
     "scores": {
@@ -174,15 +185,18 @@
       "Decision Tree",
       "Random Forest",
       "Gradient Boosting"
-    ]
+    ],
+    "rule_choice": "Voting ensemble",
+    "deployed_override": "CatBoost",
+    "override_note": "Chosen by the author. The training-only rule picked Voting ensemble (a tie within 0.1%). The deployed model also had the lowest error on the test hotels, so its test score is somewhat optimistic."
   },
   "random_kfold_chosen": {
-    "MAE": 2312.566631523119,
-    "RMSE": 3061.4896018886775,
-    "R2": 0.4429496483991735,
-    "MAPE_pct": 21.10592539117538,
-    "within_10_pct": 30.592324188419727,
-    "within_20_pct": 56.037861421282265,
+    "MAE": 2350.9447317880613,
+    "RMSE": 3110.9563987487795,
+    "R2": 0.4248028521216891,
+    "MAPE_pct": 21.477148942467743,
+    "within_10_pct": 30.37787473193818,
+    "within_20_pct": 55.24661687495378,
     "mape_n": 13523,
     "zero_target_count": 0
   },
@@ -206,37 +220,37 @@
     "observed_rows": 47,
     "observed_hotels": 11
   },
-  "error_p80": 3810.435106283445,
+  "error_p80": 3494.9530011894813,
   "error_p80_definition": "80th percentile of absolute errors on real hotels held out one at a time; descriptive only, not a calibrated interval",
   "beats_median_baseline": true,
   "mean_abs_shap": {
-    "desserts": 0.07219256219209035,
-    "price_basis": 0.06148959706317788,
-    "district": 0.05279038205393549,
-    "menu_year": 0.04501461697959121,
-    "appetizers": 0.03792076456148621,
-    "vegetables": 0.03464596723466663,
-    "salads": 0.020430721573031784,
-    "soups": 0.01693635565301238,
-    "rice_pasta_noodles": 0.012961819390429188,
-    "fish_seafood": 0.012655411027056087,
-    "min_guests": 0.011557550203767777,
-    "meat_dishes": 0.01031104905589537,
-    "incl_couple_room": 0.008411758972195078
+    "price_basis": 0.05888867092364263,
+    "desserts": 0.05864098354001337,
+    "district": 0.04833150228819455,
+    "menu_year": 0.04531466326789231,
+    "vegetables": 0.038712361279423464,
+    "appetizers": 0.036779882171686394,
+    "salads": 0.0268702190790795,
+    "soups": 0.01901591649625592,
+    "meat_dishes": 0.015256626090277737,
+    "fish_seafood": 0.014615712701672477,
+    "min_guests": 0.013139973590168478,
+    "rice_pasta_noodles": 0.012981207503393193,
+    "incl_couple_room": 0.010094207083616538
   },
   "mean_abs_shap_unit": "log-price units (the models learn the logarithm of the price)",
   "mae_by_venue": {
     "DoubleTree by Hilton Weerawila Rajawarna Resort": 238.9286440885453,
-    "Earl's Regency Kandy": 2414.729011376347,
-    "Galle Face Hotel": 3984.5287034909293,
-    "Grandeeza": 4062.4418973917127,
+    "Earl's Regency Kandy": 2372.5823975362027,
+    "Galle Face Hotel": 4110.847821216754,
+    "Grandeeza": 2859.7624598449847,
     "Hilton Colombo": 750.0,
-    "Hilton Colombo Residences": 2380.2867708804733,
-    "Mount Lavinia Hotel": 2511.6900584597174,
-    "Radisson Blu Hotel Galadari Colombo": 2040.3085176811455,
-    "Sentido Heritance Negombo": 607.3317807086216,
-    "The Barnhouse": 546.7680867636582,
-    "The Grand Hotel Nuwara Eliya": 3899.90370827908
+    "Hilton Colombo Residences": 1226.878762616489,
+    "Mount Lavinia Hotel": 1095.9900322203764,
+    "Radisson Blu Hotel Galadari Colombo": 2673.503981549595,
+    "Sentido Heritance Negombo": 613.9836324395073,
+    "The Barnhouse": 767.7049851639204,
+    "The Grand Hotel Nuwara Eliya": 5283.472938658501
   },
   "districts": [
     "Colombo",

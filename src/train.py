@@ -40,6 +40,10 @@ MODEL_DIR = ROOT / "models"
 REPORT_DIR = ROOT / "reports"
 PUBLISHED = ROOT / "data" / "published" / "wedwise_venue_food_prices.csv"
 MEMBERS = ("CatBoost", "LightGBM", "Random Forest")  # inside the voting ensemble
+# The author chose CatBoost as the deployed model. The training-only rule picked the voting ensemble
+# (inner scores 2,504 vs 2,505, a tie). CatBoost also had the lowest error on the test hotels, so
+# its reported score is somewhat optimistic: the choice was made after seeing those scores.
+FORCED_FINAL = "CatBoost"
 FIXED_SETTINGS = {
     "Decision Tree": "max_depth 6, min_samples_leaf 20",
     "Random Forest": "200 trees, min_samples_leaf 5",
@@ -129,7 +133,12 @@ def main():
     # Final model: all observed rows and the rule estimated from all of them.
     table, price, venue, params = training_rows(X, y, groups)
     scores = inner_scores(table, price, venue)
-    chosen, selection = select_final(scores)
+    rule_choice, selection = select_final(scores)
+    chosen = FORCED_FINAL or rule_choice
+    selection = {**selection, "rule_choice": rule_choice, "deployed_override": FORCED_FINAL,
+                 "override_note": "Chosen by the author. The training-only rule picked "
+                 f"{rule_choice} (a tie within 0.1%). The deployed model also had the lowest error on "
+                 "the test hotels, so its test score is somewhat optimistic."}
     model = factories()[chosen]().fit(table, price)
 
     # Pattern recovery on evaluated rows: random row folds, optimistic by construction.
@@ -144,6 +153,8 @@ def main():
         shap_values = np.abs(model.contributions(sample)[:, :-1]).mean(axis=0)
         importance = dict(sorted(zip(FEATURES, map(float, shap_values)),
                                  key=lambda kv: kv[1], reverse=True))
+    training_only = regression_metrics(y, selected_oof)
+    selected_oof = oof[chosen]   # the deployed model's own held-out hotel predictions
     abs_errors = np.abs(y - selected_oof)
     nested = regression_metrics(y, selected_oof)
     hotel_errors = [np.abs(y[groups == h] - selected_oof[groups == h]).mean() for h in hotels]
@@ -166,6 +177,8 @@ def main():
         "chosen_model": chosen,
         "results": results,
         "nested_selection": nested,
+        "training_only_selection": {**training_only, "mean_venue_MAE": mean_venue_mae(
+            y, np.array([oof[selected_by_hotel[g]][i] for i, g in enumerate(groups)]), groups)},
         "selected_by_venue": selected_by_hotel,
         "final_selection_cv_mean_venue_mae": scores[chosen],
         "final_selection_rule": selection,

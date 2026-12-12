@@ -1,5 +1,5 @@
 Task,Data,Final model,Final MAE,Best baseline,Baseline MAE,Used in app,Beats baseline
-"A. Unseen hotel, price per guest","observed, unverified",Voting ensemble,2184.39806717514,Median,2788.636363636364,yes,yes
+"A. Unseen hotel, price per guest","observed, unverified",CatBoost,1999.42324139408,Median,2788.636363636364,yes,yes
 "B. Hotel in the data, price per guest","observed, unverified",LightGBM,1404.027565654896,Gradient Boosting,1414.2638593137228,yes,yes
 C. Bridal outfit price,evaluated,LightGBM,436.7122049918618,Random Forest,1073.3395272252865,"no, the app looks up the table",yes
 C. Make-up price,evaluated,LightGBM,29678.016497029912,Linear Regression,5709.813852105643,"no, the app looks up the table",no

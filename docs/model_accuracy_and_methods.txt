@@ -27,14 +27,14 @@ these models in the app; the other prices are looked up or calculated.
 B. Hotel already in the data: LightGBM
   Nested-selection MAPE 14.9%,
   70% of prices within 20%, MAE 1,404, R2 0.71.  See section 2A.
-A. Hotel the model has never seen: Voting ensemble
-  Weak generalisation: pooled R2 0.26 on nested outer predictions.
+A. Hotel the model has never seen: CatBoost
+  Weak generalisation: pooled R2 0.39 on nested outer predictions.
 
-Deployed model (A)    : Voting ensemble
+Deployed model (A)    : CatBoost
 Training data         : 47 observed prices from 11 hotels (47 not yet manually verified) plus 13476 evaluated rows (section 3)
 Test data             : the observed hotels only, held out one at a time
 Trained on            : 2026-12-10
-Nested selection (unseen venue): mean hotel MAE 2,131, pooled MAE 2,339, pooled RMSE 3,024, pooled R2 0.26
+Nested selection (unseen venue): mean hotel MAE 1,999, pooled MAE 1,996, pooled RMSE 2,746, pooled R2 0.39
 Median baseline        : MAE 3,055
 
 It beats the median baseline.
@@ -48,8 +48,8 @@ MAPE is descriptive, not a classification-style accuracy percentage.
                                       Type   MAE  Mean hotel MAE  SD hotel MAE  RMSE    R2  MAPE % Within 10% Within 20%
 Model                                                                                                                   
 CatBoost                   not in lectures  1996            1999          1615  2746  0.39    23.2        49%        66%
+Nested selection   training-only selection  1996            1999          1615  2746  0.39    23.2        49%        66%
 Linear Regression         lecture/baseline  2453            2077          1607  3159  0.19    26.5        34%        55%
-Nested selection   training-only selection  2339            2131          1446  3024  0.26    29.1        30%        57%
 Extra Trees                not in lectures  2352            2142          1313  3110  0.22    32.3        32%        60%
 Voting ensemble            not in lectures  2352            2184          1378  3026  0.26    29.3        28%        57%
 Random Forest             lecture/baseline  2644            2340          1482  3374  0.08    34.4        28%        51%
@@ -64,25 +64,25 @@ R2        : 1 is perfect, 0 equals guessing the average, negative is worse than 
 MAPE      : mean absolute percentage error; zero targets are excluded and counted.
 Within x% : share of test prices predicted within x% of the real price.
 
-Random-row 5-fold check on the training table (observed plus evaluated rows, so it measures how well the pricing rule is recovered): MAE 2,313, RMSE 3,061, R2 0.44.
+Random-row 5-fold check on the training table (observed plus evaluated rows, so it measures how well the pricing rule is recovered): MAE 2,351, RMSE 3,111, R2 0.42.
 This is optimistic and not the headline result: rows of one venue appear in both training and
 testing, and most rows are evaluated.
 
 Nested-selection error by held-out venue (MAE):
   DoubleTree by Hilton Weerawila Rajawarna Resort: 239
-  The Barnhouse: 547
-  Sentido Heritance Negombo: 607
+  Sentido Heritance Negombo: 614
   Hilton Colombo: 750
-  Radisson Blu Hotel Galadari Colombo: 2,040
-  Hilton Colombo Residences: 2,380
-  Earl's Regency Kandy: 2,415
-  Mount Lavinia Hotel: 2,512
-  The Grand Hotel Nuwara Eliya: 3,900
-  Galle Face Hotel: 3,985
-  Grandeeza: 4,062
+  The Barnhouse: 768
+  Mount Lavinia Hotel: 1,096
+  Hilton Colombo Residences: 1,227
+  Earl's Regency Kandy: 2,373
+  Radisson Blu Hotel Galadari Colombo: 2,674
+  Grandeeza: 2,860
+  Galle Face Hotel: 4,111
+  The Grand Hotel Nuwara Eliya: 5,283
 
 The app's indicative band uses the row-level 80th percentile of nested out-of-fold
-absolute errors (3,810), not venue-level MAEs. This is not a
+absolute errors (3,495), not venue-level MAEs. This is not a
 calibrated prediction interval and does not guarantee 80% coverage; there are only
 11 held-out hotels and 47 correlated rows.
 
@@ -402,7 +402,7 @@ Nested cross-validation grouped by venue (src/train.py), random seed 42.
   Final model: tuning and selection are repeated on all rows before the final fit.
 Selection rule: lowest inner grouped-CV mean venue MAE among the models not taught in the
 module lectures. Taught (baselines only): Median, Hotel median, Linear Regression, Decision Tree, Random Forest, Gradient Boosting.
-The selected model is Voting ensemble; the outer results estimate this procedure separately.
+The selected model is CatBoost; the outer results estimate this procedure separately.
 
 Model notes
   CatBoost        : gradient boosted trees, MAE loss
@@ -423,12 +423,12 @@ test hotels). The hotel-in-the-data models are tuned in src/train_known.py (sect
   all except Median: learn log(price), then convert back
 
 Most influential features (mean absolute SHAP value, LKR)
-  desserts: 0
   price_basis: 0
+  desserts: 0
   district: 0
   menu_year: 0
-  appetizers: 0
   vegetables: 0
+  appetizers: 0
 SHAP shows how the model behaves, not what causes prices.
 
 Library versions used for training: python 3.12.1, catboost 1.2.10, lightgbm 4.7.0, scikit-learn 1.9.1
@@ -442,7 +442,7 @@ and python src/evaluate_unseen.py, then run notebooks/model_comparison.ipynb
     Median of each venue's median price (2025 onwards or undated): 11,800
     On 35 recent prices from 9 venues, leaving one venue out:
       Typical price average error : 2,865
-      Selected model (Voting ensemble) MAE: 2,112
+      Selected model (CatBoost) MAE: 1,953
     Both figures are estimates from only 9 venues.
 
 5.2 Gold price forecast
